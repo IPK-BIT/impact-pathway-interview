@@ -24,19 +24,18 @@ def main(path):
     ctx = d.get("assessment_context") or {}
     pw = d.get("pathway") or {}
 
+    # A version problem is reported, but the other checks still run, so missing ids and
+    # other errors are always listed as well.
     v = d.get("schema_version")
     if v is None:
         errors.append("schema_version is missing, so the file follows the 0.9 rules. "
                       f"Lift it to {S['version']} with: python3 scripts/migrate.py {os.path.basename(path)}")
-        return report()
-    if not isinstance(v, str):
+    elif not isinstance(v, str):
         errors.append(f"schema_version must be text in quotes, e.g. schema_version: \"{S['version']}\" (YAML read {v!r})")
-        return report()
-    if v not in S["supported_versions"]:
+    elif v not in S["supported_versions"]:
         hint = S.get("older_versions", {}).get(v)
         errors.append(f"schema_version `{v}` is not supported (current: {S['version']})"
                       + (f"; {hint}" if hint else ""))
-        return report()
 
     for f, spec in S["fields"]["service_activity_metadata"].items():
         if spec["required"] == "required" and not meta.get(f):

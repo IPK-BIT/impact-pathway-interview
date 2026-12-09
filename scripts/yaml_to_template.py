@@ -12,6 +12,7 @@ import argparse, copy, os, re, sys
 import openpyxl, yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+MISSING = []
 DEFAULT_TEMPLATE = os.path.join(HERE, "..", "assets", "impact_pathway_template.xlsx")
 STAGES = ["input", "activity", "output", "outcome", "impact"]
 PLURAL = ["inputs", "activities", "outputs", "outcomes", "impacts"]
@@ -38,6 +39,8 @@ def load_graph(doc):
         for n, node in enumerate(pw.get(plural) or [], 1):
             node = dict(node)
             node["_stage"] = s
+            if not node.get("id"):
+                MISSING.append(f"{plural} `{str(node.get('description', '?'))[:40]}`")
             node["_id"] = str(node.get("id") or f"{PREFIX[s]}-{n}")
             node["_key"] = (s, node["_id"])
             if node["_key"] in byid:
@@ -147,6 +150,9 @@ def main():
                  f"Run first: python3 scripts/migrate.py {a.yaml}")
     meta, ctx = doc.get("service_activity_metadata") or {}, doc.get("assessment_context") or {}
     nodes, byid, succ, pred = load_graph(doc)
+    if MISSING:
+        sys.exit("ERROR id missing on " + str(len(MISSING)) + " entries (every pathway entry needs an id):\n  "
+                 + "\n  ".join(MISSING) + "\nAdd the ids, or run python3 scripts/migrate.py on a copy.")
     if not any(nodes):
         raise SystemExit("No pathway entries found in the YAML file")
     paths = build_paths(nodes, byid, succ, pred)
