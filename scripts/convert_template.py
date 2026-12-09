@@ -105,7 +105,8 @@ def convert(path):
             stage = s.lower()
         name = clean(ws.cell(hdr_row, c).value)
         if stage and name and name.lower() != "check":
-            name = ALIAS.get(name.lower(), name.lower())
+            name = name.rstrip("* ").strip().lower()
+            name = ALIAS.get(name, name)
             cols[(stage, name)] = c
 
     nodes = {s: [] for s in STAGES}

@@ -124,6 +124,7 @@ Each pathway has three blocks: `service_activity_metadata`, `assessment_context`
 | working_group | community_engagement | recurring |
 | community_event | community_engagement | one_off |
 | network | community_engagement | continuous |
+| partnership | community_engagement | continuous |
 | coordination | coordination_and_policy | continuous |
 | policy_engagement | coordination_and_policy | continuous |
 | project | coordination_and_policy | one_off |
