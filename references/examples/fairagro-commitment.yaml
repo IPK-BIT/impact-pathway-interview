@@ -1,0 +1,282 @@
+schema_version: '0.10'
+service_activity_metadata:
+  title: FAIRagro FAIRness and Openness Commitment
+  category: coordination_and_policy
+  type: policy_engagement
+  description: The FAIRagro FAIRness and Openness Commitment is a voluntary commitment to fostering a culture of FAIR and open research data management. It defines shared values and principles for FAIR
+    and Open Science and aims to encourage institutional engagement, cross-institutional collaboration and peer learning, ultimately driving sustainable cultural change in agricultural research.
+  target_audience: Agricultural research organisations, institutions and individual agricultural researchers
+  id: fairagro-commitment
+  language: en
+  license: CC-BY-4.0
+assessment_context:
+  infrastructure: FAIRagro
+  domain: Agriculture
+  purpose:
+  - improve_operations
+  - legitimize_value
+  timing: ongoing
+  key_actors:
+  - FAIRagro Measure 2.2 team
+  stakeholders:
+  - funders
+  - management
+pathway:
+  inputs:
+  - id: in-1
+    description: FAIRagro project staff time
+    kind: staff
+    contributes_to:
+    - act-1
+    - act-2
+  - id: in-2
+    description: Time of the signatories for the annual workshop
+    kind: partnership
+    contributes_to:
+    - act-3
+  activities:
+  - id: act-1
+    description: Create information about the commitment
+    indicators:
+    - name: Communication contributions on the commitment (website, social media)
+      type: quantitative
+      unit: count
+      data_source: FAIRagro website and social media
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    evidence:
+    - description: FAIRagro website
+      type: document
+    contributes_to:
+    - out-1
+  - id: act-2
+    description: Promote the commitment at conferences and events
+    indicators:
+    - name: Presentations of the commitment at events
+      type: quantitative
+      unit: count
+      data_source: event programmes
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    evidence:
+    - description: Event programmes with sessions and posters about the commitment
+      type: document
+    contributes_to:
+    - out-2
+  - id: act-3
+    description: Hold an annual workshop for the signatories
+    indicators:
+    - name: Signatory workshops per year
+      type: quantitative
+      unit: count
+      data_source: workshop calendar
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    evidence:
+    - description: Workshop protocol and report
+      type: document
+    contributes_to:
+    - out-3
+  outputs:
+  - id: out-1
+    description: Information on the commitment published (website, social media, DOI)
+    output_kinds:
+    - artifacts
+    indicators:
+    - name: Page views of the commitment page
+      type: quantitative
+      unit: count
+      data_source: web analytics
+      collection_method: logs
+      availability: exists
+      effort: low
+    contributes_to:
+    - oc-1
+  - id: out-2
+    description: Commitment presented to institutions and researchers at conferences and events
+    output_kinds:
+    - people
+    indicators:
+    - name: Participants reached at events
+      type: quantitative
+      unit: persons
+      data_source: event attendance figures
+      collection_method: existing_data
+      availability: to_collect
+      effort: low
+    contributes_to:
+    - oc-2
+    - oc-3
+  - id: out-3
+    description: Exchange and peer learning among the signatories
+    output_kinds:
+    - relationships
+    indicators:
+    - name: Participants per signatory workshop
+      type: quantitative
+      unit: persons
+      data_source: attendance list
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    contributes_to:
+    - oc-4
+    - oc-5
+    - oc-6
+    - oc-7
+    - oc-8
+  outcomes:
+  - id: oc-1
+    description: Institutions and individual researchers know about the commitment
+    change_in: knowledge
+    indicators:
+    - name: Awareness of the commitment in agricultural institutions
+      type: qualitative
+      data_source: expert interviews
+      collection_method: interview
+      availability: to_collect
+      effort: high
+    evidence:
+    - description: Expert interview protocols
+      type: document
+    contributes_to:
+    - im-1
+  - id: oc-2
+    description: Agricultural institutions sign the commitment
+    change_in: policy
+    impact_area: policy_influence
+    indicators:
+    - name: Commitments signed by institutions
+      type: quantitative
+      unit: count
+      data_source: signatory list
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    evidence:
+    - description: Email confirmations by signatories, updated signatory list on the FAIRagro website
+      type: document
+    contributes_to:
+    - im-1
+  - id: oc-3
+    description: Individual agricultural researchers sign the commitment
+    change_in: behavior
+    indicators:
+    - name: Commitments signed by individuals
+      type: quantitative
+      unit: count
+      data_source: signatory list
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    evidence:
+    - description: Email confirmations by signatories, updated signatory list on the FAIRagro website
+      type: document
+    contributes_to:
+    - im-1
+  - id: oc-4
+    description: Signatories collaborate across institutions and learn from each other
+    change_in: collaboration
+    impact_area: relationship_capital
+    indicators:
+    - name: Joint activities of signatory institutions
+      type: quantitative
+      unit: count
+      data_source: workshop reports
+      collection_method: existing_data
+      availability: to_collect
+      effort: medium
+    contributes_to:
+    - im-1
+  - id: oc-5
+    description: Signatory institutions implement an institutional research data policy
+    change_in: policy
+    impact_area: policy_influence
+    indicators:
+    - name: Signatory institutions with an institutional data policy
+      type: quantitative
+      unit: count
+      data_source: annual signatory workshop
+      collection_method: survey
+      availability: to_collect
+      effort: medium
+      limitations: Self-reported by the institutions
+    evidence:
+    - description: Workshop protocol and report
+      type: document
+    contributes_to:
+    - im-1
+    - im-2
+  - id: oc-6
+    description: Doctoral regulations include data publication obligations
+    change_in: policy
+    impact_area: research_efficiency
+    indicators:
+    - name: Signatory institutions with data publication obligations in doctoral regulations
+      type: quantitative
+      unit: count
+      data_source: annual signatory workshop
+      collection_method: survey
+      availability: to_collect
+      effort: medium
+    evidence:
+    - description: Workshop protocol and report
+      type: document
+    contributes_to:
+    - im-1
+    - im-2
+  - id: oc-7
+    description: Data publication counts in performance-based funding allocation (LOM) at institutional level
+    change_in: policy
+    impact_area: policy_influence
+    indicators:
+    - name: Signatory institutions that include data publication in performance-based funding allocation
+      type: quantitative
+      unit: count
+      data_source: annual signatory workshop
+      collection_method: survey
+      availability: to_collect
+      effort: medium
+    evidence:
+    - description: Workshop protocol and report
+      type: document
+    contributes_to:
+    - im-1
+    - im-2
+  - id: oc-8
+    description: Researchers publish their data according to FAIR standards
+    change_in: practice
+    impact_area: research_efficiency
+    indicators:
+    - name: Data publications with a DOI by signatories
+      type: quantitative
+      unit: count
+      data_source: DataCite
+      collection_method: existing_data
+      availability: to_collect
+      effort: medium
+      limitations: Hard to attribute to the commitment
+    evidence:
+    - description: Data published with a DOI
+      type: statistics
+    contributes_to:
+    - im-2
+  impacts:
+  - id: im-1
+    description: Sustainable cultural change towards FAIR and open research data management in agricultural research
+    timeframe: long
+    indicators:
+    - name: Share of signatory institutions with FAIR-related regulations (data policy, doctoral regulations, performance-based funding)
+      type: quantitative
+      unit: percent
+      data_source: annual signatory workshop
+      collection_method: survey
+      availability: to_collect
+      effort: medium
+  - id: im-2
+    description: More agricultural research data are FAIR and reusable
+    impact_area: research_efficiency
+    timeframe: long

@@ -155,7 +155,18 @@ def convert(path):
         for s in STAGES:
             desc = vals.get((s, "description"))
             extra = [k for k in vals if k[0] == s and k[1] != "description" and vals[k]]
-            if desc:
+            same = next((x for x in nodes[s] if desc and x["description"].strip().lower() == desc.strip().lower()), None)
+            if same is not None:
+                # the same description again (e.g. an entry repeated to link it in another row): same entry
+                same["_rows"].append(rownum)
+                for key, objkey in (("indicators", "name"), ("evidence", "description")):
+                    v = vals.get((s, key))
+                    have = {o[objkey].lower() for o in same.get(key, [])}
+                    for x in split_items(v) if v else []:
+                        if x.lower() not in have:
+                            same.setdefault(key, []).append({objkey: x})
+                current[s] = same
+            elif desc:
                 n = {"id": f"{PREFIX[s]}-{len(nodes[s]) + 1}", "description": desc, "_rows": [rownum]}
                 for (st, name) in [k for k in cols if k[0] == s]:
                     v = vals.get((st, name))

@@ -226,7 +226,8 @@ def main():
             if s in skip:
                 continue
             node = byid[key]
-            if key in rowof:
+            dup = key in rowof
+            if dup:
                 dups += 1
             else:
                 rowof[key] = ch.cell(r, 1).value
@@ -238,13 +239,15 @@ def main():
             if node.get("output_kinds") and (st, "output_kinds") in cols:
                 ks = sorted(node["output_kinds"], key=lambda k: KIND_ORDER.index(k) if k in KIND_ORDER else 9)
                 ch.cell(r, cols[(st, "output_kinds")]).value = ", ".join(ks)
-            if node.get("indicators") and (st, "indicators") in cols:
+            # a duplicate carries description and attributes only; indicators and evidence stay
+            # with the first occurrence, which also gets the rows in Indicator details
+            if not dup and node.get("indicators") and (st, "indicators") in cols:
                 ch.cell(r, cols[(st, "indicators")]).value = "; ".join(one_line(i.get("name", "")) for i in node["indicators"])
-            if node.get("evidence") and (st, "evidence") in cols:
+            if not dup and node.get("evidence") and (st, "evidence") in cols:
                 ch.cell(r, cols[(st, "evidence")]).value = "; ".join(one_line(e.get("description", "")) for e in node["evidence"])
         eff = nxt
     if dups:
-        warnings.append(f"{dups} entries had to be written twice because the template cannot link them otherwise; merge the duplicates by hand")
+        warnings.append(f"{dups} entries are written twice because one row cannot hold all their links; convert_template.py treats rows with the same description as one entry")
     if nodes[0] and any(n.get("indicators") or n.get("evidence") for n in nodes[0]):
         warnings.append("Inputs carry no indicators or evidence; those were left out")
 
