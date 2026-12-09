@@ -252,7 +252,8 @@ def convert(path):
             for i in n.get("indicators", []):
                 n_ind += 1
                 if "type" not in i:
-                    warnings.append(f"{s} indicator `{i['name'][:40]}`: type (quantitative/qualitative) missing; required when an indicator is listed")
+                    errors.append(f"{s} indicator `{i['name'][:40]}`: type (quantitative/qualitative) missing; "
+                                  "set it in sheet Indicator details (required for every indicator)")
             n.pop("_rows", None)
     pathway = {PLURAL[s]: nodes[s] for s in STAGES}
     return meta, ctx, pathway, errors, warnings
