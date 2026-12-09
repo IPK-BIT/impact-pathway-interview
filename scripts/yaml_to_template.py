@@ -27,8 +27,16 @@ warnings = []
 
 
 def one_line(v):
-    """Indicator and evidence texts share one cell, separated by ';' - so no ';' or line breaks inside."""
-    return re.sub(r"\s+", " ", str(v).replace(";", ",")).strip()
+    """Indicator and evidence texts share one cell, separated by ';'. A ';' inside parentheses is
+    kept (the conversion does not split there); one outside becomes ','. No line breaks."""
+    out, depth = "", 0
+    for ch in re.sub(r"\s+", " ", str(v)).strip():
+        if ch in "([":
+            depth += 1
+        elif ch in ")]" and depth:
+            depth -= 1
+        out += "," if ch == ";" and depth == 0 else ch
+    return out
 
 
 def load_graph(doc):

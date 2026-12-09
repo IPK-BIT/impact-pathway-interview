@@ -22,7 +22,8 @@ Additions:
 - `convert_template.py` checks values against `references/schema.json` instead of the uploaded file's Lists sheet, warns about older template copies, lifts `training_materials` and ignores `*` in column headers.
 - Missing ids and missing indicator `type` are always errors, in `validate.py`, `convert_template.py` and `yaml_to_template.py`. In the template every indicator needs a row in sheet Indicator details with its `indicator_type`.
 - `convert_template.py` also checks the values in sheet Indicator details (evidence_type, collection_method, availability, effort) and warns when evidence fields are filled on an indicator row.
-- New examples: CEPLAS research data policy (Dominik), FAIRagro modular training material (Sophie) and FAIRagro FAIRness and Openness Commitment.
+- New examples: CEPLAS research data policy (Dominik), FAIRagro modular training material (Sophie) FAIRagro FAIRness and Openness Commitment and UniProt (ex post, with measured values from a cost-benefit analysis).
+- Lists in template cells are split only outside parentheses, so `(EMBL-EBI; SIB; PIR)` stays one entry.
 - Template round trip for pathways with many links: `yaml_to_template.py` writes an entry that needs a second row without its indicators and evidence, and `convert_template.py` treats rows with the same description at the same stage as one entry.
 - The Excel template carries its version (sheet Lists, column `schema_version`, and the subtitle on Start here).
 

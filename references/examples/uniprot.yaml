@@ -1,0 +1,320 @@
+schema_version: '0.10'
+service_activity_metadata:
+  title: UniProt (Universal Protein Resource)
+  category: data_service
+  type: database
+  description: Freely accessible, expertly curated knowledge base of protein sequence and functional information (UniProtKB/Swiss-Prot and TrEMBL, UniParc, UniRef, Proteomes), updated about every eight
+    weeks and integrated with other life science resources.
+  target_audience: Life science researchers in academia (about 67%) and industry (about 20%), mainly in biotechnology, molecular biology, bioinformatics and pharma
+  id: data-uniprot
+  language: en
+  license: CC-BY-4.0
+assessment_context:
+  infrastructure: UniProt Consortium (EMBL-EBI, SIB, PIR); ELIXIR; Global Core Biodata Resource
+  domain: life sciences
+  purpose:
+  - legitimize_value
+  timing: ex_post
+  key_actors:
+  - UniProt Consortium (EMBL-EBI; SIB Swiss Institute of Bioinformatics; Protein Information Resource)
+  - curators
+  - contributing user community
+  stakeholders:
+  - funders
+  - national_authorities
+  - scientific_community
+pathway:
+  inputs:
+  - id: in-1
+    description: Funding (operational costs about EUR 14.7 million per year)
+    kind: funding
+    contributes_to:
+    - act-1
+  - id: in-2
+    description: Skilled staff (about 71% of operational costs)
+    kind: staff
+    contributes_to:
+    - act-2
+    - act-3
+  - id: in-3
+    description: Governance (UniProt Consortium)
+    kind: partnership
+    contributes_to:
+    - act-4
+    - act-5
+  activities:
+  - id: act-1
+    description: Develop and maintain the UniProt data resources (curation, annotation, about 6 releases per year)
+    indicators:
+    - name: UniProtKB entries
+      type: quantitative
+      unit: entries
+      data_source: UniProt release statistics
+      collection_method: existing_data
+      availability: exists
+      effort: low
+      limitations: 'Value: 253,206,171 entries, of which 572,970 reviewed in Swiss-Prot (release 2025_01; report p. 12)'
+    evidence:
+    - description: Operational costs EUR 14.66 million per year on average 2017-2023, of which 71% staff (input data, inputs have no indicators in the schema)
+      type: statistics
+    contributes_to:
+    - out-1
+  - id: act-2
+    description: Create and develop tools for data users
+    contributes_to:
+    - out-2
+  - id: act-3
+    description: Train users (online courses, webinars, workshops)
+    indicators:
+    - name: Share of users attending training
+      type: quantitative
+      unit: percent
+      data_source: UniProt user survey (509 responses, 2024)
+      collection_method: survey
+      availability: exists
+      effort: low
+      limitations: 'Value: about 10% (report p. 38)'
+    contributes_to:
+    - out-3
+  - id: act-4
+    description: Build a network among data users and producers
+    indicators:
+    - name: Community contributions per year
+      type: quantitative
+      unit: count
+      data_source: UniProt Consortium data
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    contributes_to:
+    - out-4
+  - id: act-5
+    description: Develop and implement international standards
+    contributes_to:
+    - out-5
+  outputs:
+  - id: out-1
+    description: UniProt data released openly and free of charge (UniProtKB, UniRef, UniParc, Proteomes)
+    output_kinds:
+    - artifacts
+    indicators:
+    - name: Unique visitors
+      type: quantitative
+      unit: visitors per year
+      data_source: Web traffic data (Google Analytics, Meter)
+      collection_method: logs
+      availability: exists
+      effort: low
+      limitations: 'Value: about 9 million per year, browser and programmatic, 2019-2023 (report p. 16). IPs are not users; bots included'
+    - name: Estimated users
+      type: quantitative
+      unit: users per year
+      data_source: web traffic data
+      collection_method: existing_data
+      availability: exists
+      effort: medium
+      limitations: 'Value: about 107,000 per year, 2017-2023, lower bound (report p. 32, 90)'
+    evidence:
+    - description: Web traffic data of the UniProt Consortium
+      type: statistics
+    contributes_to:
+    - oc-1
+    - oc-2
+  - id: out-2
+    description: Tools and software that integrate UniProt data for analysis
+    output_kinds:
+    - artifacts
+    indicators:
+    - name: Share of organisations providing databases or tools based on UniProt data
+      type: quantitative
+      unit: percent
+      data_source: UniProt user survey (509 responses, 2024)
+      collection_method: survey
+      availability: exists
+      effort: medium
+      limitations: 'Value: 26%, 7% exclusively (report p. 20). Not a probability sample'
+    evidence:
+    - description: UniProt user survey 2024
+      type: survey_result
+    contributes_to:
+    - oc-3
+  - id: out-3
+    description: Users trained; training materials available
+    output_kinds:
+    - people
+    - artifacts
+    contributes_to:
+    - oc-4
+    - oc-5
+  - id: out-4
+    description: Network of data users and producers in academia and industry with equal free access
+    output_kinds:
+    - relationships
+    contributes_to:
+    - oc-6
+    - oc-7
+  - id: out-5
+    description: UniProt data cross-referenced with external life science resources through shared standards
+    output_kinds:
+    - artifacts
+    indicators:
+    - name: Linked external resources
+      type: quantitative
+      unit: count
+      data_source: UniProt Consortium
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    evidence:
+    - description: Cross-reference statistics of the UniProt Consortium (2023)
+      type: statistics
+    contributes_to:
+    - oc-8
+  outcomes:
+  - id: oc-1
+    description: Researchers find and access harmonised protein data faster
+    change_in: practice
+    impact_area: research_efficiency
+    indicators:
+    - name: Access cost savings per user
+      type: quantitative
+      unit: hours / EUR
+      data_source: UniProt user survey (509 responses, 2024)
+      collection_method: survey
+      availability: exists
+      effort: high
+      limitations: 'Value: 6.8 hours per week; EUR 39.9 million per year in total (report p. 51-52). Only users accessing monthly or less are counted'
+    evidence:
+    - description: 'Focus group: minimum willingness to pay EUR 1,000 per user per year'
+      type: testimonial
+    contributes_to:
+    - im-1
+  - id: oc-2
+    description: (long-term) Researchers in academia and industry work more productively and duplicate less research
+    change_in: practice
+    impact_area: research_efficiency
+    evidence:
+    - description: 'Survey: 65% would have had slower publication timelines without UniProt'
+      type: survey_result
+    contributes_to:
+    - im-1
+  - id: oc-3
+    description: Researchers integrate UniProt data with other resources and save time in knowledge production
+    change_in: practice
+    impact_area: research_efficiency
+    indicators:
+    - name: Labour cost savings per user
+      type: quantitative
+      unit: hours / EUR
+      data_source: UniProt user survey (509 responses, 2024)
+      collection_method: survey
+      availability: exists
+      effort: high
+      limitations: 'Value: 9 hours per week; EUR 332-524 million per year in total (report p. 54-55). Self-reported; lower and upper bound'
+    evidence:
+    - description: User survey and focus group
+      type: survey_result
+    contributes_to:
+    - im-1
+  - id: oc-4
+    description: Users learn to work with protein information
+    change_in: knowledge
+    impact_area: human_capital
+    contributes_to:
+    - im-2
+  - id: oc-5
+    description: (long-term) Public sector actors and the general public know more about protein science
+    change_in: knowledge
+    impact_area: public_awareness
+    indicators:
+    - name: SDG-related publications
+      type: quantitative
+      unit: publications
+      data_source: OpenAIRE
+      collection_method: text_mining
+      availability: exists
+      effort: medium
+      limitations: 'Value: 1,962 = 30.8%; SDG 3: 62.9%; SDG 2: 20.6% (report p. 65)'
+    contributes_to:
+    - im-2
+  - id: oc-6
+    description: New users in academia and industry obtain protein data without transaction costs
+    change_in: practice
+    indicators:
+    - name: Transaction cost savings per new user
+      type: quantitative
+      unit: hours / EUR
+      data_source: UniProt user survey (509 responses, 2024)
+      collection_method: survey
+      availability: exists
+      effort: high
+      limitations: 'Value: 5.6 hours per new user per year; EUR 148; EUR 1.3 million per year in total (report p. 48)'
+    contributes_to:
+    - im-3
+  - id: oc-7
+    description: (long-term) Industry and academia collaborate more easily; start-ups are launched relying on UniProt data
+    change_in: collaboration
+    impact_area: relationship_capital
+    indicators:
+    - name: Share of users whose academic collaboration would be limited without UniProt
+      type: quantitative
+      unit: percent
+      data_source: UniProt user survey (509 responses, 2024)
+      collection_method: survey
+      availability: exists
+      effort: medium
+      limitations: 'Value: 52% (factsheet p. 96)'
+    evidence:
+    - description: '13 interviews with companies and users, Garcia et al. 2018: 4 of 7 European SMEs studied rely on UniProt'
+      type: case_study
+    contributes_to:
+    - im-3
+  - id: oc-8
+    description: (long-term) More innovation output builds on UniProt data
+    change_in: practice
+    indicators:
+    - name: Patent families mentioning UniProt
+      type: quantitative
+      unit: patent families
+      data_source: PATSTAT; Orbis IP
+      collection_method: text_mining
+      availability: exists
+      effort: medium
+      limitations: 'Value: 78 in title/abstract 2002-2021, 33 granted; 44,747 in full text 1988-2022 (report p. 66, 72). A mention is not a causal contribution'
+    contributes_to:
+    - im-3
+  impacts:
+  - id: im-1
+    description: Advancement of life science, ethics and equity in research
+    impact_area: research_efficiency
+    timeframe: long
+    indicators:
+    - name: Publications mentioning UniProt
+      type: quantitative
+      unit: publications
+      data_source: OpenAIRE
+      collection_method: text_mining
+      availability: exists
+      effort: medium
+      limitations: 'Value: 6,737 in title/abstract; 15,202 in full text; 2003-2022 (report p. 60)'
+    - name: Net benefit per user
+      type: quantitative
+      unit: EUR per user per year
+      data_source: cost-benefit analysis
+      collection_method: other
+      availability: exists
+      effort: high
+      limitations: 'Value: EUR 3,513-5,475; user benefit-cost ratio 7.0-7.3 (report p. 55-57). Table 9 gives 3,567 as lower bound. Combines access, labour and transaction cost savings (outcomes oc-1, oc-3,
+        oc-6), minus costs'
+    evidence:
+    - description: Publication analysis (OpenAIRE)
+      type: statistics
+  - id: im-2
+    description: New solutions for societal and public challenges
+    timeframe: long
+  - id: im-3
+    description: Increased level of innovation in industry and economic growth
+    timeframe: long
+    evidence:
+    - description: Patent analysis (PATSTAT, Orbis IP)
+      type: statistics

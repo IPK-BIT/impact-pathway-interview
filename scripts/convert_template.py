@@ -33,18 +33,31 @@ def clean(v):
     return v
 
 
-def split_list(v):
+def split_top(v, seps):
+    """Split on the given separators, but not inside parentheses or brackets."""
     if v is None:
         return []
-    parts = re.split(r"[;\n]|,(?![^()]*\))", str(v))
+    parts, buf, depth = [], "", 0
+    for ch in str(v):
+        if ch in "([":
+            depth += 1
+        elif ch in ")]" and depth:
+            depth -= 1
+        if ch in seps and depth == 0:
+            parts.append(buf); buf = ""
+        else:
+            buf += ch
+    parts.append(buf)
     return [p.strip() for p in parts if p.strip()]
+
+
+def split_list(v):
+    return split_top(v, ";,\n")
 
 
 def split_items(v):
     """Indicators and evidence: split on ; or new line only (names may contain commas)."""
-    if v is None:
-        return []
-    return [p.strip() for p in re.split(r"[;\n]", str(v)) if p.strip()]
+    return split_top(v, ";\n")
 
 
 def read_lists(wb):
