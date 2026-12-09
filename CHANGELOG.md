@@ -1,0 +1,24 @@
+# Changelog
+
+Every pathway file says which rules it follows in `schema_version`. A file without that field follows 0.9.
+Lift older files with `python3 scripts/migrate.py file.yaml`.
+
+## 0.10 (2026-12-09)
+
+Breaking changes (0.9 files fail validation until migrated):
+
+- New required top-level field `schema_version`, written in quotes: `schema_version: "0.10"`.
+- `id` is required on every pathway entry: inputs (new field), activities, outputs, outcomes and impacts.
+- Type `training_materials` moved from category `training` to the new category `training_material`.
+
+Additions:
+
+- Category `training_material` with the types `training_materials`, `teaching_material`, `selflearning_material` and `didactic_material` (all continuous).
+- Type `partnership` in category `community_engagement` (continuous).
+- `scripts/migrate.py` lifts 0.9 files: adds `schema_version`, moves `training_materials` to `training_material`, adds missing ids.
+- `convert_template.py` checks values against `references/schema.json` instead of the uploaded file's Lists sheet, warns about older template copies, lifts `training_materials` and ignores `*` in column headers.
+- The Excel template carries its version (sheet Lists, column `schema_version`, and the subtitle on Start here).
+
+## 0.9
+
+First version used at the hackathon. No `schema_version` field.

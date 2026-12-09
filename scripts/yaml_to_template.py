@@ -140,6 +140,11 @@ def main():
     ap.add_argument("yaml"); ap.add_argument("out", nargs="?"); ap.add_argument("--template", default=DEFAULT_TEMPLATE)
     a = ap.parse_args()
     doc = yaml.safe_load(open(a.yaml)) or {}
+    import json
+    cur = json.load(open(os.path.join(HERE, "..", "references", "schema.json")))["version"]
+    if doc.get("schema_version") != cur:
+        sys.exit(f"{a.yaml} has schema_version {doc.get('schema_version')!r}, the template is {cur}. "
+                 f"Run first: python3 scripts/migrate.py {a.yaml}")
     meta, ctx = doc.get("service_activity_metadata") or {}, doc.get("assessment_context") or {}
     nodes, byid, succ, pred = load_graph(doc)
     if not any(nodes):

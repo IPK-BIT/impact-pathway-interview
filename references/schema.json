@@ -1,6 +1,19 @@
 {
- "version": "0.9 working state",
+ "version": "0.10",
+ "supported_versions": [
+  "0.10"
+ ],
+ "older_versions": {
+  "0.9": "no schema_version field; lift with scripts/migrate.py"
+ },
  "fields": {
+  "file (top level)": {
+   "schema_version": {
+    "required": "required",
+    "description": "Version of the schema rules the file follows. Set automatically by the template conversion and by migrate.py; files without it are treated as 0.9.",
+    "values": "fixed value, currently \"0.10\""
+   }
+  },
   "service_activity_metadata": {
    "title": {
     "required": "required",

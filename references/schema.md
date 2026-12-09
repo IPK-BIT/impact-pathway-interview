@@ -1,6 +1,14 @@
-# Impact pathway schema (v0.9 working state)
+# Impact pathway schema (version 0.10)
 
-Each pathway has three blocks: `service_activity_metadata`, `assessment_context` and `pathway` (inputs → activities → outputs → outcomes → impacts). Stages link to the next stage with `id` and `contributes_to`. Indicators and evidence are optional objects on activities, outputs, outcomes and impacts; inputs have none.
+Every file starts with `schema_version: "0.10"` (required). Files without it follow the 0.9 rules; lift them with `scripts/migrate.py`.
+
+Each pathway has three blocks: `service_activity_metadata`, `assessment_context` and `pathway` (inputs → activities → outputs → outcomes → impacts). Every entry on every stage has a required `id`; stages link to the next stage with `contributes_to`. Indicators and evidence are optional objects on activities, outputs, outcomes and impacts; inputs have none.
+
+## file (top level)
+
+| field | required | description | values |
+|---|---|---|---|
+| schema_version | required | Version of the schema rules the file follows. Set automatically by the template conversion and by migrate.py; files without it are treated as 0.9. | fixed value, currently "0.10" |
 
 ## service_activity_metadata
 

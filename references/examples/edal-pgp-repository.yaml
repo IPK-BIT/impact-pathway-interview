@@ -1,3 +1,4 @@
+schema_version: "0.10"
 service_activity_metadata:
   title: e!DAL-PGP Repository
   category: data_service

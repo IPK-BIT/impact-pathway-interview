@@ -15,13 +15,19 @@ Developed in the project "Developing Reusable Impact Pathways for Research Data 
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | Instructions for Claude: flows, interview rules, output format |
-| `references/schema.md`, `references/schema.json` | Impact pathway schema v0.9 |
+| `references/schema.md`, `references/schema.json` | Impact pathway schema v0.10 |
 | `references/index.md` | Index of the example pathways |
 | `references/examples/*.yaml` | Example pathways (e!DAL-PGP repository, summer school training) |
 | `scripts/validate.py` | Validates a pathway YAML against the schema |
 | `scripts/convert_template.py` | Filled Excel template → YAML plus check report |
 | `scripts/yaml_to_template.py` | Pathway YAML → filled Excel template |
+| `scripts/migrate.py` | Lifts an older pathway YAML to the current schema version |
+| `CHANGELOG.md` | Schema versions and breaking changes |
 | `assets/impact_pathway_template.xlsx` | Empty template to hand out |
+
+## Versions
+
+The current schema version is **0.10**. Every pathway file starts with `schema_version: "0.10"` (in quotes, otherwise YAML reads it as the number 0.1). Files without the field follow 0.9; lift them with `python3 scripts/migrate.py file.yaml`. See `CHANGELOG.md`.
 
 ## Installation
 
@@ -41,4 +47,5 @@ Requires Python 3 with `openpyxl` and `pyyaml`.
 python3 scripts/validate.py pathway.yaml
 python3 scripts/convert_template.py filled_template.xlsx out_dir/
 python3 scripts/yaml_to_template.py pathway.yaml out.xlsx
+python3 scripts/migrate.py old_pathway.yaml
 ```

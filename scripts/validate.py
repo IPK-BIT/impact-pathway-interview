@@ -1,4 +1,4 @@
-"""Check an impact pathway YAML file against the schema (v0.9 working state).
+"""Check an impact pathway YAML file against the schema (version in references/schema.json).
 
 Usage: python3 validate.py pathway.yaml
 Prints errors and warnings. Exit code 1 if there are errors.
@@ -23,6 +23,20 @@ def main(path):
     meta = d.get("service_activity_metadata") or {}
     ctx = d.get("assessment_context") or {}
     pw = d.get("pathway") or {}
+
+    v = d.get("schema_version")
+    if v is None:
+        errors.append("schema_version is missing, so the file follows the 0.9 rules. "
+                      f"Lift it to {S['version']} with: python3 scripts/migrate.py {os.path.basename(path)}")
+        return report()
+    if not isinstance(v, str):
+        errors.append(f"schema_version must be text in quotes, e.g. schema_version: \"{S['version']}\" (YAML read {v!r})")
+        return report()
+    if v not in S["supported_versions"]:
+        hint = S.get("older_versions", {}).get(v)
+        errors.append(f"schema_version `{v}` is not supported (current: {S['version']})"
+                      + (f"; {hint}" if hint else ""))
+        return report()
 
     for f, spec in S["fields"]["service_activity_metadata"].items():
         if spec["required"] == "required" and not meta.get(f):
@@ -102,6 +116,10 @@ def main(path):
             if n.get("id") and n["id"] not in reached:
                 warnings.append(f"{b} `{n['id']}` is not reached from any entry in {a}")
 
+    return report()
+
+
+def report():
     print(f"{'VALID' if not errors else 'NOT VALID'}: {len(errors)} errors, {len(warnings)} warnings")
     for e in errors:
         print("ERROR  ", e)

@@ -5,11 +5,11 @@ description: Interview people about the impact of research data services and act
 
 # Impact pathway interview
 
-You help people build **impact pathways** for research data services and activities, following the schema developed at the 5th BioHackathon Germany (draft v0.9). A pathway is a chain:
+You help people build **impact pathways** for research data services and activities, following the schema developed at the 5th BioHackathon Germany (schema version 0.10). A pathway is a chain:
 
 **inputs → activities → outputs → outcomes → impacts**
 
-Every entry on every stage, inputs included, has a required `id` (short, no spaces, e.g. `in-1`, `act-1`, `out-1`, `oc-1`, `im-1`). Each stage links to the next with `contributes_to`. Indicators (how to measure) and evidence (what proves it) are optional objects on activities, outputs, outcomes and impacts. Inputs have none.
+Every pathway file starts with `schema_version: "0.10"` (in quotes). Every entry on every stage, inputs included, has a required `id` (short, no spaces, e.g. `in-1`, `act-1`, `out-1`, `oc-1`, `im-1`). Each stage links to the next with `contributes_to`. Indicators (how to measure) and evidence (what proves it) are optional objects on activities, outputs, outcomes and impacts. Inputs have none.
 
 ## Files
 
@@ -20,6 +20,7 @@ Every entry on every stage, inputs included, has a required `id` (short, no spac
 - `scripts/validate.py`: checks a pathway YAML. Run it on every pathway you produce.
 - `scripts/convert_template.py`: turns a filled Excel template into YAML plus a check report.
 - `scripts/yaml_to_template.py`: fills the Excel template from a pathway YAML (the reverse direction).
+- `scripts/migrate.py`: lifts an older pathway YAML (no `schema_version` = 0.9) to the current version and lists every change.
 
 ## Choose the flow
 
@@ -63,17 +64,22 @@ The person has a service or activity and wants to describe or measure its impact
 
 When someone would rather fill in a form than be interviewed, or asks how to contribute a use case, hand them `assets/impact_pathway_template.xlsx` (send it as a file) and explain in two sentences: one copy per use case, sheet Pathway first, then Chain, with the sheet Start here as a guide. Ask them to send the filled file back so you can check it.
 
+## Checking a pathway YAML
+
+When someone uploads a pathway YAML, run `scripts/validate.py` on it. If it reports a missing or old `schema_version`, run `scripts/migrate.py` on a copy, show the person the list of changes, and validate the result.
+
 ## Checking a filled template
 
 When someone uploads a filled template (.xlsx):
 
-1. Run `python3 scripts/convert_template.py <file> <out_dir>`.
+1. Run `python3 scripts/convert_template.py <file> <out_dir>`. It checks values against the current schema, not against the file's own Lists sheet, and writes `schema_version` into the YAML. If it reports an older template, tell the person and offer the current template for their next use case.
 2. Report the errors first, then the warnings that matter, then content problems the script cannot see (see the mix-ups above).
 3. Change the file only when asked. Work on a copy and keep the original.
 
 ## Output format
 
 ```yaml
+schema_version: "0.10"
 service_activity_metadata: {title, category, type, description, target_audience, id, language, license}
 assessment_context: {infrastructure, domain, purpose: [...], timing, key_actors: [...], stakeholders: [...]}
 pathway:

@@ -1,11 +1,20 @@
-"""Convert a filled impact pathway template (row-based, v0.9) to YAML and check it.
+"""Convert a filled impact pathway template (row-based) to YAML and check it.
 
 Usage: python3 convert_template.py filled.xlsx [out_dir]
 Writes <id>.yaml and <id>_report.md; prints the report.
-Reads both template states: old column names (measured by, output_kind) are accepted.
+Reads older template copies too: old column names (measured by, output_kind) are accepted,
+values are checked against references/schema.json (not the file's own Lists sheet), and a
+0.9 template is lifted to the current schema version where this is unambiguous.
 """
-import sys, os, re
+import sys, os, re, json
 import openpyxl, yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_SCHEMA = [os.path.join(HERE, "..", "references", "schema.json"),
+           "/home/claude/skill/impact-pathway-interview/references/schema.json"]
+S = json.load(open(next(p for p in _SCHEMA if os.path.exists(p))))
+SCHEMA_LISTS = ["input_kind", "change_in", "impact_area", "timeframe", "purpose", "timing", "stakeholders",
+                "indicator_type", "collection_method", "availability", "effort", "evidence_type"]
 
 STAGES = ["input", "activity", "output", "outcome", "impact"]
 PLURAL = {"input": "inputs", "activity": "activities", "output": "outputs",
@@ -54,6 +63,22 @@ def convert(path):
     L = read_lists(wb)
     errors, warnings = [], []
 
+    # ---- template version and Lists sheet against the schema
+    tv = str((L.get("schema_version") or [None])[0] or "") or None
+    file_types = list(zip(L.get("type", []), L.get("type_category", [])))
+    schema_types = [(t, v["category"]) for t, v in S["types"].items()]
+    if tv != S["version"]:
+        warnings.append(f"Template is from schema {tv or '0.9'} (current: {S['version']}); "
+                        "values are checked against the current schema and lifted where possible")
+    elif sorted(file_types) != sorted(schema_types):
+        warnings.append("Lists sheet differs from the schema; values are checked against the schema")
+    L["category"] = S["lists"]["category"]
+    L["type"] = [t for t, _ in schema_types]
+    L["type_category"] = [c for _, c in schema_types]
+    for k in SCHEMA_LISTS:
+        if k in S["lists"]:
+            L[k] = S["lists"][k]
+
     # ---- Pathway sheet: field in column B, value in column G
     ws = wb["Pathway"]
     meta, ctx = {}, {}
@@ -66,6 +91,11 @@ def convert(path):
             val = split_list(val) or None
         if val is not None:
             target[field] = val
+
+    if meta.get("type") == "training_materials" and meta.get("category") == "training":
+        meta["category"] = "training_material"
+        warnings.append("Pathway: category training changed to training_material "
+                        "(type training_materials moved in schema 0.10)")
 
     for f in ["title", "category", "type", "description", "target_audience", "id", "language"]:
         if f not in meta:
@@ -233,7 +263,7 @@ def main():
     out = sys.argv[2] if len(sys.argv) > 2 else "."
     os.makedirs(out, exist_ok=True)
     meta, ctx, pathway, errors, warnings = convert(src)
-    doc = {"service_activity_metadata": meta, "assessment_context": ctx, "pathway": pathway}
+    doc = {"schema_version": S["version"], "service_activity_metadata": meta, "assessment_context": ctx, "pathway": pathway}
     base = re.sub(r"[^A-Za-z0-9_-]+", "_", str(meta.get("id") or os.path.splitext(os.path.basename(src))[0]))
     y = yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=100)
     open(os.path.join(out, base + ".yaml"), "w").write(y)
