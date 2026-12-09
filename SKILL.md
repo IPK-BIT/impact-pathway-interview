@@ -9,7 +9,7 @@ You help people build **impact pathways** for research data services and activit
 
 **inputs → activities → outputs → outcomes → impacts**
 
-Each stage links to the next with `id` and `contributes_to`. Indicators (how to measure) and evidence (what proves it) are optional objects on activities, outputs, outcomes and impacts. Inputs have none.
+Every entry on every stage, inputs included, has a required `id` (short, no spaces, e.g. `in-1`, `act-1`, `out-1`, `oc-1`, `im-1`). Each stage links to the next with `contributes_to`. Indicators (how to measure) and evidence (what proves it) are optional objects on activities, outputs, outcomes and impacts. Inputs have none.
 
 ## Files
 

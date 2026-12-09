@@ -52,6 +52,10 @@ def main(path):
             where = f"{st} `{str(n.get('description', '?'))[:40]}`"
             if not n.get("description"):
                 errors.append(f"{where}: description is required")
+            if not n.get("id") and (S["fields"].get(st, {}).get("id") or {}).get("required") == "required":
+                errors.append(f"{where}: id is required")
+            elif n.get("id") and any(c.isspace() for c in str(n["id"])):
+                errors.append(f"{where}: id `{n['id']}` must not contain spaces")
             if n.get("id"):
                 if n["id"] in ids:
                     errors.append(f"{where}: id `{n['id']}` is used twice")

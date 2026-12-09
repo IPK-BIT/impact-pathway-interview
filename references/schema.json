@@ -10,7 +10,7 @@
    "category": {
     "required": "required",
     "description": "Broad category of the service or activity. A field of its own, chosen first in the entry form; the form then offers only the type values of this category.",
-    "values": "training, data_service, software_service, support_and_consulting, community_engagement, coordination_and_policy, other"
+    "values": "training, training_material, data_service, software_service, support_and_consulting, community_engagement, coordination_and_policy, other"
    },
    "type": {
     "required": "required",
@@ -86,6 +86,11 @@
     "description": "Kind of resource.",
     "values": "funding, staff, infrastructure, expertise, partnership, other"
    },
+   "id": {
+    "required": "required",
+    "description": "Identifier of the input; required like on every pathway entry.",
+    "values": "short text"
+   },
    "contributes_to": {
     "required": "optional",
     "description": "Activities this input goes into.",
@@ -109,7 +114,7 @@
     "values": "list of evidence objects"
    },
    "id": {
-    "required": "optional",
+    "required": "required",
     "description": "Identifier that inputs can refer to.",
     "values": "short text"
    },
@@ -141,7 +146,7 @@
     "values": "list of evidence objects"
    },
    "id": {
-    "required": "optional",
+    "required": "required",
     "description": "Identifier that activities can refer to.",
     "values": "short text"
    },
@@ -178,7 +183,7 @@
     "values": "list of evidence objects"
    },
    "id": {
-    "required": "optional",
+    "required": "required",
     "description": "Identifier used for links.",
     "values": "short text"
    },
@@ -215,7 +220,7 @@
     "values": "list of evidence objects"
    },
    "id": {
-    "required": "optional",
+    "required": "required",
     "description": "Identifier that outcomes can refer to.",
     "values": "short text"
    }
@@ -299,7 +304,19 @@
    "rhythm": "continuous"
   },
   "training_materials": {
-   "category": "training",
+   "category": "training_material",
+   "rhythm": "continuous"
+  },
+  "teaching_material": {
+   "category": "training_material",
+   "rhythm": "continuous"
+  },
+  "selflearning_material": {
+   "category": "training_material",
+   "rhythm": "continuous"
+  },
+  "didactic_material": {
+   "category": "training_material",
    "rhythm": "continuous"
   },
   "repository": {
@@ -370,6 +387,7 @@
  "lists": {
   "category": [
    "training",
+   "training_material",
    "data_service",
    "software_service",
    "support_and_consulting",

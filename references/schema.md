@@ -7,7 +7,7 @@ Each pathway has three blocks: `service_activity_metadata`, `assessment_context`
 | field | required | description | values |
 |---|---|---|---|
 | title | required | Name of the service or activity; also the title of the pathway. | free text |
-| category | required | Broad category of the service or activity. A field of its own, chosen first in the entry form; the form then offers only the type values of this category. | training, data_service, software_service, support_and_consulting, community_engagement, coordination_and_policy, other |
+| category | required | Broad category of the service or activity. A field of its own, chosen first in the entry form; the form then offers only the type values of this category. | training, training_material, data_service, software_service, support_and_consulting, community_engagement, coordination_and_policy, other |
 | type | required | Specific kind of service or activity. Must belong to the chosen category. Each value has a fixed rhythm, one_off, recurring or continuous, set in the value list and not entered (C1). | see value list, e.g. single_training_course, regular_training_course, repository, working_group |
 | description | required | Short description of what the service or activity is and does. | free text, 1 to 3 sentences |
 | target_audience | required | Who uses the service or takes part in the activity. | free text |
@@ -32,6 +32,7 @@ Each pathway has three blocks: `service_activity_metadata`, `assessment_context`
 |---|---|---|---|
 | description | required | A resource that goes into the service or activity; one entry per resource, at least one entry. | free text |
 | kind | required | Kind of resource. | funding, staff, infrastructure, expertise, partnership, other |
+| id | required | Identifier of the input; required like on every pathway entry. | short text |
 | contributes_to | optional | Activities this input goes into. | list of activity ids |
 
 ## activities
@@ -41,7 +42,7 @@ Each pathway has three blocks: `service_activity_metadata`, `assessment_context`
 | description | required | What the team does to provide the service or carry out the activity; at least one entry. | free text |
 | indicators | optional | Indicators of the scale and nature of the activity. | list of indicator objects |
 | evidence | optional | Evidence that shows the activity took place and at what scale. | list of evidence objects |
-| id | optional | Identifier that inputs can refer to. | short text |
+| id | required | Identifier that inputs can refer to. | short text |
 | contributes_to | optional | Outputs this activity produces. | list of output ids |
 
 ## outputs
@@ -52,7 +53,7 @@ Each pathway has three blocks: `service_activity_metadata`, `assessment_context`
 | output_kinds | required | List of one or more kinds of output: does the output change people, create digital artifacts or build relationships? Several kinds can apply to one output (C2). | list of at least one: people, artifacts, relationships |
 | indicators | optional | Indicators that measure the output. | list of indicator objects |
 | evidence | optional | Evidence that shows the output. | list of evidence objects |
-| id | optional | Identifier that activities can refer to. | short text |
+| id | required | Identifier that activities can refer to. | short text |
 | contributes_to | optional | Outcomes this output contributes to. | list of outcome ids |
 
 ## outcomes
@@ -64,7 +65,7 @@ Each pathway has three blocks: `service_activity_metadata`, `assessment_context`
 | impact_area | optional | Which of the nine ELIXIR impact areas the outcome belongs to. Low priority. | nine ELIXIR impact areas |
 | indicators | optional | Indicators that measure the outcome. | list of indicator objects |
 | evidence | optional | Evidence that shows the outcome. | list of evidence objects |
-| id | optional | Identifier used for links. | short text |
+| id | required | Identifier used for links. | short text |
 | contributes_to | optional | Impacts this outcome contributes to. | list of impact ids |
 
 ## impacts
@@ -76,7 +77,7 @@ Each pathway has three blocks: `service_activity_metadata`, `assessment_context`
 | timeframe | optional | When the effect is expected: short = under 1 year, mid = 1 to 3 years, long = over 3 years. | short, mid, long |
 | indicators | optional | Indicators that measure the impact. | list of indicator objects |
 | evidence | optional | Evidence that shows the impact. | list of evidence objects |
-| id | optional | Identifier that outcomes can refer to. | short text |
+| id | required | Identifier that outcomes can refer to. | short text |
 
 ## indicator (shared)
 
@@ -107,7 +108,10 @@ Each pathway has three blocks: `service_activity_metadata`, `assessment_context`
 | single_training_course | training | one_off |
 | regular_training_course | training | recurring |
 | online_course | training | continuous |
-| training_materials | training | continuous |
+| training_materials | training_material | continuous |
+| teaching_material | training_material | continuous |
+| selflearning_material | training_material | continuous |
+| didactic_material | training_material | continuous |
 | repository | data_service | continuous |
 | database | data_service | continuous |
 | data_curation | data_service | continuous |
@@ -127,7 +131,7 @@ Each pathway has three blocks: `service_activity_metadata`, `assessment_context`
 
 ## Value lists
 
-- **category**: training, data_service, software_service, support_and_consulting, community_engagement, coordination_and_policy, other
+- **category**: training, training_material, data_service, software_service, support_and_consulting, community_engagement, coordination_and_policy, other
 - **input_kind**: funding, staff, infrastructure, expertise, partnership, other
 - **change_in**: knowledge, behavior, practice, policy, collaboration
 - **impact_area**: research_efficiency, bioinformatics_resource_uptake, scientific_legacy, infrastructure_sustainability, relationship_capital, policy_influence, human_capital, public_awareness, equal_opportunity
