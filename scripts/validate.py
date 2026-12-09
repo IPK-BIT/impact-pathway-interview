@@ -1,0 +1,110 @@
+"""Check an impact pathway YAML file against the schema (v0.9 working state).
+
+Usage: python3 validate.py pathway.yaml
+Prints errors and warnings. Exit code 1 if there are errors.
+"""
+import json, os, sys
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+S = json.load(open(os.path.join(HERE, "..", "references", "schema.json")))
+L, TYPES = S["lists"], S["types"]
+STAGES = ["inputs", "activities", "outputs", "outcomes", "impacts"]
+errors, warnings = [], []
+
+
+def check_value(where, value, lst):
+    if value is not None and value not in L[lst]:
+        errors.append(f"{where}: `{value}` is not one of {', '.join(L[lst])}")
+
+
+def main(path):
+    d = yaml.safe_load(open(path)) or {}
+    meta = d.get("service_activity_metadata") or {}
+    ctx = d.get("assessment_context") or {}
+    pw = d.get("pathway") or {}
+
+    for f, spec in S["fields"]["service_activity_metadata"].items():
+        if spec["required"] == "required" and not meta.get(f):
+            errors.append(f"service_activity_metadata.{f} is required")
+    check_value("category", meta.get("category"), "category")
+    t = meta.get("type")
+    if t is not None:
+        if t not in TYPES:
+            errors.append(f"type `{t}` is not in the type list")
+        elif meta.get("category") and TYPES[t]["category"] != meta["category"]:
+            errors.append(f"type `{t}` belongs to category `{TYPES[t]['category']}`, not `{meta['category']}`")
+    if meta.get("id") and any(c.isspace() for c in str(meta["id"])):
+        errors.append("service_activity_metadata.id must not contain spaces")
+
+    for v in ctx.get("purpose") or []:
+        check_value("assessment_context.purpose", v, "purpose")
+    for v in ctx.get("stakeholders") or []:
+        check_value("assessment_context.stakeholders", v, "stakeholders")
+    check_value("assessment_context.timing", ctx.get("timing"), "timing")
+
+    ids = {}
+    for st in STAGES:
+        nodes = pw.get(st) or []
+        if not nodes:
+            errors.append(f"pathway.{st}: at least one entry is required")
+        for n in nodes:
+            where = f"{st} `{str(n.get('description', '?'))[:40]}`"
+            if not n.get("description"):
+                errors.append(f"{where}: description is required")
+            if n.get("id"):
+                if n["id"] in ids:
+                    errors.append(f"{where}: id `{n['id']}` is used twice")
+                ids[n["id"]] = st
+            if st == "inputs":
+                if not n.get("kind"):
+                    errors.append(f"{where}: kind is required")
+                check_value(f"{where} kind", n.get("kind"), "input_kind")
+                if n.get("indicators") or n.get("evidence"):
+                    errors.append(f"{where}: inputs have no indicators or evidence")
+            if st == "outputs":
+                if not n.get("output_kinds"):
+                    errors.append(f"{where}: output_kinds needs at least one value")
+                for k in n.get("output_kinds") or []:
+                    check_value(f"{where} output_kinds", k, "output_kinds")
+            if st == "outcomes":
+                check_value(f"{where} change_in", n.get("change_in"), "change_in")
+            if st == "impacts":
+                check_value(f"{where} timeframe", n.get("timeframe"), "timeframe")
+            if st in ("outcomes", "impacts"):
+                check_value(f"{where} impact_area", n.get("impact_area"), "impact_area")
+            for i in n.get("indicators") or []:
+                if not i.get("name"):
+                    errors.append(f"{where}: indicator without name")
+                if not i.get("type"):
+                    errors.append(f"{where}: indicator `{i.get('name', '?')}` needs type (quantitative or qualitative)")
+                check_value(f"{where} indicator type", i.get("type"), "indicator_type")
+                check_value(f"{where} collection_method", i.get("collection_method"), "collection_method")
+                check_value(f"{where} availability", i.get("availability"), "availability")
+                check_value(f"{where} effort", i.get("effort"), "effort")
+            for e in n.get("evidence") or []:
+                if not e.get("description"):
+                    errors.append(f"{where}: evidence without description")
+                check_value(f"{where} evidence type", e.get("type"), "evidence_type")
+
+    for a, b in zip(STAGES, STAGES[1:]):
+        reached = set()
+        for n in pw.get(a) or []:
+            for t in n.get("contributes_to") or []:
+                if ids.get(t) != b:
+                    errors.append(f"{a} `{n.get('id')}`: contributes_to `{t}` is not an id in {b}")
+                reached.add(t)
+        for n in pw.get(b) or []:
+            if n.get("id") and n["id"] not in reached:
+                warnings.append(f"{b} `{n['id']}` is not reached from any entry in {a}")
+
+    print(f"{'VALID' if not errors else 'NOT VALID'}: {len(errors)} errors, {len(warnings)} warnings")
+    for e in errors:
+        print("ERROR  ", e)
+    for w in warnings:
+        print("WARNING", w)
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

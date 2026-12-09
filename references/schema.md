@@ -1,0 +1,143 @@
+# Impact pathway schema (v0.9 working state)
+
+Each pathway has three blocks: `service_activity_metadata`, `assessment_context` and `pathway` (inputs → activities → outputs → outcomes → impacts). Stages link to the next stage with `id` and `contributes_to`. Indicators and evidence are optional objects on activities, outputs, outcomes and impacts; inputs have none.
+
+## service_activity_metadata
+
+| field | required | description | values |
+|---|---|---|---|
+| title | required | Name of the service or activity; also the title of the pathway. | free text |
+| category | required | Broad category of the service or activity. A field of its own, chosen first in the entry form; the form then offers only the type values of this category. | training, data_service, software_service, support_and_consulting, community_engagement, coordination_and_policy, other |
+| type | required | Specific kind of service or activity. Must belong to the chosen category. Each value has a fixed rhythm, one_off, recurring or continuous, set in the value list and not entered (C1). | see value list, e.g. single_training_course, regular_training_course, repository, working_group |
+| description | required | Short description of what the service or activity is and does. | free text, 1 to 3 sentences |
+| target_audience | required | Who uses the service or takes part in the activity. | free text |
+| id | required | Unique identifier of the entry. | short text without spaces |
+| language | required | Language the entry is written in. | language code, e.g. en, de |
+| license | optional | Reuse licence of the entry (not of the service or activity). | e.g. CC-BY-4.0 |
+
+## assessment_context
+
+| field | required | description | values |
+|---|---|---|---|
+| infrastructure | optional | Infrastructure or initiative the service or activity belongs to. | free text, e.g. de.NBI, ELIXIR, NFDI consortium |
+| domain | optional | Research field in which the service or activity is used. | free text |
+| purpose | optional | Why the impact pathway is made. Several purposes allowed; the first one is the main purpose. | list of: obtain_funding, legitimize_value, improve_operations, increase_visibility |
+| timing | optional | Whether impact is predicted, monitored or assessed afterwards. | ex_ante, ongoing, ex_post |
+| key_actors | optional | Who provides the service or carries out the activity, e.g. teams or roles. | list of free text |
+| stakeholders | optional | Groups interested in the impact of the service or activity. | list of: funders, management, scientific_community, national_authorities, regional_authorities, initiators, hosts, public |
+
+## inputs
+
+| field | required | description | values |
+|---|---|---|---|
+| description | required | A resource that goes into the service or activity; one entry per resource, at least one entry. | free text |
+| kind | required | Kind of resource. | funding, staff, infrastructure, expertise, partnership, other |
+| contributes_to | optional | Activities this input goes into. | list of activity ids |
+
+## activities
+
+| field | required | description | values |
+|---|---|---|---|
+| description | required | What the team does to provide the service or carry out the activity; at least one entry. | free text |
+| indicators | optional | Indicators of the scale and nature of the activity. | list of indicator objects |
+| evidence | optional | Evidence that shows the activity took place and at what scale. | list of evidence objects |
+| id | optional | Identifier that inputs can refer to. | short text |
+| contributes_to | optional | Outputs this activity produces. | list of output ids |
+
+## outputs
+
+| field | required | description | values |
+|---|---|---|---|
+| description | required | What the activity directly produces; at least one entry. | free text |
+| output_kinds | required | List of one or more kinds of output: does the output change people, create digital artifacts or build relationships? Several kinds can apply to one output (C2). | list of at least one: people, artifacts, relationships |
+| indicators | optional | Indicators that measure the output. | list of indicator objects |
+| evidence | optional | Evidence that shows the output. | list of evidence objects |
+| id | optional | Identifier that activities can refer to. | short text |
+| contributes_to | optional | Outcomes this output contributes to. | list of outcome ids |
+
+## outcomes
+
+| field | required | description | values |
+|---|---|---|---|
+| description | required | What changes for users or partners because of the outputs; at least one entry. | free text |
+| change_in | optional | Where the change shows. | knowledge, behavior, practice, policy, collaboration |
+| impact_area | optional | Which of the nine ELIXIR impact areas the outcome belongs to. Low priority. | nine ELIXIR impact areas |
+| indicators | optional | Indicators that measure the outcome. | list of indicator objects |
+| evidence | optional | Evidence that shows the outcome. | list of evidence objects |
+| id | optional | Identifier used for links. | short text |
+| contributes_to | optional | Impacts this outcome contributes to. | list of impact ids |
+
+## impacts
+
+| field | required | description | values |
+|---|---|---|---|
+| description | required | Long-term effect on community, research field or society; at least one entry. | free text |
+| impact_area | optional | Which of the nine ELIXIR impact areas the impact belongs to. Low priority. | nine ELIXIR impact areas |
+| timeframe | optional | When the effect is expected: short = under 1 year, mid = 1 to 3 years, long = over 3 years. | short, mid, long |
+| indicators | optional | Indicators that measure the impact. | list of indicator objects |
+| evidence | optional | Evidence that shows the impact. | list of evidence objects |
+| id | optional | Identifier that outcomes can refer to. | short text |
+
+## indicator (shared)
+
+| field | required | description | values |
+|---|---|---|---|
+| name | required if used | Name of the indicator. Required in every indicator that is listed. | free text |
+| type | required if used | Whether the indicator is a number or a qualitative statement. Required in every indicator that is listed. | quantitative, qualitative |
+| unit | optional | Unit of measurement. | free text |
+| data_source | optional | Where the data comes from. | free text |
+| collection_method | optional | How the data is collected. | existing_data, text_mining, survey, interview, case_study, logs, other |
+| availability | optional | Whether the data already exists or still has to be collected. | exists, to_collect |
+| limitations | optional | Weaknesses or possible biases of the indicator. | free text |
+| effort | optional | Effort needed to collect the data. | low, medium, high |
+| catalog_ref | optional | Reference to an existing indicator catalogue. | free text or link |
+
+## evidence (shared)
+
+| field | required | description | values |
+|---|---|---|---|
+| type | optional | Kind of evidence. | narrative, case_study, list_of_examples, testimonial, statistics, survey_result, document |
+| description | required if used | What the evidence shows. | free text |
+| link | optional | Where the evidence can be found. | link |
+
+## Types per category (fixed rhythm)
+
+| type | category | rhythm |
+|---|---|---|
+| single_training_course | training | one_off |
+| regular_training_course | training | recurring |
+| online_course | training | continuous |
+| training_materials | training | continuous |
+| repository | data_service | continuous |
+| database | data_service | continuous |
+| data_curation | data_service | continuous |
+| software_tool | software_service | continuous |
+| web_service | software_service | continuous |
+| workflow_platform | software_service | continuous |
+| compute_infrastructure | software_service | continuous |
+| helpdesk | support_and_consulting | continuous |
+| rdm_consulting | support_and_consulting | continuous |
+| working_group | community_engagement | recurring |
+| community_event | community_engagement | one_off |
+| network | community_engagement | continuous |
+| coordination | coordination_and_policy | continuous |
+| policy_engagement | coordination_and_policy | continuous |
+| project | coordination_and_policy | one_off |
+| other | other | not fixed |
+
+## Value lists
+
+- **category**: training, data_service, software_service, support_and_consulting, community_engagement, coordination_and_policy, other
+- **input_kind**: funding, staff, infrastructure, expertise, partnership, other
+- **change_in**: knowledge, behavior, practice, policy, collaboration
+- **impact_area**: research_efficiency, bioinformatics_resource_uptake, scientific_legacy, infrastructure_sustainability, relationship_capital, policy_influence, human_capital, public_awareness, equal_opportunity
+- **timeframe**: short, mid, long
+- **purpose**: obtain_funding, legitimize_value, improve_operations, increase_visibility
+- **timing**: ex_ante, ongoing, ex_post
+- **stakeholders**: funders, management, scientific_community, national_authorities, regional_authorities, initiators, hosts, public
+- **indicator_type**: quantitative, qualitative
+- **collection_method**: existing_data, text_mining, survey, interview, case_study, logs, other
+- **availability**: exists, to_collect
+- **effort**: low, medium, high
+- **evidence_type**: narrative, case_study, list_of_examples, testimonial, statistics, survey_result, document
+- **output_kinds**: people, artifacts, relationships

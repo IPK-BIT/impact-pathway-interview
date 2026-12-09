@@ -1,0 +1,96 @@
+service_activity_metadata:
+  title: e!DAL-PGP Repository
+  category: data_service
+  type: repository
+  description: Research data repository for plant related data that do not fit into domain-specific archives
+  target_audience: Plant scientists
+  id: edal-pgp-repository
+  language: en
+assessment_context:
+  infrastructure: de.NBI, NFDI4BioDiversity, FAIRagro
+  domain: plant sciences
+  purpose:
+  - obtain_funding
+  timing: ongoing
+  key_actors:
+  - IPK Gatersleben
+  stakeholders:
+  - hosts
+  - funders
+pathway:
+  inputs:
+  - id: in-1
+    description: 0.5 FTE for service maintenance
+    kind: staff
+    contributes_to:
+    - act-1
+  activities:
+  - id: act-1
+    description: Operate the repository and keep its software up to date (RSE work)
+    indicators:
+    - name: Working Hours per Week
+      type: quantitative
+      unit: hours per week
+      data_source: time sheets
+      collection_method: existing_data
+      availability: exists
+      effort: low
+      limitations: Booked hours may not separate maintenance from user support
+    evidence:
+    - description: time sheets
+      type: document
+    contributes_to:
+    - out-1
+  outputs:
+  - id: out-1
+    description: Reviewed datasets published with a DOI
+    output_kinds:
+    - artifacts
+    indicators:
+    - name: Number of assigned DOIs
+      type: quantitative
+      unit: number of DOIs
+      data_source: repository database, DataCite
+      collection_method: existing_data
+      availability: exists
+      effort: low
+      limitations: Counts publications only, not size or quality of the datasets
+    evidence:
+    - description: repository report page
+      type: statistics
+    contributes_to:
+    - oc-1
+  outcomes:
+  - id: oc-1
+    description: External scientists find and reuse the published datasets
+    change_in: practice
+    indicators:
+    - name: Number of downloaded and cited datasets
+      type: quantitative
+      unit: number of datasets
+      data_source: repository download statistics; citation data from Google Scholar and Dimensions
+      collection_method: existing_data
+      availability: exists
+      effort: medium
+      limitations: Downloads include bots and repeat access; data citations are often missing or informal
+    evidence:
+    - description: Citation tracking with Google Scholar and Dimensions
+      type: statistics
+    contributes_to:
+    - im-1
+  impacts:
+  - id: im-1
+    description: Data are reused, so others do not have to produce them again
+    impact_area: research_efficiency
+    indicators:
+    - name: Saved amount of time
+      type: quantitative
+      unit: person-months (estimated)
+      data_source: estimate per reused dataset of the effort to recreate it
+      collection_method: other
+      availability: to_collect
+      effort: high
+      limitations: Estimate; depends on assumptions about the effort and cost of recreating the data
+    evidence:
+    - description: Estimate of the time a facility or experiment would need to recreate the data
+      type: case_study

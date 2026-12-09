@@ -1,0 +1,469 @@
+{
+ "version": "0.9 working state",
+ "fields": {
+  "service_activity_metadata": {
+   "title": {
+    "required": "required",
+    "description": "Name of the service or activity; also the title of the pathway.",
+    "values": "free text"
+   },
+   "category": {
+    "required": "required",
+    "description": "Broad category of the service or activity. A field of its own, chosen first in the entry form; the form then offers only the type values of this category.",
+    "values": "training, data_service, software_service, support_and_consulting, community_engagement, coordination_and_policy, other"
+   },
+   "type": {
+    "required": "required",
+    "description": "Specific kind of service or activity. Must belong to the chosen category. Each value has a fixed rhythm, one_off, recurring or continuous, set in the value list and not entered (C1).",
+    "values": "see value list, e.g. single_training_course, regular_training_course, repository, working_group"
+   },
+   "description": {
+    "required": "required",
+    "description": "Short description of what the service or activity is and does.",
+    "values": "free text, 1 to 3 sentences"
+   },
+   "target_audience": {
+    "required": "required",
+    "description": "Who uses the service or takes part in the activity.",
+    "values": "free text"
+   },
+   "id": {
+    "required": "required",
+    "description": "Unique identifier of the entry.",
+    "values": "short text without spaces"
+   },
+   "language": {
+    "required": "required",
+    "description": "Language the entry is written in.",
+    "values": "language code, e.g. en, de"
+   },
+   "license": {
+    "required": "optional",
+    "description": "Reuse licence of the entry (not of the service or activity).",
+    "values": "e.g. CC-BY-4.0"
+   }
+  },
+  "assessment_context": {
+   "infrastructure": {
+    "required": "optional",
+    "description": "Infrastructure or initiative the service or activity belongs to.",
+    "values": "free text, e.g. de.NBI, ELIXIR, NFDI consortium"
+   },
+   "domain": {
+    "required": "optional",
+    "description": "Research field in which the service or activity is used.",
+    "values": "free text"
+   },
+   "purpose": {
+    "required": "optional",
+    "description": "Why the impact pathway is made. Several purposes allowed; the first one is the main purpose.",
+    "values": "list of: obtain_funding, legitimize_value, improve_operations, increase_visibility"
+   },
+   "timing": {
+    "required": "optional",
+    "description": "Whether impact is predicted, monitored or assessed afterwards.",
+    "values": "ex_ante, ongoing, ex_post"
+   },
+   "key_actors": {
+    "required": "optional",
+    "description": "Who provides the service or carries out the activity, e.g. teams or roles.",
+    "values": "list of free text"
+   },
+   "stakeholders": {
+    "required": "optional",
+    "description": "Groups interested in the impact of the service or activity.",
+    "values": "list of: funders, management, scientific_community, national_authorities, regional_authorities, initiators, hosts, public"
+   }
+  },
+  "inputs": {
+   "description": {
+    "required": "required",
+    "description": "A resource that goes into the service or activity; one entry per resource, at least one entry.",
+    "values": "free text"
+   },
+   "kind": {
+    "required": "required",
+    "description": "Kind of resource.",
+    "values": "funding, staff, infrastructure, expertise, partnership, other"
+   },
+   "contributes_to": {
+    "required": "optional",
+    "description": "Activities this input goes into.",
+    "values": "list of activity ids"
+   }
+  },
+  "activities": {
+   "description": {
+    "required": "required",
+    "description": "What the team does to provide the service or carry out the activity; at least one entry.",
+    "values": "free text"
+   },
+   "indicators": {
+    "required": "optional",
+    "description": "Indicators of the scale and nature of the activity.",
+    "values": "list of indicator objects"
+   },
+   "evidence": {
+    "required": "optional",
+    "description": "Evidence that shows the activity took place and at what scale.",
+    "values": "list of evidence objects"
+   },
+   "id": {
+    "required": "optional",
+    "description": "Identifier that inputs can refer to.",
+    "values": "short text"
+   },
+   "contributes_to": {
+    "required": "optional",
+    "description": "Outputs this activity produces.",
+    "values": "list of output ids"
+   }
+  },
+  "outputs": {
+   "description": {
+    "required": "required",
+    "description": "What the activity directly produces; at least one entry.",
+    "values": "free text"
+   },
+   "output_kinds": {
+    "required": "required",
+    "description": "List of one or more kinds of output: does the output change people, create digital artifacts or build relationships? Several kinds can apply to one output (C2).",
+    "values": "list of at least one: people, artifacts, relationships"
+   },
+   "indicators": {
+    "required": "optional",
+    "description": "Indicators that measure the output.",
+    "values": "list of indicator objects"
+   },
+   "evidence": {
+    "required": "optional",
+    "description": "Evidence that shows the output.",
+    "values": "list of evidence objects"
+   },
+   "id": {
+    "required": "optional",
+    "description": "Identifier that activities can refer to.",
+    "values": "short text"
+   },
+   "contributes_to": {
+    "required": "optional",
+    "description": "Outcomes this output contributes to.",
+    "values": "list of outcome ids"
+   }
+  },
+  "outcomes": {
+   "description": {
+    "required": "required",
+    "description": "What changes for users or partners because of the outputs; at least one entry.",
+    "values": "free text"
+   },
+   "change_in": {
+    "required": "optional",
+    "description": "Where the change shows.",
+    "values": "knowledge, behavior, practice, policy, collaboration"
+   },
+   "impact_area": {
+    "required": "optional",
+    "description": "Which of the nine ELIXIR impact areas the outcome belongs to. Low priority.",
+    "values": "nine ELIXIR impact areas"
+   },
+   "indicators": {
+    "required": "optional",
+    "description": "Indicators that measure the outcome.",
+    "values": "list of indicator objects"
+   },
+   "evidence": {
+    "required": "optional",
+    "description": "Evidence that shows the outcome.",
+    "values": "list of evidence objects"
+   },
+   "id": {
+    "required": "optional",
+    "description": "Identifier used for links.",
+    "values": "short text"
+   },
+   "contributes_to": {
+    "required": "optional",
+    "description": "Impacts this outcome contributes to.",
+    "values": "list of impact ids"
+   }
+  },
+  "impacts": {
+   "description": {
+    "required": "required",
+    "description": "Long-term effect on community, research field or society; at least one entry.",
+    "values": "free text"
+   },
+   "impact_area": {
+    "required": "optional",
+    "description": "Which of the nine ELIXIR impact areas the impact belongs to. Low priority.",
+    "values": "nine ELIXIR impact areas"
+   },
+   "timeframe": {
+    "required": "optional",
+    "description": "When the effect is expected: short = under 1 year, mid = 1 to 3 years, long = over 3 years.",
+    "values": "short, mid, long"
+   },
+   "indicators": {
+    "required": "optional",
+    "description": "Indicators that measure the impact.",
+    "values": "list of indicator objects"
+   },
+   "evidence": {
+    "required": "optional",
+    "description": "Evidence that shows the impact.",
+    "values": "list of evidence objects"
+   },
+   "id": {
+    "required": "optional",
+    "description": "Identifier that outcomes can refer to.",
+    "values": "short text"
+   }
+  },
+  "indicator (shared)": {
+   "name": {
+    "required": "required if used",
+    "description": "Name of the indicator. Required in every indicator that is listed.",
+    "values": "free text"
+   },
+   "type": {
+    "required": "required if used",
+    "description": "Whether the indicator is a number or a qualitative statement. Required in every indicator that is listed.",
+    "values": "quantitative, qualitative"
+   },
+   "unit": {
+    "required": "optional",
+    "description": "Unit of measurement.",
+    "values": "free text"
+   },
+   "data_source": {
+    "required": "optional",
+    "description": "Where the data comes from.",
+    "values": "free text"
+   },
+   "collection_method": {
+    "required": "optional",
+    "description": "How the data is collected.",
+    "values": "existing_data, text_mining, survey, interview, case_study, logs, other"
+   },
+   "availability": {
+    "required": "optional",
+    "description": "Whether the data already exists or still has to be collected.",
+    "values": "exists, to_collect"
+   },
+   "limitations": {
+    "required": "optional",
+    "description": "Weaknesses or possible biases of the indicator.",
+    "values": "free text"
+   },
+   "effort": {
+    "required": "optional",
+    "description": "Effort needed to collect the data.",
+    "values": "low, medium, high"
+   },
+   "catalog_ref": {
+    "required": "optional",
+    "description": "Reference to an existing indicator catalogue.",
+    "values": "free text or link"
+   }
+  },
+  "evidence (shared)": {
+   "type": {
+    "required": "optional",
+    "description": "Kind of evidence.",
+    "values": "narrative, case_study, list_of_examples, testimonial, statistics, survey_result, document"
+   },
+   "description": {
+    "required": "required if used",
+    "description": "What the evidence shows.",
+    "values": "free text"
+   },
+   "link": {
+    "required": "optional",
+    "description": "Where the evidence can be found.",
+    "values": "link"
+   }
+  }
+ },
+ "types": {
+  "single_training_course": {
+   "category": "training",
+   "rhythm": "one_off"
+  },
+  "regular_training_course": {
+   "category": "training",
+   "rhythm": "recurring"
+  },
+  "online_course": {
+   "category": "training",
+   "rhythm": "continuous"
+  },
+  "training_materials": {
+   "category": "training",
+   "rhythm": "continuous"
+  },
+  "repository": {
+   "category": "data_service",
+   "rhythm": "continuous"
+  },
+  "database": {
+   "category": "data_service",
+   "rhythm": "continuous"
+  },
+  "data_curation": {
+   "category": "data_service",
+   "rhythm": "continuous"
+  },
+  "software_tool": {
+   "category": "software_service",
+   "rhythm": "continuous"
+  },
+  "web_service": {
+   "category": "software_service",
+   "rhythm": "continuous"
+  },
+  "workflow_platform": {
+   "category": "software_service",
+   "rhythm": "continuous"
+  },
+  "compute_infrastructure": {
+   "category": "software_service",
+   "rhythm": "continuous"
+  },
+  "helpdesk": {
+   "category": "support_and_consulting",
+   "rhythm": "continuous"
+  },
+  "rdm_consulting": {
+   "category": "support_and_consulting",
+   "rhythm": "continuous"
+  },
+  "working_group": {
+   "category": "community_engagement",
+   "rhythm": "recurring"
+  },
+  "community_event": {
+   "category": "community_engagement",
+   "rhythm": "one_off"
+  },
+  "network": {
+   "category": "community_engagement",
+   "rhythm": "continuous"
+  },
+  "coordination": {
+   "category": "coordination_and_policy",
+   "rhythm": "continuous"
+  },
+  "policy_engagement": {
+   "category": "coordination_and_policy",
+   "rhythm": "continuous"
+  },
+  "project": {
+   "category": "coordination_and_policy",
+   "rhythm": "one_off"
+  },
+  "other": {
+   "category": "other",
+   "rhythm": "not fixed"
+  }
+ },
+ "lists": {
+  "category": [
+   "training",
+   "data_service",
+   "software_service",
+   "support_and_consulting",
+   "community_engagement",
+   "coordination_and_policy",
+   "other"
+  ],
+  "input_kind": [
+   "funding",
+   "staff",
+   "infrastructure",
+   "expertise",
+   "partnership",
+   "other"
+  ],
+  "change_in": [
+   "knowledge",
+   "behavior",
+   "practice",
+   "policy",
+   "collaboration"
+  ],
+  "impact_area": [
+   "research_efficiency",
+   "bioinformatics_resource_uptake",
+   "scientific_legacy",
+   "infrastructure_sustainability",
+   "relationship_capital",
+   "policy_influence",
+   "human_capital",
+   "public_awareness",
+   "equal_opportunity"
+  ],
+  "timeframe": [
+   "short",
+   "mid",
+   "long"
+  ],
+  "purpose": [
+   "obtain_funding",
+   "legitimize_value",
+   "improve_operations",
+   "increase_visibility"
+  ],
+  "timing": [
+   "ex_ante",
+   "ongoing",
+   "ex_post"
+  ],
+  "stakeholders": [
+   "funders",
+   "management",
+   "scientific_community",
+   "national_authorities",
+   "regional_authorities",
+   "initiators",
+   "hosts",
+   "public"
+  ],
+  "indicator_type": [
+   "quantitative",
+   "qualitative"
+  ],
+  "collection_method": [
+   "existing_data",
+   "text_mining",
+   "survey",
+   "interview",
+   "case_study",
+   "logs",
+   "other"
+  ],
+  "availability": [
+   "exists",
+   "to_collect"
+  ],
+  "effort": [
+   "low",
+   "medium",
+   "high"
+  ],
+  "evidence_type": [
+   "narrative",
+   "case_study",
+   "list_of_examples",
+   "testimonial",
+   "statistics",
+   "survey_result",
+   "document"
+  ],
+  "output_kinds": [
+   "people",
+   "artifacts",
+   "relationships"
+  ]
+ }
+}
