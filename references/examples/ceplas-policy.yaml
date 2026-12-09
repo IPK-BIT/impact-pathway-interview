@@ -1,0 +1,300 @@
+schema_version: '0.10'
+service_activity_metadata:
+  title: Adoption of a Research Data Policy (CEPLAS)
+  category: coordination_and_policy
+  type: policy_engagement
+  description: CEPLAS adopts a research data policy that applies to all projects funded by the cluster and sets out how research data are organised and shared as ARCs. The policy is accompanied by incentives
+    (access to funds – such as open access publication fees – only for compliant projects), data stewardship, training, validation and monitoring.
+  target_audience: Researchers in projects funded by CEPLAS or applying for certain CEPLAS funding (e.g. open access publication fees)
+  id: ceplas-policy
+  language: en
+  license: CC-BY-4.0
+assessment_context:
+  infrastructure: CEPLAS (Cluster of Excellence on Plant Sciences)
+  domain: plant sciences
+  purpose:
+  - improve_operations
+  timing: ongoing
+  key_actors:
+  - CEPLAS Data team (data stewards)
+  - CEPLAS speakers and coordination office
+  stakeholders:
+  - funders
+  - management
+  - initiators
+  - hosts
+pathway:
+  inputs:
+  - id: in-2
+    description: CEPLAS Data Team
+    kind: staff
+    contributes_to:
+    - act-2
+    - act-1
+    - act-3
+    - act-4
+  - id: in-1
+    description: (Mandate of the) CEPLAS steering committee and speakers
+    kind: staff
+    contributes_to:
+    - act-1
+    - act-5
+  - id: in-3
+    description: DataHUB (GitLab)
+    kind: infrastructure
+    contributes_to:
+    - act-3
+    - act-4
+  - id: in-4
+    description: ARChive (Invenio)
+    kind: infrastructure
+    contributes_to:
+    - act-4
+  - id: in-5
+    description: CEPLAS funds for incentives
+    kind: funding
+    contributes_to:
+    - act-5
+  activities:
+  - id: act-1
+    description: Draft, adopt and publish the research data policy; define incentives and sanctions
+    evidence:
+    - description: Published CEPLAS research data policy
+      type: document
+      link: https://doi.org/10.5281/zenodo.21456568
+    contributes_to:
+    - out-1
+  - id: act-2
+    description: 'Data stewardship: trainings, workshops, first-level support (F2F, chat, helpdesk, support meetings); explain to and convince researchers at all levels'
+    indicators:
+    - name: Count of training / support events
+      type: quantitative
+      unit: count
+      data_source: Data team records (helpdesk, event list)
+      collection_method: existing_data
+      availability: to_collect
+      effort: low
+    contributes_to:
+    - out-2
+  - id: act-3
+    description: 'Data management, curation and QC: curate, validate, and review ARCs (for publication or project hand-over)'
+    indicators:
+    - name: Number of distinct CEPLAS ARC repositories with curation or validation activity during the reporting period
+      type: quantitative
+      unit: repositories
+      data_source: GitLab API
+      collection_method: logs
+      availability: to_collect
+      effort: medium
+      limitations: Counts repositories, not work volume, quality, or staff effort; attribution depends on consistently identifying curation or validation activity in repository records; results cannot be
+        split between handover and publication because validation purpose is not consistently recorded
+    evidence:
+    - description: Dated GitLab API export listing distinct ARC repositories and the qualifying curation or validation records for each
+      type: statistics
+    contributes_to:
+    - out-3
+    - out-4
+  - id: act-4
+    description: Review and revise ARCs on DataHUB for publication; publish them via ARChive and assign DOIs
+    indicators:
+    - name: Number of CEPLAS ARC publication requests in Invenio, by open/closed status at the reporting date
+      type: quantitative
+      unit: requests
+      data_source: ARChive Invenio API (CEPLAS publication community)
+      collection_method: logs
+      availability: to_collect
+      effort: low
+      limitations: Open requests show the current backlog; closed requests do not necessarily mean a DOI was assigned, which is measured separately
+    evidence:
+    - description: Dated Invenio API export of CEPLAS publication requests with their current open/closed status
+      type: statistics
+    contributes_to:
+    - out-4
+  - id: act-5
+    description: Grant incentives (e.g. open access publication fees) only to compliant projects; apply mild sanctions
+    contributes_to:
+    - out-5
+  outputs:
+  - id: out-1
+    description: Research data policy adopted and published
+    output_kinds:
+    - artifacts
+    evidence:
+    - description: Published CEPLAS research data policy
+      type: document
+      link: https://doi.org/10.5281/zenodo.21456568
+    contributes_to:
+    - oc-1
+  - id: out-2
+    description: Trained researchers who create ARCs themselves
+    output_kinds:
+    - people
+    indicators:
+    - name: Total participant attendances at CEPLAS training events
+      type: quantitative
+      unit: attendances
+      data_source: Attendance lists
+      collection_method: existing_data
+      availability: to_collect
+      effort: low
+      limitations: Repeat attendance by the same person is counted more than once
+    evidence:
+    - description: Aggregated attendance totals from CEPLAS training event lists
+      type: statistics
+    contributes_to:
+    - oc-2
+  - id: out-3
+    description: Validated ARCs that meet the policy metadata criteria, for project handover or possible publication
+    output_kinds:
+    - artifacts
+    indicators:
+    - name: Count of ARCs that pass the CEPLAS validations
+      type: quantitative
+      unit: count
+      data_source: DataHUB validation unit test reports
+      collection_method: logs
+      availability: to_collect
+      effort: low
+      limitations: Validation checks metadata completeness, not data quality. DataHUB does not consistently record whether validation was for project handover or publication, so results cannot be disaggregated
+        by purpose.
+    evidence:
+    - description: Dated DataHUB validation reports generated on demand for the assessment
+      type: statistics
+    contributes_to:
+    - oc-3
+  - id: out-4
+    description: Published ARCs with a DOI
+    output_kinds:
+    - artifacts
+    indicators:
+    - name: Cumulative count of CEPLAS ARCs with a DOI, as of the reporting date
+      type: quantitative
+      unit: count
+      data_source: ARChive CEPLAS community listing or Invenio API
+      collection_method: logs
+      availability: to_collect
+      effort: low
+      limitations: Counts published DOI-registered ARCs, not their reuse
+    - name: New CEPLAS ARCs with a DOI registered during the calendar year
+      type: quantitative
+      unit: count
+      data_source: ARChive CEPLAS community listing or Invenio API
+      collection_method: logs
+      availability: to_collect
+      effort: low
+      limitations: Count by DOI registration date; does not include ARCs still in DataHUB
+    evidence:
+    - description: ARChive CEPLAS community listing or Invenio export used to calculate the counts; record the retrieval date
+      type: statistics
+      link: https://archive.nfdi4plants.org/communities/ceplas/
+    contributes_to:
+    - oc-4
+  - id: out-5
+    description: CEPLAS funding decisions recorded against ARC availability, with grant outcomes
+    output_kinds:
+    - artifacts
+    indicators:
+    - name: Number of CEPLAS funding decisions linked to an ARC, split by grant outcome (yes/no)
+      type: quantitative
+      unit: decisions
+      data_source: CEPLAS coordination office decision records
+      collection_method: existing_data
+      availability: to_collect
+      limitations: Counts decisions, not funding amounts or subsequent ARC reuse
+    evidence:
+    - description: CEPLAS coordination office decision records linking each funding decision to the relevant ARC and recording whether funds were granted (yes/no)
+      type: statistics
+    contributes_to:
+    - oc-5
+  outcomes:
+  - id: oc-1
+    description: Researchers in CEPLAS projects know the policy and see ARCs as a FAIR RDM solution
+    change_in: knowledge
+    contributes_to:
+    - im-1
+  - id: oc-2
+    description: Researchers create ARCs to manage and share their project data, starting with early-level “better-than-not” ARCs
+    change_in: practice
+    impact_area: research_efficiency
+    indicators:
+    - name: Count of ARCs in DataHUB
+      type: quantitative
+      unit: count
+      data_source: GitLab API
+      collection_method: logs
+      availability: to_collect
+      effort: low
+      limitations: Counts ARCs, not their quality
+    - name: count of ARCs shared within CEPLAS
+      type: quantitative
+      unit: count
+      data_source: GitLab API
+      collection_method: logs
+      availability: to_collect
+      effort: low
+    evidence:
+    - description: Dated DataHUB export or API response showing ARC records and sharing status
+      type: statistics
+    contributes_to:
+    - im-1
+    - im-2
+  - id: oc-3
+    description: ARCs are shared and reused across projects and institutes
+    change_in: collaboration
+    impact_area: relationship_capital
+    contributes_to:
+    - im-2
+    - im-3
+  - id: oc-4
+    description: Researchers outside CEPLAS find and reuse published ARCs in their research
+    change_in: practice
+    impact_area: research_efficiency
+    contributes_to:
+    - im-1
+  - id: oc-5
+    description: More CEPLAS projects comply with the policy
+    change_in: behavior
+    indicators:
+    - name: 'Share of CEPLAS projects that comply with the policy: projects with at least one ARC that passes the CEPLAS validations ÷ all CEPLAS-funded projects × 100'
+      type: quantitative
+      unit: percent
+      data_source: DataHUB validation reports; CEPLAS project list
+      collection_method: logs
+      availability: to_collect
+      effort: low
+      limitations: Needs a complete list of funded projects; validation measures metadata completeness only; results are generated on demand, so retain dated reports for reproducibility; record a baseline
+        before policy adoption
+    evidence:
+    - description: Dated DataHUB validation reports generated for the assessment and the complete CEPLAS-funded project list used for the calculation; archive both with the result
+      type: statistics
+    contributes_to:
+    - im-4
+  impacts:
+  - id: im-1
+    description: CEPLAS research data remain findable, accessible and reusable in the long term
+    impact_area: scientific_legacy
+    timeframe: long
+  - id: im-2
+    description: Research collaboration within the cluster, across institute borders
+    impact_area: relationship_capital
+    timeframe: mid
+    indicators:
+    - name: Number of publications co-authored by researchers from different institutes
+      type: quantitative
+      unit: publications
+      data_source: CEPLAS publication list and institute affiliations
+      collection_method: existing_data
+      availability: to_collect
+      effort: medium
+      limitations: Proxy for cross-institute collaboration; does not show ARC reuse and cannot establish that the policy caused the collaboration
+    evidence:
+    - description: Dated publication list used to identify multi-institute co-authored publications
+      type: statistics
+  - id: im-3
+    description: Research collaboration beyond the cluster
+    impact_area: relationship_capital
+    timeframe: mid
+  - id: im-4
+    description: CEPLAS meets funder requirements for research data and serves as a model for other clusters
+    impact_area: policy_influence
+    timeframe: long
