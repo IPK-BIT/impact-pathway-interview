@@ -249,12 +249,24 @@ def convert(path):
                                ("collection_method", "collection_method"), ("availability", "availability"),
                                ("effort", "effort"), ("limitations", "limitations"), ("catalog_ref", "catalog_ref")]:
                     if g(r, h): hit[key] = g(r, h)
+                ignored = [h for h in ("evidence_type", "link") if g(r, h)]
+                if ignored:
+                    warnings.append(f"Indicator details row {r}: {' and '.join(ignored)} filled on an indicator row; "
+                                    "they belong to evidence and were ignored (add an evidence row for them)")
 
     n_ind = 0
     for s in STAGES:
         for n in nodes[s]:
+            for e in n.get("evidence", []):
+                if e.get("type") and L.get("evidence_type") and e["type"] not in L["evidence_type"]:
+                    errors.append(f"{s} evidence `{e['description'][:40]}`: type `{e['type']}` is not one of "
+                                  f"{', '.join(L['evidence_type'])} (one value only)")
             for i in n.get("indicators", []):
                 n_ind += 1
+                for key, lst in (("type", "indicator_type"), ("collection_method", "collection_method"),
+                                 ("availability", "availability"), ("effort", "effort")):
+                    if i.get(key) and L.get(lst) and i[key] not in L[lst]:
+                        errors.append(f"{s} indicator `{i['name'][:40]}`: {key} `{i[key]}` is not one of {', '.join(L[lst])}")
                 if "type" not in i:
                     errors.append(f"{s} indicator `{i['name'][:40]}`: type (quantitative/qualitative) missing; "
                                   "set it in sheet Indicator details (required for every indicator)")

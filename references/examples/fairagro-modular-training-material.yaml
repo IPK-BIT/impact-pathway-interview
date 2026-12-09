@@ -1,0 +1,309 @@
+schema_version: '0.10'
+service_activity_metadata:
+  title: FAIRagro modular training material
+  category: training_material
+  type: teaching_material
+  description: Modular, structured training materials on agrosystem-specific research data management, consisting of teaching scripts (with learning objectives), slides with presenter notes and worksheets.
+  target_audience: RDM multipliers in the agrosystem research domain who want to conduct targeted, discipline-specific RDM training for researchers
+  id: fairagro-modular-training-material
+  language: en
+  license: CC-BY-4.0
+assessment_context:
+  infrastructure: FAIRagro
+  domain: agrosystem sciences
+  purpose:
+  - improve_operations
+  - legitimize_value
+  timing: ongoing
+  key_actors:
+  - FAIRagro training coordinator
+  - data stewards
+  stakeholders:
+  - management
+  - initiators
+  - scientific_community
+pathway:
+  inputs:
+  - id: in-1
+    description: Material from conducted training courses
+    kind: other
+    contributes_to:
+    - act-1
+  - id: in-2
+    description: Data steward, student assistant and training coordinator time
+    kind: staff
+    contributes_to:
+    - act-2
+  - id: in-3
+    description: Marketing time
+    kind: staff
+    contributes_to:
+    - act-3
+  - id: in-4
+    description: Training coordinator time
+    kind: staff
+    contributes_to:
+    - act-3
+  - id: in-5
+    description: Student assistant, training coordinator and marketing time
+    kind: staff
+    contributes_to:
+    - act-4
+  activities:
+  - id: act-1
+    description: Select and update training material and teaching scripts
+    indicator: Number of modules and teaching scripts updated
+    evidence:
+    - description: Material in FAIRagro Cloud (link to be added)
+      type: document
+      link: https://drive.google.com/drive/folders/1ZrrD6lTDBl821iqU5imn_0Q4bjpOwClH?usp=drive_link
+    contributes_to:
+    - out-1
+    indicators:
+    - name: Number of modules and teaching scripts updated
+      type: quantitative
+      unit: count
+      data_source: FAIRagro Cloud
+      collection_method: existing_data
+      availability: exists
+      effort: low
+  - id: act-2
+    description: Break the material down into bricks and set up the folder structure
+    indicator: Number of bricks (files)
+    evidence:
+    - description: Folder structure in FAIRagro Cloud (link to be added)
+      type: statistics
+    contributes_to:
+    - out-2
+    indicators:
+    - name: Number of bricks (files)
+      type: quantitative
+      unit: count
+      data_source: FAIRagro Cloud; GitHub
+      collection_method: existing_data
+      availability: exists
+      effort: low
+  - id: act-3
+    description: 'Outreach: presentation of concept and material (oral and written)'
+    indicator: Number of presentations given
+    evidence:
+    - description: FAIRagro Portal and KnowledgeBase entries, DOI of presentation, meeting agendas
+      type: list_of_examples
+    contributes_to:
+    - out-3
+    indicators:
+    - name: Number of presentations given
+      type: quantitative
+      unit: count
+      data_source: List of presentations
+      collection_method: existing_data
+      availability: exists
+      effort: low
+  - id: act-4
+    description: 'Outreach: create a screencast tutorial on how to use the material'
+    indicator: Number of tutorial videos produced
+    evidence:
+    - description: DOI/URL of video tutorials
+      type: list_of_examples
+      link: https://doi.org/10.5281/zenodo.22686654
+    contributes_to:
+    - out-4
+    indicators:
+    - name: Number of tutorial videos produced
+      type: quantitative
+      unit: count
+      data_source: Tutorial publication
+      collection_method: existing_data
+      availability: exists
+      effort: low
+  outputs:
+  - id: out-1
+    description: Modular training material published openly on Zenodo and FRL
+    output_kinds:
+    - artifacts
+    indicator: Views and downloads on Zenodo and FRL
+    evidence:
+    - description: Zenodo record (link to be added)
+      type: statistics
+      link: https://zenodo.org/records/20055188
+    contributes_to:
+    - oc-1
+    indicators:
+    - name: Views and downloads on Zenodo and FRL
+      type: quantitative
+      unit: count
+      data_source: Zenodo usage statistics
+      collection_method: logs
+      availability: exists
+      effort: low
+      limitations: Views and downloads in FRL are not tracked
+  - id: out-2
+    description: Public GitHub repository of the training material
+    output_kinds:
+    - artifacts
+    indicator: Forks and pull requests in GitHub
+    evidence:
+    - description: GitHub repository records (link to be added)
+      type: statistics
+    contributes_to:
+    - oc-2
+    - oc-3
+    indicators:
+    - name: Forks and pull requests in GitHub
+      type: quantitative
+      unit: count
+      data_source: GitHub
+      collection_method: logs
+      availability: exists
+      effort: low
+      limitations: Downloads of single files (bricks) are not tracked
+  - id: out-3
+    description: Concept and material presented to the RDM training community (talks, FAIRagro Portal, KnowledgeBase)
+    output_kinds:
+    - people
+    - relationships
+    contributes_to:
+    - oc-4
+  - id: out-4
+    description: Tutorial on how to use the material published
+    output_kinds:
+    - artifacts
+    indicator: Views of the tutorial
+    evidence:
+    - description: Tutorial publication (DOI to be added)
+      type: statistics
+      link: https://doi.org/10.5281/zenodo.22686654
+    - description: Tutorial video on YouTube
+      type: statistics
+      link: https://www.youtube.com/watch?v=qTRaMepGTZw
+    contributes_to:
+    - oc-5
+    indicators:
+    - name: Views of the tutorial
+      type: quantitative
+      unit: count
+      data_source: Platform statistics of the tutorial
+      collection_method: logs
+      availability: to_collect
+      effort: low
+      limitations: Not every view of the Zenodo page means that the entire video tutorial has been watched.
+  outcomes:
+  - id: oc-1
+    description: Multipliers create targeted RDM training for researchers
+    change_in: practice
+    impact_area: human_capital
+    indicator: Number of trainings based on the modular material
+    evidence:
+    - description: Training announcements, feedback from trainers, issues and comments in GitHub
+      type: list_of_examples
+    contributes_to:
+    - im-1
+    indicators:
+    - name: Number of trainings based on the modular material
+      type: quantitative
+      unit: count
+      data_source: Training announcements, trainer feedback
+      collection_method: other
+      availability: to_collect
+      effort: medium
+      limitations: Depends on trainers reporting their use
+  - id: oc-2
+    description: Multipliers adapt the material and add it to the material pool
+    change_in: practice
+    impact_area: human_capital
+    indicator: Number of adapted training material published
+    evidence:
+    - description: Pull requests in GitHub
+      type: statistics
+    contributes_to:
+    - im-1
+    indicators:
+    - name: Adapted training material published (pull requests)
+      type: quantitative
+      unit: count
+      data_source: GitHub
+      collection_method: logs
+      availability: exists
+      effort: low
+  - id: oc-3
+    description: Training material is sustainably maintained in the agricultural RDM multiplier community
+    change_in: practice
+    impact_area: human_capital
+    indicator: Number of active contributors in GitHub; citations of the Zenodo/FRL publication
+    evidence:
+    - description: GitHub contributor and traffic statistics
+      type: statistics
+    contributes_to:
+    - im-1
+    indicators:
+    - name: Active contributors in GitHub
+      type: quantitative
+      unit: persons
+      data_source: GitHub contributor and traffic statistics
+      collection_method: logs
+      availability: exists
+      effort: low
+    - name: Citations of the Zenodo/FRL publication
+      type: quantitative
+      unit: count
+      data_source: Zenodo, citation databases
+      collection_method: existing_data
+      availability: to_collect
+      effort: medium
+      limitations: Not every citation is recognised by us
+  - id: oc-4
+    description: RDM training community discusses adoption of the EduBricks concept
+    change_in: knowledge
+    impact_area: public_awareness
+    indicator: Number of requests from the RDM (training) community to present the material (e.g. Section EduTrain, RDMT4NFDI)
+    evidence:
+    - description: Emails, minutes, invitations
+      type: list_of_examples
+    contributes_to:
+    - im-2
+    indicators:
+    - name: Requests from the RDM (training) community to present the material
+      type: quantitative
+      unit: count
+      data_source: Emails, invitations
+      collection_method: existing_data
+      availability: exists
+      effort: low
+  - id: oc-5
+    description: Multipliers use the material without further support
+    change_in: practice
+    impact_area: human_capital
+    contributes_to:
+    - im-1
+  impacts:
+  - id: im-1
+    description: RDM training is embedded in agricultural science curricula and in the training offerings of agricultural institutes
+    timeframe: long
+    indicator: Regular training offerings based on the material
+    evidence:
+    - description: Curricula, training announcements
+      type: narrative
+    indicators:
+    - name: Regular training offerings based on the material in curricula and institutes
+      type: qualitative
+      data_source: Curricula, training announcements
+      collection_method: existing_data
+      availability: to_collect
+      effort: high
+      limitations: Hard to attribute to the material
+  - id: im-2
+    description: Other (discipline-specific) RDM training material is published in a similar modular structure
+    timeframe: mid
+    indicator: Number of new modular material published that cites our material
+    evidence:
+    - description: DOIs/URLs of new material
+      type: list_of_examples
+    indicators:
+    - name: Number of new modular material published that cites our material
+      type: quantitative
+      unit: count
+      data_source: DOIs/URLs of new material
+      collection_method: existing_data
+      availability: to_collect
+      effort: medium
+      limitations: Not every adoption of the concept cites the material, not every citation is recognised by us

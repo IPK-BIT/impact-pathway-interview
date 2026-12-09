@@ -21,6 +21,8 @@ Additions:
 - `scripts/migrate.py` lifts 0.9 files: adds `schema_version`, moves `training_materials` to `training_material`, adds missing ids.
 - `convert_template.py` checks values against `references/schema.json` instead of the uploaded file's Lists sheet, warns about older template copies, lifts `training_materials` and ignores `*` in column headers.
 - Missing ids and missing indicator `type` are always errors, in `validate.py`, `convert_template.py` and `yaml_to_template.py`. In the template every indicator needs a row in sheet Indicator details with its `indicator_type`.
+- `convert_template.py` also checks the values in sheet Indicator details (evidence_type, collection_method, availability, effort) and warns when evidence fields are filled on an indicator row.
+- New examples: CEPLAS research data policy (Dominik) and FAIRagro modular training material (Sophie).
 - The Excel template carries its version (sheet Lists, column `schema_version`, and the subtitle on Start here).
 
 ## 0.9
