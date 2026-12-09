@@ -6,6 +6,7 @@ A file without schema_version follows the 0.9 rules. Migration 0.9 -> 0.10:
   - schema_version: "0.10" is added at the top
   - type training_materials moved from category training to training_material
   - every pathway entry gets an id if it has none (in-N, act-N, out-N, oc-N, im-N)
+Renamed types (e.g. selflearning_material -> self_learning_material) are fixed in any version.
 The original file is not changed; the result goes to out.yaml
 (default: <name>_v<version>.yaml next to the input). Every change is listed.
 Run validate.py on the result afterwards.
@@ -62,6 +63,11 @@ def main(path, out=None):
         if step is None:
             sys.exit(f"Don't know how to migrate from schema_version {v!r} to {S['version']}")
         v = step(d, changes)
+    meta = d.get("service_activity_metadata") or {}
+    new = S.get("renamed_types", {}).get(meta.get("type"))
+    if new:
+        changes.append(f"type {meta['type']} -> {new} (renamed)")
+        meta["type"] = new
     if old == S["version"] and not changes:
         print(f"Already at schema_version {S['version']}; nothing to do.")
         return

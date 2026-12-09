@@ -13,8 +13,10 @@ Breaking changes (0.9 files fail validation until migrated):
 
 Additions:
 
+- Type `selflearning_material` (only in drafts of 0.10) is now `self_learning_material`; `migrate.py` and `convert_template.py` fix the old name, `validate.py` points to it.
+- Sharper descriptions separate the type `partnership` from the input kind `partnership` and from the type `network`.
 - Every type has a one-line description (sheet Lists, column `type_description`; `schema.json` types; `schema.md`).
-- Category `training_material` with the types `training_materials`, `teaching_material`, `selflearning_material` and `didactic_material` (all continuous).
+- Category `training_material` with the types `training_materials`, `teaching_material`, `self_learning_material` and `didactic_material` (all continuous).
 - Type `partnership` in category `community_engagement` (continuous).
 - `scripts/migrate.py` lifts 0.9 files: adds `schema_version`, moves `training_materials` to `training_material`, adds missing ids.
 - `convert_template.py` checks values against `references/schema.json` instead of the uploaded file's Lists sheet, warns about older template copies, lifts `training_materials` and ignores `*` in column headers.

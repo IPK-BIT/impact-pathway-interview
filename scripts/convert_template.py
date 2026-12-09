@@ -92,6 +92,10 @@ def convert(path):
         if val is not None:
             target[field] = val
 
+    if meta.get("type") in S.get("renamed_types", {}):
+        newt = S["renamed_types"][meta["type"]]
+        warnings.append(f"Pathway: type {meta['type']} renamed to {newt}")
+        meta["type"] = newt
     if meta.get("type") == "training_materials" and meta.get("category") == "training":
         meta["category"] = "training_material"
         warnings.append("Pathway: category training changed to training_material "

@@ -6,6 +6,9 @@
  "older_versions": {
   "0.9": "no schema_version field; lift with scripts/migrate.py"
  },
+ "renamed_types": {
+  "selflearning_material": "self_learning_material"
+ },
  "fields": {
   "file (top level)": {
    "schema_version": {
@@ -96,7 +99,7 @@
    },
    "kind": {
     "required": "required",
-    "description": "Kind of resource.",
+    "description": "Kind of resource. partnership here means resources contributed by partners (staff, data, money), not the service type partnership.",
     "values": "funding, staff, infrastructure, expertise, partnership, other"
    },
    "id": {
@@ -329,7 +332,7 @@
    "rhythm": "continuous",
    "description": "Material trainers use to run a course: slides with speaker notes, scripts, worksheets, exercises."
   },
-  "selflearning_material": {
+  "self_learning_material": {
    "category": "training_material",
    "rhythm": "continuous",
    "description": "Material learners work through alone, without a course around it: tutorials, screencasts, guides."
@@ -397,12 +400,12 @@
   "network": {
    "category": "community_engagement",
    "rhythm": "continuous",
-   "description": "A lasting network of people or institutions that exchange and cooperate."
+   "description": "An open, lasting network of many people or institutions that exchange and cooperate without a formal agreement between all members."
   },
   "partnership": {
    "category": "community_engagement",
    "rhythm": "continuous",
-   "description": "A lasting formal cooperation between two or more institutions or initiatives."
+   "description": "A formal, lasting cooperation between a few named institutions or initiatives, usually based on an agreement. Not the same as the input kind partnership."
   },
   "coordination": {
    "category": "coordination_and_policy",

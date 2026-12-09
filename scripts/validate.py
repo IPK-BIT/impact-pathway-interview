@@ -44,7 +44,9 @@ def main(path):
     t = meta.get("type")
     if t is not None:
         if t not in TYPES:
-            errors.append(f"type `{t}` is not in the type list")
+            new = S.get("renamed_types", {}).get(t)
+            errors.append(f"type `{t}` is not in the type list"
+                          + (f"; it was renamed to `{new}` (fix with scripts/migrate.py)" if new else ""))
         elif meta.get("category") and TYPES[t]["category"] != meta["category"]:
             errors.append(f"type `{t}` belongs to category `{TYPES[t]['category']}`, not `{meta['category']}`")
     if meta.get("id") and any(c.isspace() for c in str(meta["id"])):

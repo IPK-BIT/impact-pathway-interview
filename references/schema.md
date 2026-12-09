@@ -39,7 +39,7 @@ Each pathway has three blocks: `service_activity_metadata`, `assessment_context`
 | field | required | description | values |
 |---|---|---|---|
 | description | required | A resource that goes into the service or activity; one entry per resource, at least one entry. | free text |
-| kind | required | Kind of resource. | funding, staff, infrastructure, expertise, partnership, other |
+| kind | required | Kind of resource. partnership here means resources contributed by partners (staff, data, money), not the service type partnership. | funding, staff, infrastructure, expertise, partnership, other |
 | id | required | Identifier of the input; required like on every pathway entry. | short text |
 | contributes_to | optional | Activities this input goes into. | list of activity ids |
 
@@ -120,7 +120,7 @@ Pick the type whose description fits best. When two seem to fit, ask the person 
 | online_course | training | continuous | A structured course delivered online, with modules and enrolment or support (an activity, not material). |
 | training_materials | training_material | continuous | General type for mixed training material, or material that fits none of the more specific material types. |
 | teaching_material | training_material | continuous | Material trainers use to run a course: slides with speaker notes, scripts, worksheets, exercises. |
-| selflearning_material | training_material | continuous | Material learners work through alone, without a course around it: tutorials, screencasts, guides. |
+| self_learning_material | training_material | continuous | Material learners work through alone, without a course around it: tutorials, screencasts, guides. |
 | didactic_material | training_material | continuous | Concepts for teaching rather than content: learning objectives, lesson plans, modular course frameworks. |
 | repository | data_service | continuous | A service that stores and publishes research data, usually with persistent identifiers. |
 | database | data_service | continuous | A curated collection of data that users query or browse, e.g. a knowledge base or reference database. |
@@ -133,8 +133,8 @@ Pick the type whose description fits best. When two seem to fit, ask the person 
 | rdm_consulting | support_and_consulting | continuous | Advice on research data management for projects or groups, e.g. help with data management plans. |
 | working_group | community_engagement | recurring | A group that meets regularly to work on a shared topic, e.g. a standards group. |
 | community_event | community_engagement | one_off | An event held once for a community, e.g. a conference, hackathon or meetup. |
-| network | community_engagement | continuous | A lasting network of people or institutions that exchange and cooperate. |
-| partnership | community_engagement | continuous | A lasting formal cooperation between two or more institutions or initiatives. |
+| network | community_engagement | continuous | An open, lasting network of many people or institutions that exchange and cooperate without a formal agreement between all members. |
+| partnership | community_engagement | continuous | A formal, lasting cooperation between a few named institutions or initiatives, usually based on an agreement. Not the same as the input kind partnership. |
 | coordination | coordination_and_policy | continuous | Organising and steering work across groups or institutions, e.g. a coordination office. |
 | policy_engagement | coordination_and_policy | continuous | Developing, adopting or influencing policies, e.g. a research data policy. |
 | project | coordination_and_policy | one_off | A time-limited project with its own goals, funding and end date. |
