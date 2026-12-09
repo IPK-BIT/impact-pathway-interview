@@ -13,6 +13,7 @@ Breaking changes (0.9 files fail validation until migrated):
 
 Additions:
 
+- Every type has a one-line description (sheet Lists, column `type_description`; `schema.json` types; `schema.md`).
 - Category `training_material` with the types `training_materials`, `teaching_material`, `selflearning_material` and `didactic_material` (all continuous).
 - Type `partnership` in category `community_engagement` (continuous).
 - `scripts/migrate.py` lifts 0.9 files: adds `schema_version`, moves `training_materials` to `training_material`, adds missing ids.

@@ -111,32 +111,34 @@ Each pathway has three blocks: `service_activity_metadata`, `assessment_context`
 
 ## Types per category (fixed rhythm)
 
-| type | category | rhythm |
-|---|---|---|
-| single_training_course | training | one_off |
-| regular_training_course | training | recurring |
-| online_course | training | continuous |
-| training_materials | training_material | continuous |
-| teaching_material | training_material | continuous |
-| selflearning_material | training_material | continuous |
-| didactic_material | training_material | continuous |
-| repository | data_service | continuous |
-| database | data_service | continuous |
-| data_curation | data_service | continuous |
-| software_tool | software_service | continuous |
-| web_service | software_service | continuous |
-| workflow_platform | software_service | continuous |
-| compute_infrastructure | software_service | continuous |
-| helpdesk | support_and_consulting | continuous |
-| rdm_consulting | support_and_consulting | continuous |
-| working_group | community_engagement | recurring |
-| community_event | community_engagement | one_off |
-| network | community_engagement | continuous |
-| partnership | community_engagement | continuous |
-| coordination | coordination_and_policy | continuous |
-| policy_engagement | coordination_and_policy | continuous |
-| project | coordination_and_policy | one_off |
-| other | other | not fixed |
+Pick the type whose description fits best. When two seem to fit, ask the person and name both descriptions.
+
+| type | category | rhythm | description |
+|---|---|---|---|
+| single_training_course | training | one_off | A course held once, e.g. a workshop or a one-off summer school. |
+| regular_training_course | training | recurring | A course repeated on a schedule, e.g. every semester or twice a year. |
+| online_course | training | continuous | A structured course delivered online, with modules and enrolment or support (an activity, not material). |
+| training_materials | training_material | continuous | General type for mixed training material, or material that fits none of the more specific material types. |
+| teaching_material | training_material | continuous | Material trainers use to run a course: slides with speaker notes, scripts, worksheets, exercises. |
+| selflearning_material | training_material | continuous | Material learners work through alone, without a course around it: tutorials, screencasts, guides. |
+| didactic_material | training_material | continuous | Concepts for teaching rather than content: learning objectives, lesson plans, modular course frameworks. |
+| repository | data_service | continuous | A service that stores and publishes research data, usually with persistent identifiers. |
+| database | data_service | continuous | A curated collection of data that users query or browse, e.g. a knowledge base or reference database. |
+| data_curation | data_service | continuous | Checking, cleaning, annotating or enriching data, as a service or recurring task. |
+| software_tool | software_service | continuous | Software users install or run themselves, e.g. a library, desktop tool or command-line tool. |
+| web_service | software_service | continuous | Software offered online for users to work with, e.g. a portal, web application or API. |
+| workflow_platform | software_service | continuous | A platform for building and running analysis workflows, e.g. Galaxy or a workflow system. |
+| compute_infrastructure | software_service | continuous | Computing or storage capacity offered to users, e.g. a cluster or cloud. |
+| helpdesk | support_and_consulting | continuous | Answering user questions and support requests, e.g. by ticket, chat or email. |
+| rdm_consulting | support_and_consulting | continuous | Advice on research data management for projects or groups, e.g. help with data management plans. |
+| working_group | community_engagement | recurring | A group that meets regularly to work on a shared topic, e.g. a standards group. |
+| community_event | community_engagement | one_off | An event held once for a community, e.g. a conference, hackathon or meetup. |
+| network | community_engagement | continuous | A lasting network of people or institutions that exchange and cooperate. |
+| partnership | community_engagement | continuous | A lasting formal cooperation between two or more institutions or initiatives. |
+| coordination | coordination_and_policy | continuous | Organising and steering work across groups or institutions, e.g. a coordination office. |
+| policy_engagement | coordination_and_policy | continuous | Developing, adopting or influencing policies, e.g. a research data policy. |
+| project | coordination_and_policy | one_off | A time-limited project with its own goals, funding and end date. |
+| other | other | not fixed | Anything that fits none of the types above; describe it in the description field. |
 
 ## Value lists
 

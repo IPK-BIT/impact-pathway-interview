@@ -306,99 +306,123 @@
  "types": {
   "single_training_course": {
    "category": "training",
-   "rhythm": "one_off"
+   "rhythm": "one_off",
+   "description": "A course held once, e.g. a workshop or a one-off summer school."
   },
   "regular_training_course": {
    "category": "training",
-   "rhythm": "recurring"
+   "rhythm": "recurring",
+   "description": "A course repeated on a schedule, e.g. every semester or twice a year."
   },
   "online_course": {
    "category": "training",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "A structured course delivered online, with modules and enrolment or support (an activity, not material)."
   },
   "training_materials": {
    "category": "training_material",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "General type for mixed training material, or material that fits none of the more specific material types."
   },
   "teaching_material": {
    "category": "training_material",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "Material trainers use to run a course: slides with speaker notes, scripts, worksheets, exercises."
   },
   "selflearning_material": {
    "category": "training_material",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "Material learners work through alone, without a course around it: tutorials, screencasts, guides."
   },
   "didactic_material": {
    "category": "training_material",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "Concepts for teaching rather than content: learning objectives, lesson plans, modular course frameworks."
   },
   "repository": {
    "category": "data_service",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "A service that stores and publishes research data, usually with persistent identifiers."
   },
   "database": {
    "category": "data_service",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "A curated collection of data that users query or browse, e.g. a knowledge base or reference database."
   },
   "data_curation": {
    "category": "data_service",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "Checking, cleaning, annotating or enriching data, as a service or recurring task."
   },
   "software_tool": {
    "category": "software_service",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "Software users install or run themselves, e.g. a library, desktop tool or command-line tool."
   },
   "web_service": {
    "category": "software_service",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "Software offered online for users to work with, e.g. a portal, web application or API."
   },
   "workflow_platform": {
    "category": "software_service",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "A platform for building and running analysis workflows, e.g. Galaxy or a workflow system."
   },
   "compute_infrastructure": {
    "category": "software_service",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "Computing or storage capacity offered to users, e.g. a cluster or cloud."
   },
   "helpdesk": {
    "category": "support_and_consulting",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "Answering user questions and support requests, e.g. by ticket, chat or email."
   },
   "rdm_consulting": {
    "category": "support_and_consulting",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "Advice on research data management for projects or groups, e.g. help with data management plans."
   },
   "working_group": {
    "category": "community_engagement",
-   "rhythm": "recurring"
+   "rhythm": "recurring",
+   "description": "A group that meets regularly to work on a shared topic, e.g. a standards group."
   },
   "community_event": {
    "category": "community_engagement",
-   "rhythm": "one_off"
+   "rhythm": "one_off",
+   "description": "An event held once for a community, e.g. a conference, hackathon or meetup."
   },
   "network": {
    "category": "community_engagement",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "A lasting network of people or institutions that exchange and cooperate."
   },
   "partnership": {
    "category": "community_engagement",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "A lasting formal cooperation between two or more institutions or initiatives."
   },
   "coordination": {
    "category": "coordination_and_policy",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "Organising and steering work across groups or institutions, e.g. a coordination office."
   },
   "policy_engagement": {
    "category": "coordination_and_policy",
-   "rhythm": "continuous"
+   "rhythm": "continuous",
+   "description": "Developing, adopting or influencing policies, e.g. a research data policy."
   },
   "project": {
    "category": "coordination_and_policy",
-   "rhythm": "one_off"
+   "rhythm": "one_off",
+   "description": "A time-limited project with its own goals, funding and end date."
   },
   "other": {
    "category": "other",
-   "rhythm": "not fixed"
+   "rhythm": "not fixed",
+   "description": "Anything that fits none of the types above; describe it in the description field."
   }
  },
  "lists": {

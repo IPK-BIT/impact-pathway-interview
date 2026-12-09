@@ -50,6 +50,7 @@ The person has a service or activity and wants to describe or measure its impact
 
 - One question at a time. Offer options from the schema lists where a field has them.
 - Keep a partial pathway as you go. Before moving on, check the required fields of the current block (`references/schema.md`).
+- For `type`, go by the one-line descriptions in `references/schema.md`. When two types fit (e.g. `teaching_material` and `didactic_material`, or `selflearning_material` and `online_course`), show the person both descriptions and let them choose.
 - `timeframe` of an impact is short (under 1 year), mid (1 to 3 years) or long (over 3 years); ask only if the person has a view.
 - Use only allowed values for list fields. If the person's answer adds detail beyond the value (e.g. "obtain_funding for long-term operation"), keep the value and mention the extra detail in your reply, not in the field.
 - Watch for these common mix-ups and ask about them:
