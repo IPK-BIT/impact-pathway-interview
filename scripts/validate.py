@@ -67,6 +67,13 @@ def main(path):
         errors.append(f"schema_version `{v}` is not supported (current: {S['version']})"
                       + (f"; {hint}" if hint else ""))
 
+    for blk in ("service_activity_metadata", "assessment_context"):
+        unknown = sorted(set(d.get(blk) or {}) - set(S["fields"].get(blk, {})))
+        if unknown:
+            warnings.append(f"{blk}: unknown field(s) {', '.join(unknown)} (not in the schema)")
+    top = sorted(set(d) - {"schema_version", "service_activity_metadata", "assessment_context", "pathway"})
+    if top:
+        warnings.append(f"unknown top-level field(s) {', '.join(top)} (not in the schema)")
     ind_ids = set()
     for f, spec in S["fields"]["service_activity_metadata"].items():
         if spec["required"] == "required" and not meta.get(f):
@@ -96,6 +103,10 @@ def main(path):
             errors.append(f"pathway.{st}: at least one entry is required")
         for n in nodes:
             where = f"{st} `{str(n.get('description', '?'))[:40]}`"
+            unknown = sorted(set(n) - set(S["fields"].get(st, {})))
+            if unknown:
+                warnings.append(f"{where}: unknown field(s) {', '.join(unknown)} (not in the schema; check the spelling, "
+                                "e.g. indicators, not indicator)")
             if not n.get("description"):
                 errors.append(f"{where}: description is required")
             if not n.get("id") and (S["fields"].get(st, {}).get("id") or {}).get("required") == "required":

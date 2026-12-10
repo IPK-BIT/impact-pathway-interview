@@ -21,7 +21,7 @@ STAGES = ["input", "activity", "output", "outcome", "impact"]
 PLURAL = {"input": "inputs", "activity": "activities", "output": "outputs",
           "outcome": "outcomes", "impact": "impacts"}
 PREFIX = {"input": "in", "activity": "act", "output": "out", "outcome": "oc", "impact": "im"}
-ALIAS = {"measured by": "indicators", "output_kind": "output_kinds",
+ALIAS = {"measured by": "indicators", "indicator": "indicators", "output_kind": "output_kinds",
          "impact_area (low priority)": "impact_area"}
 
 

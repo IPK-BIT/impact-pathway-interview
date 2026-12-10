@@ -52,7 +52,15 @@ pathway:
   activities:
   - id: act-1
     description: Select and update training material and teaching scripts
-    indicator: Number of modules and teaching scripts updated
+    indicators:
+    - id: ind-1
+      name: Number of modules updated
+      type: quantitative
+      unit: modules
+    - id: ind-15
+      name: Number of teaching scripts updated
+      type: quantitative
+      unit: teaching scripts
     evidence:
     - indicator_ref:
       - ind-1
@@ -66,18 +74,13 @@ pathway:
       effort: low
     contributes_to:
     - out-1
-    indicators:
-    - id: ind-1
-      name: Number of modules updated
-      type: quantitative
-      unit: modules
-    - id: ind-15
-      name: Number of teaching scripts updated
-      type: quantitative
-      unit: teaching scripts
   - id: act-2
     description: Break the material down into bricks and set up the folder structure
-    indicator: Number of bricks (files)
+    indicators:
+    - id: ind-2
+      name: Number of bricks (files)
+      type: quantitative
+      unit: count
     evidence:
     - indicator_ref:
       - ind-2
@@ -89,14 +92,13 @@ pathway:
       effort: low
     contributes_to:
     - out-2
-    indicators:
-    - id: ind-2
-      name: Number of bricks (files)
-      type: quantitative
-      unit: count
   - id: act-3
     description: 'Outreach: presentation of concept and material (oral and written)'
-    indicator: Number of presentations given
+    indicators:
+    - id: ind-3
+      name: Number of presentations given
+      type: quantitative
+      unit: count
     evidence:
     - indicator_ref:
       - ind-3
@@ -108,14 +110,13 @@ pathway:
       effort: low
     contributes_to:
     - out-3
-    indicators:
-    - id: ind-3
-      name: Number of presentations given
-      type: quantitative
-      unit: count
   - id: act-4
     description: 'Outreach: create a screencast tutorial on how to use the material'
-    indicator: Number of tutorial videos produced
+    indicators:
+    - id: ind-4
+      name: Number of tutorial videos produced
+      type: quantitative
+      unit: count
     evidence:
     - indicator_ref:
       - ind-4
@@ -128,17 +129,22 @@ pathway:
       effort: low
     contributes_to:
     - out-4
-    indicators:
-    - id: ind-4
-      name: Number of tutorial videos produced
-      type: quantitative
-      unit: count
   outputs:
   - id: out-1
     description: Modular training material published openly on Zenodo and FRL
     output_kinds:
     - artifacts
-    indicator: Views and downloads on Zenodo and FRL
+    indicators:
+    - id: ind-5
+      name: Views on Zenodo (FRL not tracked)
+      type: quantitative
+      unit: views
+      limitations: Views in FRL are not tracked
+    - id: ind-16
+      name: Downloads on Zenodo (FRL not tracked)
+      type: quantitative
+      unit: downloads
+      limitations: Downloads in FRL are not tracked
     evidence:
     - indicator_ref:
       - ind-5
@@ -152,22 +158,21 @@ pathway:
       effort: low
     contributes_to:
     - oc-1
-    indicators:
-    - id: ind-5
-      name: Views on Zenodo (FRL not tracked)
-      type: quantitative
-      unit: views
-      limitations: Views in FRL are not tracked
-    - id: ind-16
-      name: Downloads on Zenodo (FRL not tracked)
-      type: quantitative
-      unit: downloads
-      limitations: Downloads in FRL are not tracked
   - id: out-2
     description: Public GitHub repository of the training material
     output_kinds:
     - artifacts
-    indicator: Forks and pull requests in GitHub
+    indicators:
+    - id: ind-6
+      name: Forks in GitHub
+      type: quantitative
+      unit: forks
+      limitations: Downloads of single files (bricks) are not tracked
+    - id: ind-17
+      name: Pull requests in GitHub
+      type: quantitative
+      unit: pull requests
+      limitations: Downloads of single files (bricks) are not tracked
     evidence:
     - indicator_ref:
       - ind-6
@@ -181,17 +186,6 @@ pathway:
     contributes_to:
     - oc-2
     - oc-3
-    indicators:
-    - id: ind-6
-      name: Forks in GitHub
-      type: quantitative
-      unit: forks
-      limitations: Downloads of single files (bricks) are not tracked
-    - id: ind-17
-      name: Pull requests in GitHub
-      type: quantitative
-      unit: pull requests
-      limitations: Downloads of single files (bricks) are not tracked
   - id: out-3
     description: Concept and material presented to the RDM training community (talks, FAIRagro Portal, KnowledgeBase)
     output_kinds:
@@ -203,7 +197,12 @@ pathway:
     description: Tutorial on how to use the material published
     output_kinds:
     - artifacts
-    indicator: Views of the tutorial
+    indicators:
+    - id: ind-7
+      name: Views of the tutorial
+      type: quantitative
+      unit: count
+      limitations: Not every view of the Zenodo page means that the entire video tutorial has been watched.
     evidence:
     - description: Tutorial publication (DOI to be added)
       type: statistics
@@ -220,18 +219,17 @@ pathway:
       effort: low
     contributes_to:
     - oc-5
-    indicators:
-    - id: ind-7
-      name: Views of the tutorial
-      type: quantitative
-      unit: count
-      limitations: Not every view of the Zenodo page means that the entire video tutorial has been watched.
   outcomes:
   - id: oc-1
     description: Multipliers create targeted RDM training for researchers
     change_in: practice
     impact_area: human_capital
-    indicator: Number of trainings based on the modular material
+    indicators:
+    - id: ind-8
+      name: Number of trainings based on the modular material
+      type: quantitative
+      unit: count
+      limitations: Depends on trainers reporting their use
     evidence:
     - indicator_ref:
       - ind-8
@@ -243,17 +241,15 @@ pathway:
       effort: medium
     contributes_to:
     - im-1
-    indicators:
-    - id: ind-8
-      name: Number of trainings based on the modular material
-      type: quantitative
-      unit: count
-      limitations: Depends on trainers reporting their use
   - id: oc-2
     description: Multipliers adapt the material and add it to the material pool
     change_in: practice
     impact_area: human_capital
-    indicator: Number of adapted training material published
+    indicators:
+    - id: ind-9
+      name: Adapted training material published (pull requests)
+      type: quantitative
+      unit: count
     evidence:
     - indicator_ref:
       - ind-9
@@ -265,16 +261,20 @@ pathway:
       effort: low
     contributes_to:
     - im-1
-    indicators:
-    - id: ind-9
-      name: Adapted training material published (pull requests)
-      type: quantitative
-      unit: count
   - id: oc-3
     description: Training material is sustainably maintained in the agricultural RDM multiplier community
     change_in: practice
     impact_area: human_capital
-    indicator: Number of active contributors in GitHub; citations of the Zenodo/FRL publication
+    indicators:
+    - id: ind-10
+      name: Active contributors in GitHub
+      type: quantitative
+      unit: persons
+    - id: ind-11
+      name: Citations of the publication (Zenodo, FRL)
+      type: quantitative
+      unit: count
+      limitations: Not every citation is recognised by us
     evidence:
     - indicator_ref:
       - ind-10
@@ -293,21 +293,15 @@ pathway:
       effort: medium
     contributes_to:
     - im-1
-    indicators:
-    - id: ind-10
-      name: Active contributors in GitHub
-      type: quantitative
-      unit: persons
-    - id: ind-11
-      name: Citations of the publication (Zenodo, FRL)
-      type: quantitative
-      unit: count
-      limitations: Not every citation is recognised by us
   - id: oc-4
     description: RDM training community discusses adoption of the EduBricks concept
     change_in: knowledge
     impact_area: public_awareness
-    indicator: Number of requests from the RDM (training) community to present the material (e.g. Section EduTrain, RDMT4NFDI)
+    indicators:
+    - id: ind-12
+      name: Requests from the RDM (training) community to present the material
+      type: quantitative
+      unit: count
     evidence:
     - indicator_ref:
       - ind-12
@@ -319,11 +313,6 @@ pathway:
       effort: low
     contributes_to:
     - im-2
-    indicators:
-    - id: ind-12
-      name: Requests from the RDM (training) community to present the material
-      type: quantitative
-      unit: count
   - id: oc-5
     description: Multipliers use the material without further support
     change_in: practice
@@ -334,7 +323,11 @@ pathway:
   - id: im-1
     description: RDM training is embedded in agricultural science curricula and in the training offerings of agricultural institutes
     timeframe: long
-    indicator: Regular training offerings based on the material
+    indicators:
+    - id: ind-13
+      name: Regular training offerings based on the material (in curricula or at institutes)
+      type: qualitative
+      limitations: Hard to attribute to the material
     evidence:
     - indicator_ref:
       - ind-13
@@ -344,15 +337,15 @@ pathway:
       collection_method: existing_data
       availability: to_collect
       effort: high
-    indicators:
-    - id: ind-13
-      name: Regular training offerings based on the material (in curricula or at institutes)
-      type: qualitative
-      limitations: Hard to attribute to the material
   - id: im-2
     description: Other (discipline-specific) RDM training material is published in a similar modular structure
     timeframe: mid
-    indicator: Number of new modular material published that cites our material
+    indicators:
+    - id: ind-14
+      name: Number of new modular material published that cites our material
+      type: quantitative
+      unit: count
+      limitations: Not every adoption of the concept cites the material, not every citation is recognised by us
     evidence:
     - indicator_ref:
       - ind-14
@@ -362,9 +355,3 @@ pathway:
       collection_method: existing_data
       availability: to_collect
       effort: medium
-    indicators:
-    - id: ind-14
-      name: Number of new modular material published that cites our material
-      type: quantitative
-      unit: count
-      limitations: Not every adoption of the concept cites the material, not every citation is recognised by us
