@@ -136,6 +136,13 @@ The skill lets people pick from options instead of typing. Every choice is writt
 
 The current schema version is **0.11**. Every pathway file starts with `schema_version: "0.11"` (in quotes, otherwise YAML reads it as a number). Files without the field follow 0.9; lift them with `python3 scripts/migrate.py file.yaml`. See `CHANGELOG.md`.
 
+## Sources
+
+Material the schema and the skill draw on. Add further sources here as a list entry: authors, year, title, kind, link.
+
+- De Ruyck K, Melo AMP, Stansberg C, et al. (2023). *ELIXIR's Impact Toolkit* [version 1; not peer reviewed]. F1000Research 12(ELIXIR):1127 (document). https://doi.org/10.7490/f1000research.1119614.1
+- Griniece E, Angelis J, Reid A, Vignetti S, Catalano J, Helman A, Barberis Rami M, Kroll H (RI-PATHS consortium). *Guidebook for Socio-Economic Impact Assessment of Research Infrastructures*. https://ri-paths-tool.eu/files/RI-PATHS_Guidebook.pdf (also https://doi.org/10.5281/zenodo.3950043)
+
 ## Installation
 
 **Claude (web or desktop):** zip this folder (or download the release `.skill` file) and upload it under Settings → Skills, if your organization allows it. Start a new chat afterwards.
