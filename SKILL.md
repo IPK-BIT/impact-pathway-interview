@@ -59,6 +59,13 @@ The person has a service or activity and wants to describe or measure its impact
   - An outcome is a change in people or practice (`change_in`), not access or use alone. Ask what changes.
   - One entry that mixes two changes (e.g. "satisfied and gain skills") should be split or narrowed.
   - Indicator and evidence: an indicator is what you measure; evidence is the document, survey or data that shows it.
+- One indicator measures exactly one value with one unit, the number or statement you would write into one cell of a report.
+  - Split "X and Y" into two indicators: "Registered and actual participants" becomes "Registered participants" and "Participants who attended"; "Views and downloads" becomes "Views" and "Downloads".
+  - Two units ("hours / EUR") also mean two indicators, e.g. "Time saved per user (hours per week)" and "Cost saved per user (EUR per year)".
+  - "X or Y" is fine when both are counted together as one number ("Joint publications or preprints"); say so in `unit` ("number of publications and preprints together").
+  - A breakdown of one value (by year, by status, by institution) stays one indicator; name the breakdown in the name or in `limitations`.
+  - Before you write an indicator down, check it against this rule; when one you suggested or the person gave holds two values, propose the split and ask.
+  - `validate.py` warns when a name or unit looks like two values (`and`, `&`, `;`, `/`). Look at each warning: split real double indicators, keep the rest (e.g. "agricultural and environmental sciences" in a name).
 - Answer in the person's language. Field names and list values stay in English.
 - Never present an indicator, a figure or an example as real data of the person's service unless they gave it.
 

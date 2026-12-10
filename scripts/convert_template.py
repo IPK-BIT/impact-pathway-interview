@@ -287,6 +287,12 @@ def convert(path):
                                   f"{', '.join(L['evidence_type'])} (one value only)")
             for i in n.get("indicators", []):
                 n_ind += 1
+                for key in ("name", "unit"):
+                    m = re.search(r"\s(and|plus|&)\s|\s?/\s?|;", re.sub(r"\([^()]*\)", "", str(i.get(key) or "")), re.I)
+                    if m:
+                        warnings.append(f"{s} indicator `{i['name'][:40]}` may measure more than one value "
+                                        f"({key} contains `{m.group(0).strip()}`); one indicator = one value with one unit")
+                        break
                 for key, lst in (("type", "indicator_type"), ("collection_method", "collection_method"),
                                  ("availability", "availability"), ("effort", "effort")):
                     if i.get(key) and L.get(lst) and i[key] not in L[lst]:

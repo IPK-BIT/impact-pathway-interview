@@ -3,7 +3,7 @@
 Usage: python3 validate.py pathway.yaml
 Prints errors and warnings. Exit code 1 if there are errors.
 """
-import json, os, sys
+import json, re, os, sys
 import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -11,6 +11,32 @@ S = json.load(open(os.path.join(HERE, "..", "references", "schema.json")))
 L, TYPES = S["lists"], S["types"]
 STAGES = ["inputs", "activities", "outputs", "outcomes", "impacts"]
 errors, warnings = [], []
+
+
+# "X and Y", "X & Y", "X; Y", "X / Y" usually means two values in one indicator. "X or Y" is left out:
+# it is usually one number that counts both ("publications or preprints").
+JOINERS = re.compile(r"\s(and|plus|&)\s|\s?/\s?|;", re.I)
+
+
+def outside_brackets(text):
+    out, depth = "", 0
+    for ch in str(text or ""):
+        if ch in "([":
+            depth += 1
+        elif ch in ")]" and depth:
+            depth -= 1
+        elif depth == 0:
+            out += ch
+    return out
+
+
+def compound(i):
+    """Return the part of an indicator that looks like more than one value, or None."""
+    for key in ("name", "unit"):
+        m = JOINERS.search(outside_brackets(i.get(key)))
+        if m:
+            return f"{key} contains `{m.group(0).strip()}`"
+    return None
 
 
 def check_value(where, value, lst):
@@ -101,6 +127,10 @@ def main(path):
                 check_value(f"{where} collection_method", i.get("collection_method"), "collection_method")
                 check_value(f"{where} availability", i.get("availability"), "availability")
                 check_value(f"{where} effort", i.get("effort"), "effort")
+                hint = compound(i)
+                if hint:
+                    warnings.append(f"{where}: indicator `{str(i.get('name'))[:50]}` may measure more than one value "
+                                    f"({hint}); one indicator = one value with one unit, split it if these are separate counts")
             for e in n.get("evidence") or []:
                 if not e.get("description"):
                     errors.append(f"{where}: evidence without description")
