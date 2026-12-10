@@ -10,6 +10,42 @@ Developed in the project "Developing Reusable Impact Pathways for Research Data 
 - **Flow B, from service to impact:** someone has a service or activity and is guided through describing its pathway (inputs → activities → outputs → outcomes → impacts) and choosing indicators and evidence.
 - **Template check:** a filled Excel template is converted to YAML and checked against the schema.
 
+## The schema at a glance
+
+```mermaid
+flowchart TB
+    subgraph file["Impact pathway (one file per service or activity)"]
+        direction LR
+        meta["<span style='font-size:20px'><b>service_activity_metadata</b></span><br/><b>title</b><br/><b>category</b><br/><b>type</b><br/><b>description</b><br/><b>target_audience</b><br/><b>language</b><br/>license"]
+        ctx["<span style='font-size:20px'><b>assessment_context</b></span><br/>infrastructure<br/>domain<br/>purpose<br/>timing<br/>key_actors<br/>stakeholders"]
+    end
+
+    subgraph pathway["pathway: at least one entry per stage"]
+        direction LR
+        IN["<span style='font-size:20px'><b>Inputs</b></span><br/><b>description</b><br/><b>kind</b>"] --> ACT["<span style='font-size:20px'><b>Activities</b></span><br/><b>description</b><br/>indicators<br/>evidence"]
+        ACT --> OUT["<span style='font-size:20px'><b>Outputs</b></span><br/><b>description</b><br/><b>output_kinds</b><br/>indicators<br/>evidence"]
+        OUT --> OC["<span style='font-size:20px'><b>Outcomes</b></span><br/><b>description</b><br/>change_in<br/>impact_area<br/>indicators<br/>evidence"]
+        OC --> IM["<span style='font-size:20px'><b>Impacts</b></span><br/><b>description</b><br/>impact_area<br/>timeframe<br/>indicators<br/>evidence"]
+    end
+
+    subgraph measure["optional on activities, outputs, outcomes and impacts"]
+        direction LR
+        EV["<span style='font-size:20px'><b>Evidence</b></span><br/><b>description</b><br/>type<br/>link<br/>indicator_ref<br/>data_source<br/>collection_method<br/>availability<br/>effort<br/>limitations"] -- indicator_ref --> IND["<span style='font-size:20px'><b>Indicator</b></span><br/><b>name</b><br/><b>type</b><br/>unit<br/>limitations<br/>catalog_ref"]
+    end
+
+    file ~~~ pathway
+    pathway -.-> measure
+
+    classDef stage fill:#0B6E6D,stroke:#0B6E6D,color:#F6F5EF
+    classDef block fill:#E4E6E1,stroke:#5C686D,color:#1F2D33
+    classDef obj fill:#F6F5EF,stroke:#A85E1A,color:#1F2D33
+    class IN,ACT,OUT,OC,IM stage
+    class meta,ctx block
+    class IND,EV obj
+```
+
+Required fields are in **bold**; in Evidence and Indicator they are required once such an object is listed. Not shown: every entry and every indicator has an `id`, and each stage points to the next with `contributes_to`. All fields are listed in the table under *Schema fields* below.
+
 ## Contents
 
 | Path | Purpose |
