@@ -16,7 +16,7 @@ Every pathway file starts with `schema_version: "0.10"` (in quotes). Every entry
 - `references/schema.md`: all fields, which are required, and the allowed values. Read it before the first question.
 - `references/index.md`: one entry per example pathway. Read it at the start of each conversation.
 - `references/examples/*.yaml`: the full example pathways. Open only the ones the index shows to be relevant.
-- `references/examples/*.xlsx`: the same examples as filled Excel templates, in the template version handed out to participants, or in the current template when an example uses values the old drop-down lists do not offer (FAIRagro training material and FAIRagro commitment). Derived from the YAML (the YAML is the master); rebuild them with `scripts/build_example_xlsx.py` after changing a YAML. Show one when someone wants to see what a filled template looks like. Hand out only `assets/impact_pathway_template.xlsx` as the empty template.
+- `references/examples/*.xlsx`: the same examples as filled Excel templates, in the current template (version 0.10). Derived from the YAML (the YAML is the master); rebuild them with `scripts/build_example_xlsx.py` after changing a YAML. Show one when someone wants to see what a filled template looks like. Hand out only `assets/impact_pathway_template.xlsx` as the empty template.
 - `assets/impact_pathway_template.xlsx`: the empty entry template (Excel, also works in Google Sheets). Give it to people who prefer to fill in their use case themselves, or who want to describe several use cases offline.
 - `scripts/validate.py`: checks a pathway YAML. Run it on every pathway you produce.
 - `scripts/convert_template.py`: turns a filled Excel template into YAML plus a check report.

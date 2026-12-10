@@ -15,7 +15,7 @@ Additions:
 
 - Type `selflearning_material` (only in drafts of 0.10) is now `self_learning_material`; `migrate.py` and `convert_template.py` fix the old name, `validate.py` points to it.
 - Sharper descriptions separate the type `partnership` from the input kind `partnership` and from the type `network`.
-- Every example is also stored as a filled Excel template (`references/examples/*.xlsx`, participant template v0.9, or the current template when an example uses values the old drop-down lists do not offer, e.g. new types or more than one purpose), rebuilt from the YAML with `scripts/build_example_xlsx.py`.
+- Every example is also stored as a filled Excel template (`references/examples/*.xlsx`, in the current template), rebuilt from the YAML with `scripts/build_example_xlsx.py`.
 - One indicator = one value with one unit: rule in SKILL.md, and `validate.py` warns when an indicator name or unit looks like two values.
 - Every type has a one-line description (sheet Lists, column `type_description`; `schema.json` types; `schema.md`).
 - Category `training_material` with the types `training_materials`, `teaching_material`, `self_learning_material` and `didactic_material` (all continuous).

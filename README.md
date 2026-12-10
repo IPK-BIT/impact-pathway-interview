@@ -17,7 +17,7 @@ Developed in the project "Developing Reusable Impact Pathways for Research Data 
 | `SKILL.md` | Instructions for Claude: flows, interview rules, output format |
 | `references/schema.md`, `references/schema.json` | Impact pathway schema v0.10 |
 | `references/index.md` | Index of the example pathways |
-| `references/examples/*.yaml`, `*.xlsx` | Example pathways as YAML (master) and as filled participant template (built with `scripts/build_example_xlsx.py`) (e!DAL-PGP repository, summer school training, CEPLAS research data policy, FAIRagro modular training material, FAIRagro commitment, UniProt) |
+| `references/examples/*.yaml`, `*.xlsx` | Example pathways as YAML (master) and as filled current template (built with `scripts/build_example_xlsx.py`) (e!DAL-PGP repository, summer school training, CEPLAS research data policy, FAIRagro modular training material, FAIRagro commitment, UniProt) |
 | `scripts/validate.py` | Validates a pathway YAML against the schema |
 | `scripts/convert_template.py` | Filled Excel template → YAML plus check report |
 | `scripts/yaml_to_template.py` | Pathway YAML → filled Excel template |
