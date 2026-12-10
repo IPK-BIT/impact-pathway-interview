@@ -21,6 +21,7 @@ Breaking changes (0.10 files fail validation until migrated with `scripts/migrat
 - Examples follow the one-value rule: double indicators split (e!DAL-PGP, Summer School, FAIRagro training material) or renamed (CEPLAS, FAIRagro training material); `validate.py` gives 0 warnings on all examples.
 - The one-value check treats `/` in a unit as a rate ("EUR / user"), not as two values.
 - `migrate.py` also repairs files already at the current version: missing entry and indicator ids, data attributes left on an indicator.
+- New examples: BioHackathon Germany 2026 (built with the skill and a chat client) and FAIRagro Metadata Decision Tree (self-learning material).
 - New example: FAIRagro Ambassador Network (first example with evidence linked to two indicators at once).
 - `convert_template.py`: when lifting an older template, data attributes go to an existing evidence named like the data source instead of a new one.
 

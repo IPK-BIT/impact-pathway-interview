@@ -1,0 +1,414 @@
+schema_version: '0.11'
+service_activity_metadata:
+  title: Metadata decision tree (Metadata in agrosystem research practice)
+  category: training_material
+  type: self_learning_material
+  description: A practical guide with a decision tree, term explanations and a metadata guide that helps agricultural researchers decide which data documentation and metadata to use, how to create and store
+    them, and how to ensure their quality. Available as a publication and as an interactive web version.
+  target_audience: Researchers in agrosystem research; trainers and data stewards; RDM staff from other disciplines
+  id: fairagro-metadata-decision-tree
+  language: en
+  license: CC-BY-4.0
+assessment_context:
+  infrastructure: NFDI consortium FAIRagro
+  domain: Agrosystem research
+  purpose:
+  - legitimize_value
+  - improve_operations
+  - increase_visibility
+  timing: ongoing
+  key_actors:
+  - Author team
+  - Student assistant (SHK) for the interactive version
+  - Marketing team
+  - Training team
+  - Data stewards
+  stakeholders:
+  - initiators
+  - hosts
+  - management
+pathway:
+  inputs:
+  - id: in-1
+    description: Expertise in metadata and agricultural research
+    kind: expertise
+    contributes_to:
+    - act-1
+  - id: in-2
+    description: Existing resource, the ARDC Metadata Guide (CC BY 4.0), adapted for the tool
+    kind: other
+    contributes_to:
+    - act-1
+  - id: in-3
+    description: Working time of the author team
+    kind: staff
+    contributes_to:
+    - act-1
+    - act-2
+  - id: in-4
+    description: Working time of a student assistant (SHK) who implemented the interactive version
+    kind: staff
+    contributes_to:
+    - act-3
+  - id: in-5
+    description: Working time of the marketing team
+    kind: staff
+    contributes_to:
+    - act-4
+  - id: in-6
+    description: Working time of the training team
+    kind: staff
+    contributes_to:
+    - act-5
+  - id: in-7
+    description: Working time of the data stewards
+    kind: staff
+    contributes_to:
+    - act-6
+  activities:
+  - id: act-1
+    description: Create the decision tree, term explanations and metadata guide for agricultural research, including the adaptation of the ARDC Metadata Guide
+    contributes_to:
+    - out-1
+    - out-2
+  - id: act-2
+    description: Publish the non-interactive version on Zenodo and in the Fachrepositorium Lebenswissenschaften (FRL)
+    indicators:
+    - id: ind-1
+      name: Publication with DOI available
+      type: qualitative
+    evidence:
+    - indicator_ref:
+      - ind-1
+      description: DOI landing page at FRL
+      type: document
+      link: https://doi.org/10.4126/FRL01-006490238
+      collection_method: existing_data
+      availability: exists
+    - indicator_ref:
+      - ind-1
+      description: Zenodo record
+      type: document
+      link: https://zenodo.org/records/17640212
+      collection_method: existing_data
+      availability: exists
+    contributes_to:
+    - out-1
+  - id: act-3
+    description: Develop the interactive version and provide it via a Git repository (used only to build the tool, not for external collaboration)
+    indicators:
+    - id: ind-2
+      name: Interactive version is running
+      type: qualitative
+    evidence:
+    - indicator_ref:
+      - ind-2
+      description: Git repository of the interactive version
+      type: document
+      link: https://github.com/fairagro/metadata_decision_tree
+      collection_method: existing_data
+      availability: exists
+    - indicator_ref:
+      - ind-2
+      description: Running interactive tool
+      type: document
+      link: https://fairagro.github.io/metadata_decision_tree/decision_tree.html
+      collection_method: existing_data
+      availability: exists
+    contributes_to:
+    - out-2
+  - id: act-4
+    description: Promote the tool on the FAIRagro website
+    contributes_to:
+    - out-3
+  - id: act-5
+    description: Integrate the tool into training courses and training materials
+    indicators:
+    - id: ind-3
+      name: Number of training sessions in which the tool is presented
+      type: quantitative
+      unit: training sessions
+      limitations: Only FAIRagro training sessions can be counted
+    evidence:
+    - indicator_ref:
+      - ind-3
+      description: Own overview of the training sessions
+      type: list_of_examples
+      data_source: Own overview
+      collection_method: other
+      availability: to_collect
+      effort: medium
+    contributes_to:
+    - out-3
+  - id: act-6
+    description: Integrate the tool into the FAIRagro KnowledgeBase
+    contributes_to:
+    - out-3
+  outputs:
+  - id: out-1
+    description: Non-interactive decision tree with term explanations and metadata guide, published with a DOI on Zenodo and in the FRL
+    output_kinds:
+    - artifacts
+    indicators:
+    - id: ind-4
+      name: Number of views of non-interactive version
+      type: quantitative
+      unit: views
+      limitations: The FRL provides no statistics, so the numbers cover only part of the usage. Download numbers only partially reflect usage.
+    - id: ind-5
+      name: Number of downloads of non-interactive version
+      type: quantitative
+      unit: downloads
+    evidence:
+    - indicator_ref:
+      - ind-4
+      description: Zenodo record of views
+      type: statistics
+      link: https://zenodo.org/records/17640212
+      data_source: Zenodo statistics
+      collection_method: logs
+      availability: exists
+    - indicator_ref:
+      - ind-5
+      description: Zenodo record of downloads
+      type: statistics
+      link: https://zenodo.org/records/17640212
+      data_source: Zenodo statistics
+      collection_method: logs
+      availability: exists
+    contributes_to:
+    - oc-1
+    - oc-4
+    - oc-2
+    - oc-3
+  - id: out-2
+    description: Interactive version of the decision tree, running from the Git repository
+    output_kinds:
+    - artifacts
+    indicators:
+    - id: ind-6
+      name: Number of accesses to the tool page
+      type: quantitative
+      unit: page views
+      limitations: To be clarified whether available for GitHub Pages or via the FAIRagro web team
+    evidence:
+    - indicator_ref:
+      - ind-6
+      description: Web analytics of the tool's usage
+      type: statistics
+      link: https://fairagro.github.io/metadata_decision_tree/decision_tree.html
+      data_source: Web analytics
+      collection_method: logs
+      availability: to_collect
+      effort: medium
+    contributes_to:
+    - oc-1
+    - oc-2
+    - oc-3
+    - oc-4
+  - id: out-3
+    description: Tool integrated into the FAIRagro Outreach (website, the KnowledgeBase and training materials)
+    output_kinds:
+    - artifacts
+    indicators:
+    - id: ind-7
+      name: Page views of the KnowledgeBase page
+      type: quantitative
+      unit: page views
+    - id: ind-8
+      name: Page views of the FAIRagro Portal
+      type: quantitative
+      unit: page views
+    - id: ind-9
+      name: Number of downloads of training material on decision tree
+      type: quantitative
+      unit: downloads
+      limitations: Zenodo/FRL does not record the number of downloads or views of a particular teaching material (BRICK), but only of the entire folder structure containing general RDM teaching materials.
+    evidence:
+    - description: Description of the tool in FAIRagro Website embedded
+      link: https://fairagro.github.io/metadata_decision_tree/index.html
+    - description: Description of the tool in KnowledgeBase embedded
+      link: https://knowledgebase.fairagro.net/rdm/metadata_guide/
+    - description: Description of the tool in training material embedded
+      link: https://github.com/fairagro/FAIRagro_Modular-RDM-Training-Material/blob/main/Bricks_LibreOffice/06_DataDocumentation/06-03_DataDocumentation_Metadata/06-03-06_Metadata_DecisionTree_Exercise.odp
+    - indicator_ref:
+      - ind-7
+      description: Web analytics of the KnowledgeBase page
+      type: statistics
+      data_source: Web analytics
+      collection_method: logs
+      availability: to_collect
+    - indicator_ref:
+      - ind-8
+      description: Web analytics of the FAIRagro Portal
+      type: statistics
+      data_source: Web analytics
+      collection_method: logs
+      availability: to_collect
+    - indicator_ref:
+      - ind-9
+      description: Download statistics of the training material
+      type: statistics
+      data_source: GitHub, Zenodo/FRL
+      collection_method: existing_data
+      availability: to_collect
+      effort: medium
+    contributes_to:
+    - oc-1
+    - oc-3
+    - oc-4
+    - oc-2
+  outcomes:
+  - id: oc-4
+    description: RDM staff (from other disciplines) reuse the decision tree and metadata guide in their own work and cite it
+    change_in: practice
+    indicators:
+    - id: ind-10
+      name: Feedback from RDM staff about reuse
+      type: qualitative
+      limitations: Only cases where someone got in touch are known, so actual reuse is probably larger.
+    - id: ind-11
+      name: Publications citing the tool
+      type: quantitative
+      unit: publications
+    evidence:
+    - indicator_ref:
+      - ind-10
+      description: Short list of the feedback received (who, for what), to be compiled
+      type: list_of_examples
+      collection_method: other
+      availability: exists
+    - indicator_ref:
+      - ind-11
+      description: List of publications which cite the tool
+      type: list_of_examples
+      data_source: Google Scholar and other citation indexes
+      collection_method: text_mining
+      availability: exists
+      effort: low
+    contributes_to:
+    - im-1
+  - id: oc-1
+    description: Researchers can handle their metadata and data documentation during the whole research process and select appropriate metadata schemas for their data.
+    change_in: knowledge
+    indicators:
+    - id: ind-12
+      name: Users reporting they benefitted from the tool
+      type: quantitative
+      unit: persons
+    - id: ind-13
+      name: Positive Feedback after using the tool
+      type: qualitative
+      limitations: Only feedback from users who have used the tool during a training course can be collected. Often, time restrictions during training courses lead to limited time to explore the tool and
+        collect feedback.
+    evidence:
+    - indicator_ref:
+      - ind-12
+      - ind-13
+      description: Positive answers of short feedback survey
+      type: survey_result
+      data_source: Feedback collected during training after testing the tool in an exercise
+      collection_method: survey
+      availability: exists
+      effort: medium
+    contributes_to:
+    - im-1
+    - im-2
+  - id: oc-2
+    description: Researchers apply suitable metadata schemas and terminologies to their research data
+    change_in: practice
+    indicators:
+    - id: ind-14
+      name: Share of datasets deposited in FAIRagro-supported repositories that provide sufficient metadata
+      type: quantitative
+      unit: percent
+    evidence:
+    - indicator_ref:
+      - ind-14
+      description: Metadata analysis reports from FAIRagro-supported repositories
+      type: statistics
+      data_source: FAIRagro-supported repositories
+      collection_method: logs
+      availability: to_collect
+      effort: medium
+    contributes_to:
+    - im-1
+    - im-2
+  - id: oc-3
+    description: Consulting processes and training on data documentation are standardized and more efficient through the use of the decision tree.
+    change_in: practice
+    indicators:
+    - id: ind-15
+      name: Number of courses in which the tool is used
+      type: quantitative
+      unit: courses
+      limitations: Only FAIRagro's internal courses can be assessed directly
+    - id: ind-16
+      name: Number of consultations in which the tool is used
+      type: quantitative
+      unit: helpdesk ticket answers
+    evidence:
+    - indicator_ref:
+      - ind-15
+      description: Teaching scripts of conducted trainings
+      type: document
+      data_source: Teaching scripts of conducted trainings
+      collection_method: existing_data
+      availability: to_collect
+    - indicator_ref:
+      - ind-16
+      description: Helpdesk ticket documentation
+      type: document
+      data_source: Helpdesk ticket documentation
+      collection_method: existing_data
+      availability: to_collect
+    contributes_to:
+    - im-2
+  impacts:
+  - id: im-1
+    description: Agricultural research data are better documented and therefore easier to find, understand and reuse (FAIRer), which increases research efficiency. This effect is still ongoing.
+    impact_area: research_efficiency
+    timeframe: long
+    indicators:
+    - id: ind-17
+      name: Observations by data stewards on the documentation quality of data they see, with short examples
+      type: qualitative
+      limitations: Subjective and based on individual cases; not attributable to the tool alone.
+    evidence:
+    - indicator_ref:
+      - ind-17
+      description: Qualitative reports or interview transcripts from data stewards
+      type: narrative
+      collection_method: interview
+      availability: to_collect
+      effort: low
+  - id: im-2
+    description: Increased metadata literacy and competence within the agricultural research community
+    impact_area: human_capital
+    timeframe: mid
+    indicators:
+    - id: ind-18
+      name: Growing self-assessed confidence in documenting data
+      type: qualitative
+      limitations: Covers only participants of trainings and community services; not attributable to the tool alone.
+    - id: ind-19
+      name: Self-assessed level of metadata literacy among the agrosystem science community
+      type: quantitative
+      unit: score/scale
+    evidence:
+    - indicator_ref:
+      - ind-18
+      description: Training feedback
+      type: survey_result
+      data_source: Recurring question in training feedback forms and community services
+      collection_method: survey
+      availability: to_collect
+      effort: low
+    - indicator_ref:
+      - ind-19
+      description: Community surveys
+      type: survey_result
+      data_source: FAIRagro Community Survey
+      collection_method: survey
+      availability: to_collect
+      effort: medium

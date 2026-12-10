@@ -1,0 +1,623 @@
+schema_version: '0.11'
+service_activity_metadata:
+  title: BioHackathon Germany 2026
+  category: community_engagement
+  type: community_event
+  description: Multi-day on-site hackathon in Göttingen where teams work on bioinformatics projects proposed by project leads; organised within de.NBI.
+  target_audience: Researchers, developers and service providers in bioinformatics and the life sciences, incl. early-career researchers, as project leads and participants
+  id: biohackathon-germany-2026
+  language: en
+assessment_context:
+  infrastructure: de.NBI (ELIXIR Germany)
+  domain: bioinformatics, life sciences
+  purpose:
+  - improve_operations
+  - increase_visibility
+  timing: ongoing
+  key_actors:
+  - de.NBI organising team
+  - project leads
+  - participants
+  stakeholders:
+  - funders
+  - management
+  - scientific_community
+pathway:
+  inputs:
+  - id: in-1
+    description: de.NBI funding (hotel venue, catering, travel)
+    kind: funding
+    contributes_to:
+    - act-2
+    - act-3
+  - id: in-2
+    description: Time of the de.NBI organising team
+    kind: staff
+    contributes_to:
+    - act-1
+    - act-2
+    - act-5
+  - id: in-3
+    description: Time and expertise of the project leads (proposals, team lead)
+    kind: expertise
+    contributes_to:
+    - act-3
+    - act-4
+  - id: in-4
+    description: Time and expertise of the participants
+    kind: expertise
+    contributes_to:
+    - act-3
+    - act-4
+  - id: in-5
+    description: Hotel venue in Göttingen (rooms, WLAN, catering)
+    kind: infrastructure
+    contributes_to:
+    - act-3
+  - id: in-6
+    description: Computing resources (e.g. de.NBI Cloud)
+    kind: infrastructure
+    contributes_to:
+    - act-4
+  - id: in-7
+    description: Partnerships with de.NBI services, other infrastructures and research projects that bring in projects or expertise
+    kind: partnership
+    contributes_to:
+    - act-1
+  activities:
+  - id: act-1
+    description: Call for project proposals and selection of projects
+    indicators:
+    - id: ind-1
+      name: Project proposals submitted
+      type: quantitative
+      unit: number of proposals
+      limitations: Says nothing about the quality or fit of the proposals
+    - id: ind-2
+      name: Project proposals selected
+      type: quantitative
+      unit: number of projects
+      limitations: Depends on venue capacity, not only on proposal quality
+    contributes_to:
+    - out-3
+    evidence:
+    - indicator_ref:
+      - ind-1
+      - ind-2
+      description: Call documents
+      data_source: call documents
+      collection_method: existing_data
+      availability: exists
+      effort: low
+  - id: act-2
+    description: Promote the hackathon and manage participant registration
+    indicators:
+    - id: ind-3
+      name: Participant registrations
+      type: quantitative
+      unit: number of registrations
+      limitations: Registrations are not attendance
+    - id: ind-4
+      name: Views of the announcement
+      type: quantitative
+      unit: number of page views
+      limitations: Page views include repeat visits; blocked tracking is missing
+    contributes_to:
+    - out-3
+    evidence:
+    - indicator_ref:
+      - ind-3
+      description: Registration system
+      data_source: registration system
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    - indicator_ref:
+      - ind-4
+      description: Web analytics
+      data_source: web analytics
+      collection_method: logs
+      availability: exists
+      effort: low
+  - id: act-3
+    description: Run the on-site hackathon (opening with project pitches, team work, final presentations)
+    indicators:
+    - id: ind-5
+      name: Participants per edition
+      type: quantitative
+      unit: number of participants
+      limitations: Counts presence, not active contribution
+    - id: ind-6
+      name: Projects per edition
+      type: quantitative
+      unit: number of projects
+      limitations: Says nothing about the size of the projects
+    evidence:
+    - description: Programme, participant list, final presentation slides
+      type: document
+    - indicator_ref:
+      - ind-5
+      description: Participant list
+      data_source: participant list
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    - indicator_ref:
+      - ind-6
+      description: Programme
+      data_source: programme
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    contributes_to:
+    - out-2
+    - out-3
+    - out-4
+    - out-6
+  - id: act-4
+    description: Teams develop software, workflows, standards or data resources in their projects
+    contributes_to:
+    - out-1
+    - out-2
+    - out-4
+    indicators:
+    - id: ind-27
+      name: Teams with a working result at the final presentation
+      type: quantitative
+      unit: teams
+      limitations: What counts as a working result is a judgement
+    - id: ind-28
+      name: Commits to the project repositories during the event
+      type: quantitative
+      unit: commits
+      limitations: Commits vary greatly in size; work outside repositories is missing
+    evidence:
+    - indicator_ref:
+      - ind-27
+      description: Final presentation slides
+      type: document
+      data_source: final presentations
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    - indicator_ref:
+      - ind-28
+      description: GitHub commit history of the project repositories
+      type: statistics
+      data_source: GitHub
+      collection_method: logs
+      availability: to_collect
+      effort: low
+  - id: act-5
+    description: Collect feedback and follow up on project results (e.g. project leader survey)
+    indicators:
+    - id: ind-7
+      name: Response rate of the project leader survey
+      type: quantitative
+      unit: percent of project leads
+      limitations: Leads with successful projects may answer more often
+    contributes_to:
+    - out-5
+    evidence:
+    - indicator_ref:
+      - ind-7
+      description: SurveyMonkey
+      data_source: SurveyMonkey
+      collection_method: survey
+      availability: to_collect
+      effort: low
+  outputs:
+  - id: out-1
+    description: Software, workflows, standards or data resources developed or improved in the projects
+    output_kinds:
+    - artifacts
+    indicators:
+    - id: ind-8
+      name: Repositories or releases from hackathon projects
+      type: quantitative
+      unit: number of repositories or releases
+      limitations: Work is often merged into existing repositories and hard to separate
+    contributes_to:
+    - oc-1
+    - oc-2
+    - oc-6
+    evidence:
+    - indicator_ref:
+      - ind-8
+      description: GitHub, final presentations
+      data_source: GitHub, final presentations
+      collection_method: existing_data
+      availability: to_collect
+      effort: medium
+  - id: out-2
+    description: Project results documented (final presentations, BioHackrXiv reports)
+    output_kinds:
+    - artifacts
+    indicators:
+    - id: ind-9
+      name: BioHackrXiv reports published
+      type: quantitative
+      unit: number of reports
+      limitations: Not every project writes a report
+    - id: ind-10
+      name: Views of BioHackrXiv reports
+      type: quantitative
+      unit: number of views
+      limitations: Views say little about actual use
+    evidence:
+    - description: BioHackrXiv reports and final presentation slides
+      type: document
+    - indicator_ref:
+      - ind-9
+      description: BioHackrXiv
+      data_source: BioHackrXiv
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    - indicator_ref:
+      - ind-10
+      description: BioHackrXiv statistics
+      data_source: BioHackrXiv statistics
+      collection_method: logs
+      availability: exists
+      effort: low
+    contributes_to:
+    - oc-1
+    - oc-2
+  - id: out-3
+    description: Project teams formed across institutions; leads and participants connected
+    output_kinds:
+    - relationships
+    indicators:
+    - id: ind-11
+      name: Teams with members from at least two institutions
+      type: quantitative
+      unit: number of teams
+      limitations: Affiliation alone does not show real collaboration
+    contributes_to:
+    - oc-3
+    evidence:
+    - indicator_ref:
+      - ind-11
+      description: Participant list
+      data_source: participant list
+      collection_method: existing_data
+      availability: exists
+      effort: low
+  - id: out-4
+    description: Participants gain hands-on experience in collaborative development
+    output_kinds:
+    - people
+    contributes_to:
+    - oc-4
+    - oc-5
+    indicators:
+    - id: ind-29
+      name: Participants who contributed to a project repository
+      type: quantitative
+      unit: persons
+      limitations: Contributions without code (concepts, documentation outside Git) are missing
+    evidence:
+    - indicator_ref:
+      - ind-29
+      description: Contributor lists of the project repositories
+      type: statistics
+      data_source: GitHub contributor lists
+      collection_method: logs
+      availability: to_collect
+      effort: medium
+  - id: out-5
+    description: Feedback and follow-up data on the projects collected
+    output_kinds:
+    - artifacts
+    contributes_to:
+    - oc-7
+    indicators:
+    - id: ind-30
+      name: Project leader survey responses received
+      type: quantitative
+      unit: responses
+    evidence:
+    - indicator_ref:
+      - ind-30
+      description: Project leader survey
+      type: survey_result
+      data_source: SurveyMonkey
+      collection_method: survey
+      availability: to_collect
+      effort: low
+  - id: out-6
+    description: Cross-project collaborations (shared components, joint sessions, integration between projects)
+    output_kinds:
+    - relationships
+    indicators:
+    - id: ind-12
+      name: Reported cross-project collaborations
+      type: quantitative
+      unit: number of collaborations
+      limitations: Informal exchange between projects is often not reported
+    contributes_to:
+    - oc-3
+    - oc-6
+    evidence:
+    - indicator_ref:
+      - ind-12
+      description: Final presentations
+      data_source: final presentations
+      collection_method: existing_data
+      availability: to_collect
+      effort: low
+  outcomes:
+  - id: oc-1
+    description: Projects are developed further after the hackathon
+    change_in: practice
+    impact_area: bioinformatics_resource_uptake
+    indicators:
+    - id: ind-13
+      name: Projects developed further
+      type: quantitative
+      unit: number of projects
+      limitations: Self-reported by leads
+    - id: ind-14
+      name: Contribution of the hackathon to the reported outcomes
+      type: quantitative
+      unit: rating on a 5-point scale (essential to not at all)
+      limitations: Self-assessment; leads may overrate the contribution; the survey asks about all reported outcomes together, not about continued development alone
+    evidence:
+    - description: Project leader survey
+      type: survey_result
+    - indicator_ref:
+      - ind-13
+      description: Project leader survey (outcomes question)
+      data_source: project leader survey (outcomes question)
+      collection_method: survey
+      availability: to_collect
+      effort: low
+    - indicator_ref:
+      - ind-14
+      description: Project leader survey (contribution question)
+      data_source: project leader survey (contribution question)
+      collection_method: survey
+      availability: to_collect
+      effort: low
+    contributes_to:
+    - im-1
+    - im-2
+  - id: oc-2
+    description: Researchers outside the teams use the results
+    change_in: practice
+    impact_area: bioinformatics_resource_uptake
+    indicators:
+    - id: ind-15
+      name: Use of results by people outside the team
+      type: qualitative
+      unit: reported examples of use
+      limitations: Leads often do not know who uses their results
+    contributes_to:
+    - im-1
+    evidence:
+    - indicator_ref:
+      - ind-15
+      description: Project leader survey (changes question)
+      data_source: project leader survey (changes question)
+      collection_method: survey
+      availability: to_collect
+      effort: low
+  - id: oc-3
+    description: Collaborations continue after the hackathon (joint grants, papers, projects)
+    change_in: collaboration
+    impact_area: relationship_capital
+    indicators:
+    - id: ind-16
+      name: Joint grant applications submitted
+      type: quantitative
+      unit: number of projects reporting applications
+      limitations: Attribution to the hackathon is uncertain
+    - id: ind-17
+      name: Funding obtained
+      type: quantitative
+      unit: number of projects reporting funding
+      limitations: Attribution to the hackathon is uncertain; long time lag
+    - id: ind-18
+      name: Joint publications or preprints
+      type: quantitative
+      unit: number of projects reporting publications
+      limitations: Attribution to the hackathon is uncertain
+    contributes_to:
+    - im-3
+    evidence:
+    - indicator_ref:
+      - ind-16
+      - ind-17
+      - ind-18
+      description: Project leader survey (outcomes question)
+      data_source: project leader survey (outcomes question)
+      collection_method: survey
+      availability: to_collect
+      effort: low
+  - id: oc-4
+    description: Participants gain new skills
+    change_in: knowledge
+    impact_area: human_capital
+    indicators:
+    - id: ind-19
+      name: Self-assessed skill gain
+      type: quantitative
+      unit: mean self-rating on a 5-point scale
+      limitations: Self-assessment; says little about real skill gain
+    contributes_to:
+    - im-4
+    evidence:
+    - indicator_ref:
+      - ind-19
+      description: Participant survey (does not exist yet)
+      data_source: participant survey (does not exist yet)
+      collection_method: survey
+      availability: to_collect
+      effort: medium
+  - id: oc-5
+    description: Participants apply these skills in their own work
+    change_in: practice
+    impact_area: human_capital
+    indicators:
+    - id: ind-20
+      name: Application of skills in own work
+      type: qualitative
+      unit: reported examples
+      limitations: Self-reported, low response rate
+    contributes_to:
+    - im-4
+    evidence:
+    - indicator_ref:
+      - ind-20
+      description: Follow-up participant survey
+      data_source: follow-up participant survey
+      collection_method: survey
+      availability: to_collect
+      effort: medium
+  - id: oc-6
+    description: Results feed into standards, best practice or services (e.g. de.NBI, ELIXIR)
+    change_in: policy
+    impact_area: infrastructure_sustainability
+    indicators:
+    - id: ind-21
+      name: Integrations into existing services or infrastructures
+      type: quantitative
+      unit: number of projects reporting integration
+      limitations: Integration may happen years later
+    - id: ind-22
+      name: Contributions to standards or best practice
+      type: quantitative
+      unit: number of projects reporting a contribution
+      limitations: Self-reported; the size of the contribution is not captured
+    contributes_to:
+    - im-2
+    evidence:
+    - indicator_ref:
+      - ind-21
+      description: Project leader survey (outcomes question)
+      data_source: project leader survey (outcomes question)
+      collection_method: survey
+      availability: to_collect
+      effort: low
+    - indicator_ref:
+      - ind-22
+      description: Project leader survey (changes question)
+      data_source: project leader survey (changes question)
+      collection_method: survey
+      availability: to_collect
+      effort: low
+  - id: oc-7
+    description: The organising team adapts call, format and organisation based on feedback
+    change_in: practice
+    indicators:
+    - id: ind-23
+      name: Changes to the format per edition
+      type: qualitative
+      unit: described changes
+      limitations: Changes are not always recorded with their reason
+    contributes_to:
+    - im-3
+    evidence:
+    - indicator_ref:
+      - ind-23
+      description: Minutes of the organising team
+      data_source: minutes of the organising team
+      collection_method: existing_data
+      availability: exists
+      effort: low
+  impacts:
+  - id: im-1
+    description: Researchers save time and effort because they reuse and build on tools and resources developed at the hackathon
+    impact_area: research_efficiency
+    indicators:
+    - id: ind-24
+      name: Impact descriptions by project leads
+      type: qualitative
+      unit: short impact statements
+      limitations: Self-reported; usable as quotes only with consent
+    evidence:
+    - indicator_ref:
+      - ind-24
+      description: Impact statements from the project leader survey
+      type: testimonial
+      data_source: project leader survey (open impact question)
+      collection_method: survey
+      availability: to_collect
+      effort: low
+  - id: im-2
+    description: Bioinformatics resources become more sustainable and better integrated into infrastructures, with a focus on Germany
+    impact_area: infrastructure_sustainability
+    evidence:
+    - description: Impact statements from the project leader survey
+      type: testimonial
+    - indicator_ref:
+      - ind-31
+      description: Repository activity one year after the hackathon
+      type: statistics
+      data_source: GitHub
+      collection_method: logs
+      availability: to_collect
+      effort: medium
+    indicators:
+    - id: ind-31
+      name: Hackathon projects still maintained one year later
+      type: quantitative
+      unit: projects
+      limitations: Activity is not the same as maintenance; projects may have moved
+  - id: im-3
+    description: A stronger, better connected bioinformatics community, with a focus on Germany
+    impact_area: relationship_capital
+    indicators:
+    - id: ind-25
+      name: Returning participants across editions
+      type: quantitative
+      unit: number of returning participants
+      limitations: Names change; matching across years needs care and data protection clearance
+    - id: ind-26
+      name: Returning institutions across editions
+      type: quantitative
+      unit: number of returning institutions
+      limitations: Affiliation names are written in different ways
+    evidence:
+    - indicator_ref:
+      - ind-25
+      - ind-26
+      description: Participant lists 2022 to 2026
+      data_source: participant lists 2022 to 2026
+      collection_method: existing_data
+      availability: exists
+      effort: medium
+  - id: im-4
+    description: More researchers, especially early-career, with skills in collaborative software and data work
+    impact_area: human_capital
+    indicators:
+    - id: ind-32
+      name: Former participants who later lead a hackathon project
+      type: quantitative
+      unit: persons
+      limitations: Shows only part of the skill gain
+    - id: ind-33
+      name: Early-career participants per edition
+      type: quantitative
+      unit: persons
+      limitations: Measures participation, not skills
+    evidence:
+    - indicator_ref:
+      - ind-32
+      description: Participant and project lists 2022 to 2026
+      type: statistics
+      data_source: participant and project lists
+      collection_method: existing_data
+      availability: exists
+      effort: medium
+      limitations: Matching across years needs care and data protection clearance
+    - indicator_ref:
+      - ind-33
+      description: Registration data (career stage)
+      type: statistics
+      data_source: registration system
+      collection_method: existing_data
+      availability: to_collect
+      effort: low
+      limitations: Only if the registration asks for the career stage
