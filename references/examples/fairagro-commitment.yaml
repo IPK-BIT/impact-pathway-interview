@@ -1,4 +1,4 @@
-schema_version: '0.10'
+schema_version: '0.11'
 service_activity_metadata:
   title: FAIRagro FAIRness and Openness Commitment
   category: coordination_and_policy
@@ -38,46 +38,55 @@ pathway:
   - id: act-1
     description: Create information about the commitment
     indicators:
-    - name: Communication contributions on the commitment (website, social media)
+    - id: ind-1
+      name: Communication contributions on the commitment (website, social media)
       type: quantitative
       unit: count
+    evidence:
+    - indicator_ref:
+      - ind-1
+      description: FAIRagro website
+      type: document
       data_source: FAIRagro website and social media
       collection_method: existing_data
       availability: exists
       effort: low
-    evidence:
-    - description: FAIRagro website
-      type: document
     contributes_to:
     - out-1
   - id: act-2
     description: Promote the commitment at conferences and events
     indicators:
-    - name: Presentations of the commitment at events
+    - id: ind-2
+      name: Presentations of the commitment at events
       type: quantitative
       unit: count
+    evidence:
+    - indicator_ref:
+      - ind-2
+      description: Event programmes with sessions and posters about the commitment
+      type: document
       data_source: event programmes
       collection_method: existing_data
       availability: exists
       effort: low
-    evidence:
-    - description: Event programmes with sessions and posters about the commitment
-      type: document
     contributes_to:
     - out-2
   - id: act-3
     description: Hold an annual workshop for the signatories
     indicators:
-    - name: Signatory workshops per year
+    - id: ind-3
+      name: Signatory workshops per year
       type: quantitative
       unit: count
+    evidence:
+    - indicator_ref:
+      - ind-3
+      description: Workshop protocol and report
+      type: document
       data_source: workshop calendar
       collection_method: existing_data
       availability: exists
       effort: low
-    evidence:
-    - description: Workshop protocol and report
-      type: document
     contributes_to:
     - out-3
   outputs:
@@ -86,62 +95,80 @@ pathway:
     output_kinds:
     - artifacts
     indicators:
-    - name: Page views of the commitment page
+    - id: ind-4
+      name: Page views of the commitment page
       type: quantitative
       unit: count
+    contributes_to:
+    - oc-1
+    evidence:
+    - indicator_ref:
+      - ind-4
+      description: Web analytics
       data_source: web analytics
       collection_method: logs
       availability: exists
       effort: low
-    contributes_to:
-    - oc-1
   - id: out-2
     description: Commitment presented to institutions and researchers at conferences and events
     output_kinds:
     - people
     indicators:
-    - name: Participants reached at events
+    - id: ind-5
+      name: Participants reached at events
       type: quantitative
       unit: persons
+    contributes_to:
+    - oc-2
+    - oc-3
+    evidence:
+    - indicator_ref:
+      - ind-5
+      description: Event attendance figures
       data_source: event attendance figures
       collection_method: existing_data
       availability: to_collect
       effort: low
-    contributes_to:
-    - oc-2
-    - oc-3
   - id: out-3
     description: Exchange and peer learning among the signatories
     output_kinds:
     - relationships
     indicators:
-    - name: Participants per signatory workshop
+    - id: ind-6
+      name: Participants per signatory workshop
       type: quantitative
       unit: persons
-      data_source: attendance list
-      collection_method: existing_data
-      availability: exists
-      effort: low
     contributes_to:
     - oc-4
     - oc-5
     - oc-6
     - oc-7
     - oc-8
+    evidence:
+    - indicator_ref:
+      - ind-6
+      description: Attendance list
+      data_source: attendance list
+      collection_method: existing_data
+      availability: exists
+      effort: low
   outcomes:
   - id: oc-1
     description: Institutions and individual researchers know about the commitment
     change_in: knowledge
     indicators:
-    - name: Awareness of the commitment in agricultural institutions
+    - id: ind-7
+      name: Awareness of the commitment in agricultural institutions
       type: qualitative
+    evidence:
+    - indicator_ref:
+      - ind-7
+      description: Expert interview protocols
+      type: document
       data_source: expert interviews
       collection_method: interview
       availability: to_collect
       effort: high
-    evidence:
-    - description: Expert interview protocols
-      type: document
     contributes_to:
     - im-1
   - id: oc-2
@@ -149,32 +176,38 @@ pathway:
     change_in: policy
     impact_area: policy_influence
     indicators:
-    - name: Commitments signed by institutions
+    - id: ind-8
+      name: Commitments signed by institutions
       type: quantitative
       unit: count
+    evidence:
+    - indicator_ref:
+      - ind-8
+      description: Email confirmations by signatories, updated signatory list on the FAIRagro website
+      type: document
       data_source: signatory list
       collection_method: existing_data
       availability: exists
       effort: low
-    evidence:
-    - description: Email confirmations by signatories, updated signatory list on the FAIRagro website
-      type: document
     contributes_to:
     - im-1
   - id: oc-3
     description: Individual agricultural researchers sign the commitment
     change_in: behavior
     indicators:
-    - name: Commitments signed by individuals
+    - id: ind-9
+      name: Commitments signed by individuals
       type: quantitative
       unit: count
+    evidence:
+    - indicator_ref:
+      - ind-9
+      description: Email confirmations by signatories, updated signatory list on the FAIRagro website
+      type: document
       data_source: signatory list
       collection_method: existing_data
       availability: exists
       effort: low
-    evidence:
-    - description: Email confirmations by signatories, updated signatory list on the FAIRagro website
-      type: document
     contributes_to:
     - im-1
   - id: oc-4
@@ -182,31 +215,39 @@ pathway:
     change_in: collaboration
     impact_area: relationship_capital
     indicators:
-    - name: Joint activities of signatory institutions
+    - id: ind-10
+      name: Joint activities of signatory institutions
       type: quantitative
       unit: count
+    contributes_to:
+    - im-1
+    evidence:
+    - indicator_ref:
+      - ind-10
+      description: Workshop reports
       data_source: workshop reports
       collection_method: existing_data
       availability: to_collect
       effort: medium
-    contributes_to:
-    - im-1
   - id: oc-5
     description: Signatory institutions implement an institutional research data policy
     change_in: policy
     impact_area: policy_influence
     indicators:
-    - name: Signatory institutions with an institutional data policy
+    - id: ind-11
+      name: Signatory institutions with an institutional data policy
       type: quantitative
       unit: count
+      limitations: Self-reported by the institutions
+    evidence:
+    - indicator_ref:
+      - ind-11
+      description: Workshop protocol and report
+      type: document
       data_source: annual signatory workshop
       collection_method: survey
       availability: to_collect
       effort: medium
-      limitations: Self-reported by the institutions
-    evidence:
-    - description: Workshop protocol and report
-      type: document
     contributes_to:
     - im-1
     - im-2
@@ -215,16 +256,19 @@ pathway:
     change_in: policy
     impact_area: research_efficiency
     indicators:
-    - name: Signatory institutions with data publication obligations in doctoral regulations
+    - id: ind-12
+      name: Signatory institutions with data publication obligations in doctoral regulations
       type: quantitative
       unit: count
+    evidence:
+    - indicator_ref:
+      - ind-12
+      description: Workshop protocol and report
+      type: document
       data_source: annual signatory workshop
       collection_method: survey
       availability: to_collect
       effort: medium
-    evidence:
-    - description: Workshop protocol and report
-      type: document
     contributes_to:
     - im-1
     - im-2
@@ -233,16 +277,19 @@ pathway:
     change_in: policy
     impact_area: policy_influence
     indicators:
-    - name: Signatory institutions that include data publication in performance-based funding allocation
+    - id: ind-13
+      name: Signatory institutions that include data publication in performance-based funding allocation
       type: quantitative
       unit: count
+    evidence:
+    - indicator_ref:
+      - ind-13
+      description: Workshop protocol and report
+      type: document
       data_source: annual signatory workshop
       collection_method: survey
       availability: to_collect
       effort: medium
-    evidence:
-    - description: Workshop protocol and report
-      type: document
     contributes_to:
     - im-1
     - im-2
@@ -251,17 +298,20 @@ pathway:
     change_in: practice
     impact_area: research_efficiency
     indicators:
-    - name: Data publications with a DOI by signatories
+    - id: ind-14
+      name: Data publications with a DOI by signatories
       type: quantitative
       unit: count
+      limitations: Hard to attribute to the commitment
+    evidence:
+    - indicator_ref:
+      - ind-14
+      description: Data published with a DOI
+      type: statistics
       data_source: DataCite
       collection_method: existing_data
       availability: to_collect
       effort: medium
-      limitations: Hard to attribute to the commitment
-    evidence:
-    - description: Data published with a DOI
-      type: statistics
     contributes_to:
     - im-2
   impacts:
@@ -269,9 +319,14 @@ pathway:
     description: Sustainable cultural change towards FAIR and open research data management in agricultural research
     timeframe: long
     indicators:
-    - name: Share of signatory institutions with FAIR-related regulations (data policy, doctoral regulations, performance-based funding)
+    - id: ind-15
+      name: Share of signatory institutions with FAIR-related regulations (data policy, doctoral regulations, performance-based funding)
       type: quantitative
       unit: percent
+    evidence:
+    - indicator_ref:
+      - ind-15
+      description: Annual signatory workshop
       data_source: annual signatory workshop
       collection_method: survey
       availability: to_collect

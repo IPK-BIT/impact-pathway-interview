@@ -1,10 +1,11 @@
 {
- "version": "0.10",
+ "version": "0.11",
  "supported_versions": [
-  "0.10"
+  "0.11"
  ],
  "older_versions": {
-  "0.9": "no schema_version field; lift with scripts/migrate.py"
+  "0.9": "no schema_version field; lift with scripts/migrate.py",
+  "0.10": "indicators without id, data attributes on the indicator; lift with scripts/migrate.py"
  },
  "renamed_types": {
   "selflearning_material": "self_learning_material"
@@ -242,9 +243,14 @@
    }
   },
   "indicator (shared)": {
+   "id": {
+    "required": "required if used",
+    "description": "Identifier of the indicator, unique in the file (e.g. ind-1). Evidence points to it with indicator_ref. Required in every indicator that is listed.",
+    "values": "short text, no spaces"
+   },
    "name": {
     "required": "required if used",
-    "description": "Name of the indicator. Required in every indicator that is listed.",
+    "description": "Name of the indicator: exactly one value with one unit. Required in every indicator that is listed.",
     "values": "free text"
    },
    "type": {
@@ -256,6 +262,38 @@
     "required": "optional",
     "description": "Unit of measurement.",
     "values": "free text"
+   },
+   "limitations": {
+    "required": "optional",
+    "description": "Weaknesses of the indicator itself, e.g. what it does not capture or how hard it is to attribute to the service or activity.",
+    "values": "free text"
+   },
+   "catalog_ref": {
+    "required": "optional",
+    "description": "Reference to an existing indicator catalogue.",
+    "values": "free text or link"
+   }
+  },
+  "evidence (shared)": {
+   "indicator_ref": {
+    "required": "optional",
+    "description": "The indicator or indicators this evidence supplies data for, by their id. Only indicators of the same entry. Evidence without indicator_ref stands on its own (e.g. on an entry without indicators).",
+    "values": "list of indicator ids"
+   },
+   "description": {
+    "required": "required if used",
+    "description": "What the evidence is and what it shows.",
+    "values": "free text"
+   },
+   "type": {
+    "required": "optional",
+    "description": "Kind of evidence.",
+    "values": "narrative, case_study, list_of_examples, testimonial, statistics, survey_result, document"
+   },
+   "link": {
+    "required": "optional",
+    "description": "Where the evidence can be found.",
+    "values": "link"
    },
    "data_source": {
     "required": "optional",
@@ -274,35 +312,13 @@
    },
    "limitations": {
     "required": "optional",
-    "description": "Weaknesses or possible biases of the indicator.",
+    "description": "Weaknesses or possible biases of the data in this evidence, e.g. self-reporting or a low response rate.",
     "values": "free text"
    },
    "effort": {
     "required": "optional",
     "description": "Effort needed to collect the data.",
     "values": "low, medium, high"
-   },
-   "catalog_ref": {
-    "required": "optional",
-    "description": "Reference to an existing indicator catalogue.",
-    "values": "free text or link"
-   }
-  },
-  "evidence (shared)": {
-   "type": {
-    "required": "optional",
-    "description": "Kind of evidence.",
-    "values": "narrative, case_study, list_of_examples, testimonial, statistics, survey_result, document"
-   },
-   "description": {
-    "required": "required if used",
-    "description": "What the evidence shows.",
-    "values": "free text"
-   },
-   "link": {
-    "required": "optional",
-    "description": "Where the evidence can be found.",
-    "values": "link"
    }
   }
  },

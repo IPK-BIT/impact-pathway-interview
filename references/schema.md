@@ -1,6 +1,6 @@
-# Impact pathway schema (version 0.10)
+# Impact pathway schema (version 0.11)
 
-Every file starts with `schema_version: "0.10"` (required). Files without it follow the 0.9 rules; lift them with `scripts/migrate.py`.
+Every file starts with `schema_version: "0.11"` (required). Files without it follow the 0.9 rules; lift them with `scripts/migrate.py`.
 
 Each pathway has three blocks: `service_activity_metadata`, `assessment_context` and `pathway` (inputs → activities → outputs → outcomes → impacts). Every entry on every stage has a required `id`; stages link to the next stage with `contributes_to`. Indicators and evidence are optional objects on activities, outputs, outcomes and impacts; inputs have none.
 
@@ -91,23 +91,26 @@ Each pathway has three blocks: `service_activity_metadata`, `assessment_context`
 
 | field | required | description | values |
 |---|---|---|---|
-| name | required if used | Name of the indicator. Required in every indicator that is listed. | free text |
+| id | required if used | Identifier of the indicator, unique in the file (e.g. ind-1). Evidence points to it with indicator_ref. Required in every indicator that is listed. | short text, no spaces |
+| name | required if used | Name of the indicator: exactly one value with one unit. Required in every indicator that is listed. | free text |
 | type | required if used | Whether the indicator is a number or a qualitative statement. Required in every indicator that is listed. | quantitative, qualitative |
 | unit | optional | Unit of measurement. | free text |
-| data_source | optional | Where the data comes from. | free text |
-| collection_method | optional | How the data is collected. | existing_data, text_mining, survey, interview, case_study, logs, other |
-| availability | optional | Whether the data already exists or still has to be collected. | exists, to_collect |
-| limitations | optional | Weaknesses or possible biases of the indicator. | free text |
-| effort | optional | Effort needed to collect the data. | low, medium, high |
+| limitations | optional | Weaknesses of the indicator itself, e.g. what it does not capture or how hard it is to attribute to the service or activity. | free text |
 | catalog_ref | optional | Reference to an existing indicator catalogue. | free text or link |
 
 ## evidence (shared)
 
 | field | required | description | values |
 |---|---|---|---|
+| indicator_ref | optional | The indicator or indicators this evidence supplies data for, by their id. Only indicators of the same entry. Evidence without indicator_ref stands on its own (e.g. on an entry without indicators). | list of indicator ids |
+| description | required if used | What the evidence is and what it shows. | free text |
 | type | optional | Kind of evidence. | narrative, case_study, list_of_examples, testimonial, statistics, survey_result, document |
-| description | required if used | What the evidence shows. | free text |
 | link | optional | Where the evidence can be found. | link |
+| data_source | optional | Where the data comes from. | free text |
+| collection_method | optional | How the data is collected. | existing_data, text_mining, survey, interview, case_study, logs, other |
+| availability | optional | Whether the data already exists or still has to be collected. | exists, to_collect |
+| limitations | optional | Weaknesses or possible biases of the data in this evidence, e.g. self-reporting or a low response rate. | free text |
+| effort | optional | Effort needed to collect the data. | low, medium, high |
 
 ## Types per category (fixed rhythm)
 

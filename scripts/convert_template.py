@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _SCHEMA = [os.path.join(HERE, "..", "references", "schema.json"),
            "/home/claude/skill/impact-pathway-interview/references/schema.json"]
 S = json.load(open(next(p for p in _SCHEMA if os.path.exists(p))))
+DATA_ATTRS = ("data_source", "collection_method", "availability", "effort")
 SCHEMA_LISTS = ["input_kind", "change_in", "impact_area", "timeframe", "purpose", "timing", "stakeholders",
                 "indicator_type", "collection_method", "availability", "effort", "evidence_type"]
 
@@ -260,8 +261,13 @@ def convert(path):
                     hit = {"description": name}; lst.append(hit)
                     if len(lst) > 1:
                         warnings.append(f"Indicator details row {r}: evidence `{(name or '')[:40]}` does not match a name in Chain row {rn}; added as extra evidence")
-                for h, key in [("evidence_type", "type"), ("link", "link")]:
+                if g(r, "indicator_ref"):
+                    hit["indicator_ref"] = split_list(g(r, "indicator_ref"))
+                for h, key in [("evidence_type", "type"), ("link", "link")] + [(a, a) for a in DATA_ATTRS] + [("limitations", "limitations")]:
                     if g(r, h): hit[key] = g(r, h)
+                wrong = [h for h in ("id", "indicator_type", "unit", "catalog_ref") if g(r, h)]
+                if wrong:
+                    warnings.append(f"Indicator details row {r}: {', '.join(wrong)} filled on an evidence row; ignored (indicator columns)")
             else:
                 lst = n.setdefault("indicators", [])
                 hit = next((i for i in lst if name and i["name"].lower() == name.lower()), None)
@@ -269,14 +275,65 @@ def convert(path):
                     hit = {"name": name}; lst.append(hit)
                     if len(lst) > 1:
                         warnings.append(f"Indicator details row {r}: indicator `{(name or '')[:40]}` does not match a name in Chain row {rn}; added as extra indicator")
-                for h, key in [("indicator_type", "type"), ("unit", "unit"), ("data_source", "data_source"),
-                               ("collection_method", "collection_method"), ("availability", "availability"),
-                               ("effort", "effort"), ("limitations", "limitations"), ("catalog_ref", "catalog_ref")]:
+                if g(r, "id"):
+                    hit["id"] = g(r, "id")
+                for h, key in [("indicator_type", "type"), ("unit", "unit"), ("limitations", "limitations"),
+                               ("catalog_ref", "catalog_ref")] + [(a, a) for a in DATA_ATTRS]:
                     if g(r, h): hit[key] = g(r, h)
-                ignored = [h for h in ("evidence_type", "link") if g(r, h)]
+                ignored = [h for h in ("evidence_type", "link", "indicator_ref") if g(r, h)]
                 if ignored:
                     warnings.append(f"Indicator details row {r}: {' and '.join(ignored)} filled on an indicator row; "
                                     "they belong to evidence and were ignored (add an evidence row for them)")
+
+    # ---- 0.11: indicator ids, indicator_ref, data attributes on the evidence
+    has_id_col = "Indicator details" in wb.sheetnames and any(
+        str(wb["Indicator details"].cell(4, c).value or "").lower().startswith("id") for c in range(1, 30))
+    seen, k = set(), 0
+    for s in STAGES:
+        for n in nodes[s]:
+            for i in n.get("indicators", []):
+                if not i.get("id"):
+                    if has_id_col:
+                        errors.append(f"{s} indicator `{i['name'][:40]}`: id missing; set it in sheet Indicator details")
+                    k += 1
+                    while f"ind-{k}" in seen:
+                        k += 1
+                    i["id"] = f"ind-{k}"
+                if i["id"] in seen:
+                    errors.append(f"{s} indicator `{i['name'][:40]}`: id `{i['id']}` used twice")
+                seen.add(i["id"])
+    if not has_id_col and seen:
+        warnings.append("Indicator details has no id column (template before 0.11): indicator ids were generated "
+                        "and their data attributes moved to evidence")
+    for s in STAGES:
+        for n in nodes[s]:
+            ids = {i["id"] for i in n.get("indicators", [])}
+            evs = n.setdefault("evidence", [])
+            for e in evs:
+                for ref in e.get("indicator_ref", []):
+                    if ref not in ids:
+                        errors.append(f"{s} evidence `{e['description'][:40]}`: indicator_ref `{ref}` is not an indicator of this {s}")
+            for i in n.get("indicators", []):
+                attrs = {a: i.pop(a) for a in DATA_ATTRS if i.get(a)}
+                if not attrs:
+                    continue
+                e = next((e for e in evs if i["id"] in e.get("indicator_ref", [])
+                          and all(e.get(a) in (None, v) for a, v in attrs.items())), None)
+                if e is None:
+                    src = attrs.get("data_source") or f"Data for {i['name']}"
+                    e = {"indicator_ref": [i["id"]], "description": src[:1].upper() + src[1:]}
+                    evs.append(e)
+                e.update(attrs)
+            if not evs:
+                n.pop("evidence")
+            for i in n.get("indicators", []):
+                order = ("id", "name", "type", "unit", "limitations", "catalog_ref")
+                i.update({kk: i.pop(kk) for kk in order if kk in i})
+            for e in evs:
+                order = ("indicator_ref", "description", "type", "link") + DATA_ATTRS + ("limitations",)
+                e.update({kk: e.pop(kk) for kk in order if kk in e})
+                rest = {kk: e.pop(kk) for kk in list(e) if kk not in order}
+                e.update(rest)
 
     n_ind = 0
     for s in STAGES:
@@ -285,6 +342,9 @@ def convert(path):
                 if e.get("type") and L.get("evidence_type") and e["type"] not in L["evidence_type"]:
                     errors.append(f"{s} evidence `{e['description'][:40]}`: type `{e['type']}` is not one of "
                                   f"{', '.join(L['evidence_type'])} (one value only)")
+                for key in ("collection_method", "availability", "effort"):
+                    if e.get(key) and L.get(key) and e[key] not in L[key]:
+                        errors.append(f"{s} evidence `{e['description'][:40]}`: {key} `{e[key]}` is not one of {', '.join(L[key])}")
             for i in n.get("indicators", []):
                 n_ind += 1
                 for key in ("name", "unit"):
@@ -293,10 +353,8 @@ def convert(path):
                         warnings.append(f"{s} indicator `{i['name'][:40]}` may measure more than one value "
                                         f"({key} contains `{m.group(0).strip()}`); one indicator = one value with one unit")
                         break
-                for key, lst in (("type", "indicator_type"), ("collection_method", "collection_method"),
-                                 ("availability", "availability"), ("effort", "effort")):
-                    if i.get(key) and L.get(lst) and i[key] not in L[lst]:
-                        errors.append(f"{s} indicator `{i['name'][:40]}`: {key} `{i[key]}` is not one of {', '.join(L[lst])}")
+                if i.get("type") and L.get("indicator_type") and i["type"] not in L["indicator_type"]:
+                    errors.append(f"{s} indicator `{i['name'][:40]}`: type `{i['type']}` is not one of {', '.join(L['indicator_type'])}")
                 if "type" not in i:
                     errors.append(f"{s} indicator `{i['name'][:40]}`: type (quantitative/qualitative) missing; "
                                   "set it in sheet Indicator details (required for every indicator)")

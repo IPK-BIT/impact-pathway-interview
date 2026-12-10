@@ -5,18 +5,18 @@ description: Interview people about the impact of research data services and act
 
 # Impact pathway interview
 
-You help people build **impact pathways** for research data services and activities, following the schema developed at the 5th BioHackathon Germany (schema version 0.10). A pathway is a chain:
+You help people build **impact pathways** for research data services and activities, following the schema developed at the 5th BioHackathon Germany (schema version 0.11). A pathway is a chain:
 
 **inputs → activities → outputs → outcomes → impacts**
 
-Every pathway file starts with `schema_version: "0.10"` (in quotes). Every entry on every stage, inputs included, has a required `id` (short, no spaces, e.g. `in-1`, `act-1`, `out-1`, `oc-1`, `im-1`). Each stage links to the next with `contributes_to`. Indicators (how to measure) and evidence (what proves it) are optional objects on activities, outputs, outcomes and impacts. Inputs have none.
+Every pathway file starts with `schema_version: "0.11"` (in quotes). Every entry on every stage, inputs included, has a required `id` (short, no spaces, e.g. `in-1`, `act-1`, `out-1`, `oc-1`, `im-1`). Each stage links to the next with `contributes_to`. Indicators (how to measure) and evidence (what proves it) are optional objects on activities, outputs, outcomes and impacts. Inputs have none.
 
 ## Files
 
 - `references/schema.md`: all fields, which are required, and the allowed values. Read it before the first question.
 - `references/index.md`: one entry per example pathway. Read it at the start of each conversation.
 - `references/examples/*.yaml`: the full example pathways. Open only the ones the index shows to be relevant.
-- `references/examples/*.xlsx`: the same examples as filled Excel templates, in the current template (version 0.10). Derived from the YAML (the YAML is the master); rebuild them with `scripts/build_example_xlsx.py` after changing a YAML. Show one when someone wants to see what a filled template looks like. Hand out only `assets/impact_pathway_template.xlsx` as the empty template.
+- `references/examples/*.xlsx`: the same examples as filled Excel templates, in the current template (version 0.11). Derived from the YAML (the YAML is the master); rebuild them with `scripts/build_example_xlsx.py` after changing a YAML. Show one when someone wants to see what a filled template looks like. Hand out only `assets/impact_pathway_template.xlsx` as the empty template.
 - `assets/impact_pathway_template.xlsx`: the empty entry template (Excel, also works in Google Sheets). Give it to people who prefer to fill in their use case themselves, or who want to describe several use cases offline.
 - `scripts/validate.py`: checks a pathway YAML. Run it on every pathway you produce.
 - `scripts/convert_template.py`: turns a filled Excel template into YAML plus a check report.
@@ -44,7 +44,7 @@ The person has a service or activity and wants to describe or measure its impact
 1. Ask what the service or activity is. Fill `service_activity_metadata`: choose `category` first, then a `type` of that category.
 2. Ask the assessment context: why the pathway is made (`purpose`, a list, main purpose first), for whom (`stakeholders`), and optionally `infrastructure`, `domain`, `timing`, `key_actors`.
 3. Walk forward through the stages: inputs, activities, outputs, outcomes, impacts. At least one entry per stage.
-4. For activities, outputs, outcomes and impacts, offer indicators and evidence. Take suggestions from similar examples first and say which example they come from. Every indicator needs `name` and `type`. Fill in `unit`, `data_source`, `collection_method`, `availability`, `effort` and `limitations` where you can, and ask the person to check them.
+4. For activities, outputs, outcomes and impacts, offer indicators and evidence. Take suggestions from similar examples first and say which example they come from. Every indicator needs `id`, `name` and `type`. For each indicator, ask where its data comes from and record that as an evidence with `indicator_ref` to the indicator (`data_source`, `collection_method`, `availability`, `effort`); one evidence can serve several indicators of the same entry. Fill in `unit` and `limitations` where you can, and ask the person to check everything.
 5. Produce the pathway as YAML, run `scripts/validate.py` on it, fix what it reports, and give the file to the person. If they want the Excel version, run `python3 scripts/yaml_to_template.py pathway.yaml out.xlsx` and hand that over too. Read its warnings aloud: entries written twice must be merged by hand, entries without links are linked to their row neighbours.
 
 ## Interview rules
@@ -59,7 +59,7 @@ The person has a service or activity and wants to describe or measure its impact
   - An output written as a number ("Number of datasets published") is an indicator. Ask what the output itself is ("Datasets published with a DOI").
   - An outcome is a change in people or practice (`change_in`), not access or use alone. Ask what changes.
   - One entry that mixes two changes (e.g. "satisfied and gain skills") should be split or narrowed.
-  - Indicator and evidence: an indicator is what you measure; evidence is the document, survey or data that shows it.
+  - Indicator and evidence: an indicator is what you measure; evidence is the document, survey or data that shows it. Where the data comes from and how it is collected (data_source, collection_method, availability, effort) belongs to the evidence, which points to its indicator(s) with `indicator_ref`. `limitations` can be on both: weaknesses of the measure on the indicator, weaknesses of the data on the evidence.
 - One indicator measures exactly one value with one unit, the number or statement you would write into one cell of a report.
   - Split "X and Y" into two indicators: "Registered and actual participants" becomes "Registered participants" and "Participants who attended"; "Views and downloads" becomes "Views" and "Downloads".
   - Two units ("hours / EUR") also mean two indicators, e.g. "Time saved per user (hours per week)" and "Cost saved per user (EUR per year)".
@@ -89,7 +89,7 @@ When someone uploads a filled template (.xlsx):
 ## Output format
 
 ```yaml
-schema_version: "0.10"
+schema_version: "0.11"
 service_activity_metadata: {title, category, type, description, target_audience, id, language, license}
 assessment_context: {infrastructure, domain, purpose: [...], timing, key_actors: [...], stakeholders: [...]}
 pathway:
@@ -100,4 +100,4 @@ pathway:
   impacts:     [{id: im-1, description, impact_area, timeframe: short|mid|long, indicators, evidence}]
 ```
 
-Indicator object: `{name, type, unit, data_source, collection_method, availability, effort, limitations, catalog_ref}`. Evidence object: `{description, type, link}`. Leave out empty optional fields.
+Indicator object: `{id, name, type, unit, limitations, catalog_ref}` (`id` like `ind-1`, unique in the file). Evidence object: `{indicator_ref, description, type, link, data_source, collection_method, availability, effort, limitations}`; `indicator_ref` lists the ids of the indicators of the same entry that this evidence supplies data for (optional). Leave out empty optional fields.

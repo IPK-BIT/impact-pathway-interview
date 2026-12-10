@@ -1,4 +1,4 @@
-schema_version: '0.10'
+schema_version: '0.11'
 service_activity_metadata:
   title: FAIRagro modular training material
   category: training_material
@@ -54,68 +54,80 @@ pathway:
     description: Select and update training material and teaching scripts
     indicator: Number of modules and teaching scripts updated
     evidence:
-    - description: Material in FAIRagro Cloud (link to be added)
+    - indicator_ref:
+      - ind-1
+      description: Material in FAIRagro Cloud (link to be added)
       type: document
       link: https://drive.google.com/drive/folders/1ZrrD6lTDBl821iqU5imn_0Q4bjpOwClH?usp=drive_link
-    contributes_to:
-    - out-1
-    indicators:
-    - name: Number of modules and teaching scripts updated
-      type: quantitative
-      unit: count
       data_source: FAIRagro Cloud
       collection_method: existing_data
       availability: exists
       effort: low
+    contributes_to:
+    - out-1
+    indicators:
+    - id: ind-1
+      name: Number of modules and teaching scripts updated
+      type: quantitative
+      unit: count
   - id: act-2
     description: Break the material down into bricks and set up the folder structure
     indicator: Number of bricks (files)
     evidence:
-    - description: Folder structure in FAIRagro Cloud (link to be added)
+    - indicator_ref:
+      - ind-2
+      description: Folder structure in FAIRagro Cloud (link to be added)
       type: statistics
-    contributes_to:
-    - out-2
-    indicators:
-    - name: Number of bricks (files)
-      type: quantitative
-      unit: count
       data_source: FAIRagro Cloud; GitHub
       collection_method: existing_data
       availability: exists
       effort: low
+    contributes_to:
+    - out-2
+    indicators:
+    - id: ind-2
+      name: Number of bricks (files)
+      type: quantitative
+      unit: count
   - id: act-3
     description: 'Outreach: presentation of concept and material (oral and written)'
     indicator: Number of presentations given
     evidence:
-    - description: FAIRagro Portal and KnowledgeBase entries, DOI of presentation, meeting agendas
+    - indicator_ref:
+      - ind-3
+      description: FAIRagro Portal and KnowledgeBase entries, DOI of presentation, meeting agendas
       type: list_of_examples
-    contributes_to:
-    - out-3
-    indicators:
-    - name: Number of presentations given
-      type: quantitative
-      unit: count
       data_source: List of presentations
       collection_method: existing_data
       availability: exists
       effort: low
+    contributes_to:
+    - out-3
+    indicators:
+    - id: ind-3
+      name: Number of presentations given
+      type: quantitative
+      unit: count
   - id: act-4
     description: 'Outreach: create a screencast tutorial on how to use the material'
     indicator: Number of tutorial videos produced
     evidence:
-    - description: DOI/URL of video tutorials
+    - indicator_ref:
+      - ind-4
+      description: DOI/URL of video tutorials
       type: list_of_examples
       link: https://doi.org/10.5281/zenodo.22686654
-    contributes_to:
-    - out-4
-    indicators:
-    - name: Number of tutorial videos produced
-      type: quantitative
-      unit: count
       data_source: Tutorial publication
       collection_method: existing_data
       availability: exists
       effort: low
+    contributes_to:
+    - out-4
+    indicators:
+    - id: ind-4
+      name: Number of tutorial videos produced
+      type: quantitative
+      unit: count
   outputs:
   - id: out-1
     description: Modular training material published openly on Zenodo and FRL
@@ -123,19 +135,22 @@ pathway:
     - artifacts
     indicator: Views and downloads on Zenodo and FRL
     evidence:
-    - description: Zenodo record (link to be added)
+    - indicator_ref:
+      - ind-5
+      description: Zenodo record (link to be added)
       type: statistics
       link: https://zenodo.org/records/20055188
-    contributes_to:
-    - oc-1
-    indicators:
-    - name: Views and downloads on Zenodo and FRL
-      type: quantitative
-      unit: count
       data_source: Zenodo usage statistics
       collection_method: logs
       availability: exists
       effort: low
+    contributes_to:
+    - oc-1
+    indicators:
+    - id: ind-5
+      name: Views and downloads on Zenodo and FRL
+      type: quantitative
+      unit: count
       limitations: Views and downloads in FRL are not tracked
   - id: out-2
     description: Public GitHub repository of the training material
@@ -143,19 +158,22 @@ pathway:
     - artifacts
     indicator: Forks and pull requests in GitHub
     evidence:
-    - description: GitHub repository records (link to be added)
+    - indicator_ref:
+      - ind-6
+      description: GitHub repository records (link to be added)
       type: statistics
-    contributes_to:
-    - oc-2
-    - oc-3
-    indicators:
-    - name: Forks and pull requests in GitHub
-      type: quantitative
-      unit: count
       data_source: GitHub
       collection_method: logs
       availability: exists
       effort: low
+    contributes_to:
+    - oc-2
+    - oc-3
+    indicators:
+    - id: ind-6
+      name: Forks and pull requests in GitHub
+      type: quantitative
+      unit: count
       limitations: Downloads of single files (bricks) are not tracked
   - id: out-3
     description: Concept and material presented to the RDM training community (talks, FAIRagro Portal, KnowledgeBase)
@@ -176,16 +194,20 @@ pathway:
     - description: Tutorial video on YouTube
       type: statistics
       link: https://www.youtube.com/watch?v=qTRaMepGTZw
-    contributes_to:
-    - oc-5
-    indicators:
-    - name: Views of the tutorial
-      type: quantitative
-      unit: count
+    - indicator_ref:
+      - ind-7
+      description: Platform statistics of the tutorial
       data_source: Platform statistics of the tutorial
       collection_method: logs
       availability: to_collect
       effort: low
+    contributes_to:
+    - oc-5
+    indicators:
+    - id: ind-7
+      name: Views of the tutorial
+      type: quantitative
+      unit: count
       limitations: Not every view of the Zenodo page means that the entire video tutorial has been watched.
   outcomes:
   - id: oc-1
@@ -194,18 +216,21 @@ pathway:
     impact_area: human_capital
     indicator: Number of trainings based on the modular material
     evidence:
-    - description: Training announcements, feedback from trainers, issues and comments in GitHub
+    - indicator_ref:
+      - ind-8
+      description: Training announcements, feedback from trainers, issues and comments in GitHub
       type: list_of_examples
-    contributes_to:
-    - im-1
-    indicators:
-    - name: Number of trainings based on the modular material
-      type: quantitative
-      unit: count
       data_source: Training announcements, trainer feedback
       collection_method: other
       availability: to_collect
       effort: medium
+    contributes_to:
+    - im-1
+    indicators:
+    - id: ind-8
+      name: Number of trainings based on the modular material
+      type: quantitative
+      unit: count
       limitations: Depends on trainers reporting their use
   - id: oc-2
     description: Multipliers adapt the material and add it to the material pool
@@ -213,43 +238,53 @@ pathway:
     impact_area: human_capital
     indicator: Number of adapted training material published
     evidence:
-    - description: Pull requests in GitHub
+    - indicator_ref:
+      - ind-9
+      description: Pull requests in GitHub
       type: statistics
-    contributes_to:
-    - im-1
-    indicators:
-    - name: Adapted training material published (pull requests)
-      type: quantitative
-      unit: count
       data_source: GitHub
       collection_method: logs
       availability: exists
       effort: low
+    contributes_to:
+    - im-1
+    indicators:
+    - id: ind-9
+      name: Adapted training material published (pull requests)
+      type: quantitative
+      unit: count
   - id: oc-3
     description: Training material is sustainably maintained in the agricultural RDM multiplier community
     change_in: practice
     impact_area: human_capital
     indicator: Number of active contributors in GitHub; citations of the Zenodo/FRL publication
     evidence:
-    - description: GitHub contributor and traffic statistics
+    - indicator_ref:
+      - ind-10
+      description: GitHub contributor and traffic statistics
       type: statistics
-    contributes_to:
-    - im-1
-    indicators:
-    - name: Active contributors in GitHub
-      type: quantitative
-      unit: persons
       data_source: GitHub contributor and traffic statistics
       collection_method: logs
       availability: exists
       effort: low
-    - name: Citations of the Zenodo/FRL publication
-      type: quantitative
-      unit: count
+    - indicator_ref:
+      - ind-11
+      description: Zenodo, citation databases
       data_source: Zenodo, citation databases
       collection_method: existing_data
       availability: to_collect
       effort: medium
+    contributes_to:
+    - im-1
+    indicators:
+    - id: ind-10
+      name: Active contributors in GitHub
+      type: quantitative
+      unit: persons
+    - id: ind-11
+      name: Citations of the Zenodo/FRL publication
+      type: quantitative
+      unit: count
       limitations: Not every citation is recognised by us
   - id: oc-4
     description: RDM training community discusses adoption of the EduBricks concept
@@ -257,18 +292,21 @@ pathway:
     impact_area: public_awareness
     indicator: Number of requests from the RDM (training) community to present the material (e.g. Section EduTrain, RDMT4NFDI)
     evidence:
-    - description: Emails, minutes, invitations
+    - indicator_ref:
+      - ind-12
+      description: Emails, minutes, invitations
       type: list_of_examples
-    contributes_to:
-    - im-2
-    indicators:
-    - name: Requests from the RDM (training) community to present the material
-      type: quantitative
-      unit: count
       data_source: Emails, invitations
       collection_method: existing_data
       availability: exists
       effort: low
+    contributes_to:
+    - im-2
+    indicators:
+    - id: ind-12
+      name: Requests from the RDM (training) community to present the material
+      type: quantitative
+      unit: count
   - id: oc-5
     description: Multipliers use the material without further support
     change_in: practice
@@ -281,29 +319,35 @@ pathway:
     timeframe: long
     indicator: Regular training offerings based on the material
     evidence:
-    - description: Curricula, training announcements
+    - indicator_ref:
+      - ind-13
+      description: Curricula, training announcements
       type: narrative
-    indicators:
-    - name: Regular training offerings based on the material in curricula and institutes
-      type: qualitative
       data_source: Curricula, training announcements
       collection_method: existing_data
       availability: to_collect
       effort: high
+    indicators:
+    - id: ind-13
+      name: Regular training offerings based on the material in curricula and institutes
+      type: qualitative
       limitations: Hard to attribute to the material
   - id: im-2
     description: Other (discipline-specific) RDM training material is published in a similar modular structure
     timeframe: mid
     indicator: Number of new modular material published that cites our material
     evidence:
-    - description: DOIs/URLs of new material
+    - indicator_ref:
+      - ind-14
+      description: DOIs/URLs of new material
       type: list_of_examples
-    indicators:
-    - name: Number of new modular material published that cites our material
-      type: quantitative
-      unit: count
       data_source: DOIs/URLs of new material
       collection_method: existing_data
       availability: to_collect
       effort: medium
+    indicators:
+    - id: ind-14
+      name: Number of new modular material published that cites our material
+      type: quantitative
+      unit: count
       limitations: Not every adoption of the concept cites the material, not every citation is recognised by us

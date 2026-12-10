@@ -3,6 +3,16 @@
 Every pathway file says which rules it follows in `schema_version`. A file without that field follows 0.9.
 Lift older files with `python3 scripts/migrate.py file.yaml`.
 
+## 0.11 (2026-12-10)
+
+Breaking changes (0.10 files fail validation until migrated with `scripts/migrate.py`):
+
+- Indicators and evidence are linked. An indicator has `id` (required, unique in the file, e.g. `ind-1`), `name`, `type`, `unit`, `limitations` and `catalog_ref`.
+- Evidence can point to one or more indicators of the same entry with `indicator_ref` (optional) and carries `data_source`, `collection_method`, `availability` and `effort`, which moved from the indicator. `limitations` is on both: weaknesses of the measure on the indicator, of the data on the evidence.
+- Template, sheet Indicator details: new columns `id` (indicator rows) and `indicator_ref` (evidence rows); the data columns are for evidence rows. The Check column flags missing ids and columns filled for the wrong item.
+- `migrate.py` 0.10 -> 0.11 gives indicators ids and moves their data attributes to the matching evidence (same description as the data source, or the only evidence of an entry with one indicator), otherwise to a new evidence. `convert_template.py` does the same for older template copies.
+- All examples migrated; their spreadsheets rebuilt in the 0.11 template.
+
 ## 0.10 (2026-12-09)
 
 Breaking changes (0.9 files fail validation until migrated):

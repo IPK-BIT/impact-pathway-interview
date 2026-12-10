@@ -1,10 +1,9 @@
-schema_version: "0.10"
+schema_version: '0.11'
 service_activity_metadata:
   title: Summer School
   category: training
   type: regular_training_course
-  description: Multi-day on-site training event; a team of trainers teaches bioinformatics and data analysis
-    skills through lectures, hands-on sessions and group work.
+  description: Multi-day on-site training event; a team of trainers teaches bioinformatics and data analysis skills through lectures, hands-on sessions and group work.
   target_audience: PhD students and early career researchers in the life sciences
   id: training_summer_school
   language: en
@@ -52,86 +51,104 @@ pathway:
   - id: act-1
     description: Plan and run the multi-day summer school (lectures, hands-on sessions, group work)
     indicators:
-    - name: Number of trainers, training hours
+    - id: ind-1
+      name: Number of trainers, training hours
       type: quantitative
       unit: trainers; hours
+      limitations: Hours of preparation are usually not recorded
+    evidence:
+    - indicator_ref:
+      - ind-1
+      description: Course record, programme, course announcement
+      type: document
       data_source: programme, course records
       collection_method: existing_data
       availability: exists
       effort: low
-      limitations: Hours of preparation are usually not recorded
-    evidence:
-    - description: Course record, programme, course announcement
-      type: document
     contributes_to:
     - out-1
   - id: act-2
     description: Provide cloud resources
     indicators:
-    - name: Unique users
+    - id: ind-2
+      name: Unique users
       type: quantitative
       unit: number of users
+      limitations: Counts accounts, not how intensively they were used
+    contributes_to:
+    - out-1
+    evidence:
+    - indicator_ref:
+      - ind-2
+      description: Cloud platform logs
       data_source: cloud platform logs
       collection_method: logs
       availability: exists
       effort: low
-      limitations: Counts accounts, not how intensively they were used
-    contributes_to:
-    - out-1
   - id: act-3
     description: Promote the summer school and manage registration
     indicators:
-    - name: Unique users on the course announcement
+    - id: ind-3
+      name: Unique users on the course announcement
       type: quantitative
       unit: number of unique visitors
+      limitations: Visitors are not necessarily applicants; blocked tracking is missing
+    evidence:
+    - indicator_ref:
+      - ind-3
+      description: Web analytics (Matomo)
+      type: statistics
       data_source: web analytics (Matomo)
       collection_method: logs
       availability: exists
       effort: low
-      limitations: Visitors are not necessarily applicants; blocked tracking is missing
-    evidence:
-    - description: Web analytics (Matomo)
-      type: statistics
     contributes_to:
     - out-1
   - id: act-4
     description: Develop and update training materials
     indicators:
-    - name: Number of materials developed or updated
+    - id: ind-4
+      name: Number of materials developed or updated
       type: quantitative
       unit: number of materials
+      limitations: Does not show the size or quality of an update
+    contributes_to:
+    - out-2
+    evidence:
+    - indicator_ref:
+      - ind-4
+      description: TeSS, materials repository
       data_source: TeSS, materials repository
       collection_method: existing_data
       availability: exists
       effort: low
-      limitations: Does not show the size or quality of an update
-    contributes_to:
-    - out-2
   outputs:
   - id: out-1
     description: participants trained
     output_kinds:
     - people
     indicators:
-    - name: Registered and actual participants
+    - id: ind-5
+      name: Registered and actual participants
       type: quantitative
       unit: number of participants
-      data_source: registration system, attendance lists
-      collection_method: existing_data
-      availability: exists
-      effort: low
       limitations: Attendance may be recorded on the first day only
-    - name: participation rate
+    - id: ind-6
+      name: participation rate
       type: quantitative
       unit: percent (actual of registered)
-      data_source: registration system, attendance lists
-      collection_method: existing_data
-      availability: exists
-      effort: low
       limitations: Says nothing about who drops out during the event
     evidence:
     - description: Registration data, attendance lists
       type: statistics
+    - indicator_ref:
+      - ind-5
+      - ind-6
+      description: Registration system, attendance lists
+      data_source: registration system, attendance lists
+      collection_method: existing_data
+      availability: exists
+      effort: low
     contributes_to:
     - oc-1
     - oc-2
@@ -141,25 +158,33 @@ pathway:
     output_kinds:
     - artifacts
     indicators:
-    - name: Number of materials published
+    - id: ind-7
+      name: Number of materials published
       type: quantitative
       unit: number of materials
-      data_source: TeSS entries
-      collection_method: existing_data
-      availability: exists
-      effort: low
       limitations: Counts entries, not their use
-    - name: downloads/views
+    - id: ind-8
+      name: downloads/views
       type: quantitative
       unit: number of downloads and views
-      data_source: TeSS and repository statistics
-      collection_method: logs
-      availability: exists
-      effort: low
       limitations: Views and downloads say little about actual use
     evidence:
     - description: TeSS entry, repository statistics
       type: statistics
+    - indicator_ref:
+      - ind-7
+      description: TeSS entries
+      data_source: TeSS entries
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    - indicator_ref:
+      - ind-8
+      description: TeSS and repository statistics
+      data_source: TeSS and repository statistics
+      collection_method: logs
+      availability: exists
+      effort: low
     contributes_to:
     - oc-4
   outcomes:
@@ -168,17 +193,20 @@ pathway:
     change_in: knowledge
     impact_area: human_capital
     indicators:
-    - name: perceived learning
+    - id: ind-9
+      name: perceived learning
       type: quantitative
       unit: mean self-rating on a 5-point scale
+      limitations: Self-assessment right after the course; says little about real skill gain
+    evidence:
+    - indicator_ref:
+      - ind-9
+      description: Post-course survey
+      type: survey_result
       data_source: post-course survey
       collection_method: survey
       availability: exists
       effort: low
-      limitations: Self-assessment right after the course; says little about real skill gain
-    evidence:
-    - description: Post-course survey
-      type: survey_result
     contributes_to:
     - im-1
   - id: oc-2
@@ -186,25 +214,26 @@ pathway:
     change_in: practice
     impact_area: human_capital
     indicators:
-    - name: Application
+    - id: ind-10
+      name: Application
       type: qualitative
       unit: examples of application reported
-      data_source: long-term survey after 6 months
-      collection_method: survey
-      availability: to_collect
-      effort: medium
       limitations: Self-reported, low response rate
-    - name: change in practice
+    - id: ind-11
+      name: change in practice
       type: qualitative
       unit: described changes in workflow, method or tool
+      limitations: Hard to attribute the change to the summer school
+    evidence:
+    - indicator_ref:
+      - ind-10
+      - ind-11
+      description: long-term survey after 6 months
+      type: survey_result
       data_source: long-term survey after 6 months
       collection_method: survey
       availability: to_collect
       effort: medium
-      limitations: Hard to attribute the change to the summer school
-    evidence:
-    - description: long-term survey after 6 months
-      type: survey_result
     contributes_to:
     - im-1
   - id: oc-3
@@ -218,28 +247,29 @@ pathway:
     description: Other trainers reuse the materials
     change_in: practice
     indicators:
-    - name: rate of reused materials
+    - id: ind-12
+      name: rate of reused materials
       type: quantitative
       unit: percent of published materials with a known reuse
+      limitations: Reuse is often not reported, so the rate is a lower bound
+    evidence:
+    - indicator_ref:
+      - ind-12
+      description: List of examples
+      type: list_of_examples
       data_source: reuse examples reported by trainers
       collection_method: other
       availability: to_collect
       effort: medium
-      limitations: Reuse is often not reported, so the rate is a lower bound
-    evidence:
-    - description: List of examples
-      type: list_of_examples
     contributes_to:
     - im-2
   impacts:
   - id: im-1
-    description: Researchers analyse and manage their data more competently, which improves the quality
-      and efficiency of their research
+    description: Researchers analyse and manage their data more competently, which improves the quality and efficiency of their research
     impact_area: research_efficiency
     evidence:
     - description: Qualitative analysis of reported examples, case studies
       type: case_study
   - id: im-2
-    description: Training materials are sustainably maintained, reused and continuously improved across
-      the community
+    description: Training materials are sustainably maintained, reused and continuously improved across the community
     impact_area: scientific_legacy

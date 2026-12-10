@@ -19,10 +19,11 @@ PLURAL = ["inputs", "activities", "outputs", "outcomes", "impacts"]
 PREFIX = ["in", "act", "out", "oc", "im"]
 ALIAS = {"measured by": "indicators", "output_kind": "output_kinds", "impact_area (low priority)": "impact_area"}
 KIND_ORDER = ["people", "artifacts", "relationships"]
-IND_ATTRS = [("type", "indicator_type"), ("unit", "unit"), ("data_source", "data_source"),
-             ("collection_method", "collection_method"), ("availability", "availability"),
-             ("effort", "effort"), ("limitations", "limitations"), ("catalog_ref", "catalog_ref")]
-EV_ATTRS = [("type", "evidence_type"), ("link", "link")]
+IND_ATTRS = [("id", "id"), ("type", "indicator_type"), ("unit", "unit"), ("catalog_ref", "catalog_ref"),
+             ("limitations", "limitations")]
+EV_ATTRS = [("indicator_ref", "indicator_ref"), ("type", "evidence_type"), ("link", "link"),
+            ("data_source", "data_source"), ("collection_method", "collection_method"),
+            ("availability", "availability"), ("effort", "effort"), ("limitations", "limitations")]
 warnings = []
 
 
@@ -289,8 +290,9 @@ def main():
                     dt.cell(r, col("item")).value = item
                     dt.cell(r, col("name")).value = one_line(obj.get(namekey, ""))
                     for k, h in attrs:
-                        if obj.get(k) not in (None, ""):
-                            dt.cell(r, col(h)).value = obj[k]
+                        if obj.get(k) not in (None, "", []):
+                            v = obj[k]
+                            dt.cell(r, col(h)).value = ", ".join(map(str, v)) if isinstance(v, list) else v
                     r += 1
 
     out = a.out or re.sub(r"[^A-Za-z0-9_-]+", "_", str(meta.get("id") or "pathway")) + "_template.xlsx"

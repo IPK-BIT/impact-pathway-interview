@@ -6,6 +6,12 @@ A file without schema_version follows the 0.9 rules. Migration 0.9 -> 0.10:
   - schema_version: "0.10" is added at the top
   - type training_materials moved from category training to training_material
   - every pathway entry gets an id if it has none (in-N, act-N, out-N, oc-N, im-N)
+Migration 0.10 -> 0.11:
+  - every indicator gets an id (ind-N, unique in the file)
+  - data_source, collection_method, availability and effort move from the indicator to an evidence
+    that points to it with indicator_ref: the only evidence of the entry if the entry has exactly one
+    indicator and one evidence without these attributes, otherwise a new evidence (shared by indicators
+    of the same entry with the same attributes); limitations stays on the indicator
 Renamed types (e.g. selflearning_material -> self_learning_material) are fixed in any version.
 The original file is not changed; the result goes to out.yaml
 (default: <name>_v<version>.yaml next to the input). Every change is listed.
@@ -45,7 +51,60 @@ def to_0_10(d, changes):
     return "0.10"
 
 
-STEPS = {None: to_0_10, "0.9": to_0_10}
+DATA = ("data_source", "collection_method", "availability", "effort")
+
+
+def to_0_11(d, changes):
+    pw = d.get("pathway") or {}
+    used = {i.get("id") for st in STAGES for n in (pw.get(st) or []) for i in (n.get("indicators") or []) if i.get("id")}
+    k = 0
+    for st in STAGES:
+        for n in pw.get(st) or []:
+            inds, evs = n.get("indicators") or [], n.get("evidence") or []
+            for i in inds:
+                if not i.get("id"):
+                    k += 1
+                    while f"ind-{k}" in used:
+                        k += 1
+                    items = list(i.items()); i.clear(); i["id"] = f"ind-{k}"; i.update(items)
+                    used.add(i["id"])
+                    changes.append(f"{st} `{str(n.get('id'))}`: indicator id `{i['id']}` added to `{str(i.get('name'))[:40]}`")
+            for i in inds:
+                attrs = {a: i.pop(a) for a in DATA if i.get(a) not in (None, "")}
+                for a in DATA:
+                    i.pop(a, None)
+                if not attrs:
+                    continue
+                target = None
+                src_l = str(attrs.get("data_source", "")).strip().lower()
+                free = [e for e in evs if not any(e.get(a) for a in DATA) or {a: e.get(a) for a in DATA if e.get(a)} == attrs]
+                same = [e for e in free if src_l and str(e.get("description", "")).strip().lower() == src_l]
+                if same:
+                    target = same[0]
+                elif len(inds) == 1 and len(evs) == 1 and free:
+                    target = evs[0]
+                else:
+                    target = next((e for e in evs if e.get("_new") and {a: e.get(a) for a in DATA if e.get(a)} == attrs), None)
+                if target is None:
+                    src = attrs.get("data_source") or f"Data for {i.get('name')}"
+                    target = {"_new": True, "description": src[:1].upper() + src[1:]}
+                    evs.append(target)
+                    changes.append(f"{st} `{str(n.get('id'))}`: new evidence `{target['description'][:40]}` for the data of `{i['id']}`")
+                else:
+                    changes.append(f"{st} `{str(n.get('id'))}`: data of `{i['id']}` moved to evidence `{str(target.get('description'))[:40]}`")
+                target["indicator_ref"] = target.get("indicator_ref", []) + [i["id"]]
+                target.update(attrs)
+            for e in evs:
+                e.pop("_new", None)
+                order = ("indicator_ref", "description", "type", "link") + DATA + ("limitations",)
+                rest = dict(e); e.clear()
+                e.update({kk: rest.pop(kk) for kk in order if kk in rest}); e.update(rest)
+            if evs:
+                n["evidence"] = evs
+    return "0.11"
+
+
+STEPS = {None: to_0_10, "0.9": to_0_10, "0.10": to_0_11}
 
 
 def main(path, out=None):

@@ -1,4 +1,4 @@
-schema_version: '0.10'
+schema_version: '0.11'
 service_activity_metadata:
   title: Adoption of a Research Data Policy (CEPLAS)
   category: coordination_and_policy
@@ -67,47 +67,58 @@ pathway:
   - id: act-2
     description: 'Data stewardship: trainings, workshops, first-level support (F2F, chat, helpdesk, support meetings); explain to and convince researchers at all levels'
     indicators:
-    - name: Count of training / support events
+    - id: ind-1
+      name: Count of training / support events
       type: quantitative
       unit: count
+    contributes_to:
+    - out-2
+    evidence:
+    - indicator_ref:
+      - ind-1
+      description: Data team records (helpdesk, event list)
       data_source: Data team records (helpdesk, event list)
       collection_method: existing_data
       availability: to_collect
       effort: low
-    contributes_to:
-    - out-2
   - id: act-3
     description: 'Data management, curation and QC: curate, validate, and review ARCs (for publication or project hand-over)'
     indicators:
-    - name: Number of distinct CEPLAS ARC repositories with curation or validation activity during the reporting period
+    - id: ind-2
+      name: Number of distinct CEPLAS ARC repositories with curation or validation activity during the reporting period
       type: quantitative
       unit: repositories
+      limitations: Counts repositories, not work volume, quality, or staff effort; attribution depends on consistently identifying curation or validation activity in repository records; results cannot be
+        split between handover and publication because validation purpose is not consistently recorded
+    evidence:
+    - indicator_ref:
+      - ind-2
+      description: Dated GitLab API export listing distinct ARC repositories and the qualifying curation or validation records for each
+      type: statistics
       data_source: GitLab API
       collection_method: logs
       availability: to_collect
       effort: medium
-      limitations: Counts repositories, not work volume, quality, or staff effort; attribution depends on consistently identifying curation or validation activity in repository records; results cannot be
-        split between handover and publication because validation purpose is not consistently recorded
-    evidence:
-    - description: Dated GitLab API export listing distinct ARC repositories and the qualifying curation or validation records for each
-      type: statistics
     contributes_to:
     - out-3
     - out-4
   - id: act-4
     description: Review and revise ARCs on DataHUB for publication; publish them via ARChive and assign DOIs
     indicators:
-    - name: Number of CEPLAS ARC publication requests in Invenio, by open/closed status at the reporting date
+    - id: ind-3
+      name: Number of CEPLAS ARC publication requests in Invenio, by open/closed status at the reporting date
       type: quantitative
       unit: requests
+      limitations: Open requests show the current backlog; closed requests do not necessarily mean a DOI was assigned, which is measured separately
+    evidence:
+    - indicator_ref:
+      - ind-3
+      description: Dated Invenio API export of CEPLAS publication requests with their current open/closed status
+      type: statistics
       data_source: ARChive Invenio API (CEPLAS publication community)
       collection_method: logs
       availability: to_collect
       effort: low
-      limitations: Open requests show the current backlog; closed requests do not necessarily mean a DOI was assigned, which is measured separately
-    evidence:
-    - description: Dated Invenio API export of CEPLAS publication requests with their current open/closed status
-      type: statistics
     contributes_to:
     - out-4
   - id: act-5
@@ -130,17 +141,20 @@ pathway:
     output_kinds:
     - people
     indicators:
-    - name: Total participant attendances at CEPLAS training events
+    - id: ind-4
+      name: Total participant attendances at CEPLAS training events
       type: quantitative
       unit: attendances
+      limitations: Repeat attendance by the same person is counted more than once
+    evidence:
+    - indicator_ref:
+      - ind-4
+      description: Aggregated attendance totals from CEPLAS training event lists
+      type: statistics
       data_source: Attendance lists
       collection_method: existing_data
       availability: to_collect
       effort: low
-      limitations: Repeat attendance by the same person is counted more than once
-    evidence:
-    - description: Aggregated attendance totals from CEPLAS training event lists
-      type: statistics
     contributes_to:
     - oc-2
   - id: out-3
@@ -148,18 +162,21 @@ pathway:
     output_kinds:
     - artifacts
     indicators:
-    - name: Count of ARCs that pass the CEPLAS validations
+    - id: ind-5
+      name: Count of ARCs that pass the CEPLAS validations
       type: quantitative
       unit: count
+      limitations: Validation checks metadata completeness, not data quality. DataHUB does not consistently record whether validation was for project handover or publication, so results cannot be disaggregated
+        by purpose.
+    evidence:
+    - indicator_ref:
+      - ind-5
+      description: Dated DataHUB validation reports generated on demand for the assessment
+      type: statistics
       data_source: DataHUB validation unit test reports
       collection_method: logs
       availability: to_collect
       effort: low
-      limitations: Validation checks metadata completeness, not data quality. DataHUB does not consistently record whether validation was for project handover or publication, so results cannot be disaggregated
-        by purpose.
-    evidence:
-    - description: Dated DataHUB validation reports generated on demand for the assessment
-      type: statistics
     contributes_to:
     - oc-3
   - id: out-4
@@ -167,26 +184,28 @@ pathway:
     output_kinds:
     - artifacts
     indicators:
-    - name: Cumulative count of CEPLAS ARCs with a DOI, as of the reporting date
+    - id: ind-6
+      name: Cumulative count of CEPLAS ARCs with a DOI, as of the reporting date
       type: quantitative
       unit: count
-      data_source: ARChive CEPLAS community listing or Invenio API
-      collection_method: logs
-      availability: to_collect
-      effort: low
       limitations: Counts published DOI-registered ARCs, not their reuse
-    - name: New CEPLAS ARCs with a DOI registered during the calendar year
+    - id: ind-7
+      name: New CEPLAS ARCs with a DOI registered during the calendar year
       type: quantitative
       unit: count
-      data_source: ARChive CEPLAS community listing or Invenio API
-      collection_method: logs
-      availability: to_collect
-      effort: low
       limitations: Count by DOI registration date; does not include ARCs still in DataHUB
     evidence:
     - description: ARChive CEPLAS community listing or Invenio export used to calculate the counts; record the retrieval date
       type: statistics
       link: https://archive.nfdi4plants.org/communities/ceplas/
+    - indicator_ref:
+      - ind-6
+      - ind-7
+      description: ARChive CEPLAS community listing or Invenio API
+      data_source: ARChive CEPLAS community listing or Invenio API
+      collection_method: logs
+      availability: to_collect
+      effort: low
     contributes_to:
     - oc-4
   - id: out-5
@@ -194,16 +213,19 @@ pathway:
     output_kinds:
     - artifacts
     indicators:
-    - name: Number of CEPLAS funding decisions linked to an ARC, split by grant outcome (yes/no)
+    - id: ind-8
+      name: Number of CEPLAS funding decisions linked to an ARC, split by grant outcome (yes/no)
       type: quantitative
       unit: decisions
+      limitations: Counts decisions, not funding amounts or subsequent ARC reuse
+    evidence:
+    - indicator_ref:
+      - ind-8
+      description: CEPLAS coordination office decision records linking each funding decision to the relevant ARC and recording whether funds were granted (yes/no)
+      type: statistics
       data_source: CEPLAS coordination office decision records
       collection_method: existing_data
       availability: to_collect
-      limitations: Counts decisions, not funding amounts or subsequent ARC reuse
-    evidence:
-    - description: CEPLAS coordination office decision records linking each funding decision to the relevant ARC and recording whether funds were granted (yes/no)
-      type: statistics
     contributes_to:
     - oc-5
   outcomes:
@@ -217,24 +239,26 @@ pathway:
     change_in: practice
     impact_area: research_efficiency
     indicators:
-    - name: Count of ARCs in DataHUB
+    - id: ind-9
+      name: Count of ARCs in DataHUB
       type: quantitative
       unit: count
-      data_source: GitLab API
-      collection_method: logs
-      availability: to_collect
-      effort: low
       limitations: Counts ARCs, not their quality
-    - name: count of ARCs shared within CEPLAS
+    - id: ind-10
+      name: count of ARCs shared within CEPLAS
       type: quantitative
       unit: count
-      data_source: GitLab API
-      collection_method: logs
-      availability: to_collect
-      effort: low
     evidence:
     - description: Dated DataHUB export or API response showing ARC records and sharing status
       type: statistics
+    - indicator_ref:
+      - ind-9
+      - ind-10
+      description: GitLab API
+      data_source: GitLab API
+      collection_method: logs
+      availability: to_collect
+      effort: low
     contributes_to:
     - im-1
     - im-2
@@ -255,18 +279,21 @@ pathway:
     description: More CEPLAS projects comply with the policy
     change_in: behavior
     indicators:
-    - name: 'Share of CEPLAS projects that comply with the policy: projects with at least one ARC that passes the CEPLAS validations ÷ all CEPLAS-funded projects × 100'
+    - id: ind-11
+      name: 'Share of CEPLAS projects that comply with the policy: projects with at least one ARC that passes the CEPLAS validations ÷ all CEPLAS-funded projects × 100'
       type: quantitative
       unit: percent
+      limitations: Needs a complete list of funded projects; validation measures metadata completeness only; results are generated on demand, so retain dated reports for reproducibility; record a baseline
+        before policy adoption
+    evidence:
+    - indicator_ref:
+      - ind-11
+      description: Dated DataHUB validation reports generated for the assessment and the complete CEPLAS-funded project list used for the calculation; archive both with the result
+      type: statistics
       data_source: DataHUB validation reports; CEPLAS project list
       collection_method: logs
       availability: to_collect
       effort: low
-      limitations: Needs a complete list of funded projects; validation measures metadata completeness only; results are generated on demand, so retain dated reports for reproducibility; record a baseline
-        before policy adoption
-    evidence:
-    - description: Dated DataHUB validation reports generated for the assessment and the complete CEPLAS-funded project list used for the calculation; archive both with the result
-      type: statistics
     contributes_to:
     - im-4
   impacts:
@@ -279,17 +306,20 @@ pathway:
     impact_area: relationship_capital
     timeframe: mid
     indicators:
-    - name: Number of publications co-authored by researchers from different institutes
+    - id: ind-12
+      name: Number of publications co-authored by researchers from different institutes
       type: quantitative
       unit: publications
+      limitations: Proxy for cross-institute collaboration; does not show ARC reuse and cannot establish that the policy caused the collaboration
+    evidence:
+    - indicator_ref:
+      - ind-12
+      description: Dated publication list used to identify multi-institute co-authored publications
+      type: statistics
       data_source: CEPLAS publication list and institute affiliations
       collection_method: existing_data
       availability: to_collect
       effort: medium
-      limitations: Proxy for cross-institute collaboration; does not show ARC reuse and cannot establish that the policy caused the collaboration
-    evidence:
-    - description: Dated publication list used to identify multi-institute co-authored publications
-      type: statistics
   - id: im-3
     description: Research collaboration beyond the cluster
     impact_area: relationship_capital

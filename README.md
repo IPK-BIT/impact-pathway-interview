@@ -15,7 +15,7 @@ Developed in the project "Developing Reusable Impact Pathways for Research Data 
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | Instructions for Claude: flows, interview rules, output format |
-| `references/schema.md`, `references/schema.json` | Impact pathway schema v0.10 |
+| `references/schema.md`, `references/schema.json` | Impact pathway schema v0.11 |
 | `references/index.md` | Index of the example pathways |
 | `references/examples/*.yaml`, `*.xlsx` | Example pathways as YAML (master) and as filled current template (built with `scripts/build_example_xlsx.py`) (e!DAL-PGP repository, summer school training, CEPLAS research data policy, FAIRagro modular training material, FAIRagro commitment, UniProt) |
 | `scripts/validate.py` | Validates a pathway YAML against the schema |
@@ -28,7 +28,7 @@ Developed in the project "Developing Reusable Impact Pathways for Research Data 
 
 ## Versions
 
-The current schema version is **0.10**. Every pathway file starts with `schema_version: "0.10"` (in quotes, otherwise YAML reads it as the number 0.1). Files without the field follow 0.9; lift them with `python3 scripts/migrate.py file.yaml`. See `CHANGELOG.md`.
+The current schema version is **0.11**. Every pathway file starts with `schema_version: "0.11"` (in quotes, otherwise YAML reads it as a number). Files without the field follow 0.9; lift them with `python3 scripts/migrate.py file.yaml`. See `CHANGELOG.md`.
 
 ## Installation
 

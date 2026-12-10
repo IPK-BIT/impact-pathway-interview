@@ -63,6 +63,7 @@ def main(path):
         errors.append(f"schema_version `{v}` is not supported (current: {S['version']})"
                       + (f"; {hint}" if hint else ""))
 
+    ind_ids = set()
     for f, spec in S["fields"]["service_activity_metadata"].items():
         if spec["required"] == "required" and not meta.get(f):
             errors.append(f"service_activity_metadata.{f} is required")
@@ -118,15 +119,28 @@ def main(path):
                 check_value(f"{where} timeframe", n.get("timeframe"), "timeframe")
             if st in ("outcomes", "impacts"):
                 check_value(f"{where} impact_area", n.get("impact_area"), "impact_area")
+            known = set(S["fields"]["indicator (shared)"])
+            ev_known = set(S["fields"]["evidence (shared)"])
+            n_ids = set()
             for i in n.get("indicators") or []:
+                if not i.get("id"):
+                    errors.append(f"{where}: indicator `{i.get('name', '?')}` needs an id (e.g. ind-1)")
+                elif i["id"] in ind_ids:
+                    errors.append(f"{where}: indicator id `{i['id']}` is used twice in the file")
+                else:
+                    ind_ids.add(i["id"]); n_ids.add(i["id"])
                 if not i.get("name"):
                     errors.append(f"{where}: indicator without name")
                 if not i.get("type"):
                     errors.append(f"{where}: indicator `{i.get('name', '?')}` needs type (quantitative or qualitative)")
                 check_value(f"{where} indicator type", i.get("type"), "indicator_type")
-                check_value(f"{where} collection_method", i.get("collection_method"), "collection_method")
-                check_value(f"{where} availability", i.get("availability"), "availability")
-                check_value(f"{where} effort", i.get("effort"), "effort")
+                moved = [k for k in ("data_source", "collection_method", "availability", "effort") if k in i]
+                if moved:
+                    errors.append(f"{where}: indicator `{i.get('name', '?')}` has {', '.join(moved)}; since 0.11 these belong "
+                                  "to an evidence that points to the indicator with indicator_ref (fix with scripts/migrate.py)")
+                other = sorted(set(i) - known - set(moved))
+                if other:
+                    warnings.append(f"{where}: indicator `{i.get('name', '?')}` has unknown field(s) {', '.join(other)}")
                 hint = compound(i)
                 if hint:
                     warnings.append(f"{where}: indicator `{str(i.get('name'))[:50]}` may measure more than one value "
@@ -135,6 +149,20 @@ def main(path):
                 if not e.get("description"):
                     errors.append(f"{where}: evidence without description")
                 check_value(f"{where} evidence type", e.get("type"), "evidence_type")
+                check_value(f"{where} collection_method", e.get("collection_method"), "collection_method")
+                check_value(f"{where} availability", e.get("availability"), "availability")
+                check_value(f"{where} effort", e.get("effort"), "effort")
+                refs = e.get("indicator_ref")
+                if refs is not None and not isinstance(refs, list):
+                    errors.append(f"{where}: evidence `{str(e.get('description'))[:40]}`: indicator_ref must be a list of indicator ids")
+                    refs = [refs]
+                for ref in refs or []:
+                    if ref not in n_ids:
+                        errors.append(f"{where}: evidence `{str(e.get('description'))[:40]}`: indicator_ref `{ref}` "
+                                      "is not an indicator of this entry")
+                other = sorted(set(e) - ev_known)
+                if other:
+                    warnings.append(f"{where}: evidence `{str(e.get('description'))[:40]}` has unknown field(s) {', '.join(other)}")
 
     for a, b in zip(STAGES, STAGES[1:]):
         reached = set()
