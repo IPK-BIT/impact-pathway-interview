@@ -1,6 +1,6 @@
 # Example index
 
-One line per example in `examples/`. Open an example file only when it is relevant.
+One entry per example in `examples/`. Open an example file only when it is relevant. Every example has a YAML (master) and an .xlsx with the same name (the filled participant template, built from the YAML).
 
 ## e!DAL-PGP Repository (`examples/edal-pgp-repository.yaml`)
 - **category / type:** data_service / repository · **audience:** Plant scientists · **domain:** plant sciences
