@@ -89,7 +89,10 @@ def to_0_11(d, changes):
                     target = next((e for e in evs if e.get("_new") and {a: e.get(a) for a in DATA if e.get(a)} == attrs), None)
                 if target is None:
                     src = attrs.get("data_source") or f"Data for {i.get('name')}"
-                    target = {"_new": True, "description": src[:1].upper() + src[1:]}
+                    desc = src[:1].upper() + src[1:]
+                    if any(str(e.get("description", "")).lower() == desc.lower() for e in evs):
+                        desc = f"{desc} (for {i.get('name')})"  # keep descriptions apart: the template matches by description
+                    target = {"_new": True, "description": desc}
                     evs.append(target)
                     changes.append(f"{st} `{str(n.get('id'))}`: new evidence `{target['description'][:40]}` for the data of `{i['id']}`")
                 else:

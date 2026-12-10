@@ -18,6 +18,7 @@ Developed in the project "Developing Reusable Impact Pathways for Research Data 
 | `references/schema.md`, `references/schema.json` | Impact pathway schema v0.11 |
 | `references/index.md` | Index of the example pathways |
 | `references/examples/*.yaml`, `*.xlsx` | Example pathways as YAML (master) and as filled current template (built with `scripts/build_example_xlsx.py`) (e!DAL-PGP repository, summer school training, CEPLAS research data policy, FAIRagro modular training material, FAIRagro commitment, UniProt, FAIRagro Ambassador Network) |
+| `references/choices.md` | How the skill offers choices (checklist plus `choices` block) |
 | `scripts/validate.py` | Validates a pathway YAML against the schema |
 | `scripts/convert_template.py` | Filled Excel template → YAML plus check report |
 | `scripts/yaml_to_template.py` | Pathway YAML → filled Excel template |
@@ -25,6 +26,10 @@ Developed in the project "Developing Reusable Impact Pathways for Research Data 
 | `scripts/migrate.py` | Lifts an older pathway YAML to the current schema version |
 | `CHANGELOG.md` | Schema versions and breaking changes |
 | `assets/impact_pathway_template.xlsx` | Empty template to hand out |
+
+## Choices for chat clients
+
+The skill lets people pick from options instead of typing. Every choice is written as a numbered checklist in plain text (works in any client) followed by a fenced block marked `choices` with JSON (`field`, `question`, `multi`, `ordered`, `other`, `options` with `value`, `label`, `hint`, `recommended`). A client such as a web app can render that block as checkboxes or radio buttons and send the picked values back, e.g. as `2, 1` or as the values. See `references/choices.md`.
 
 ## Versions
 

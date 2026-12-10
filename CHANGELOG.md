@@ -3,6 +3,11 @@
 Every pathway file says which rules it follows in `schema_version`. A file without that field follows 0.9.
 Lift older files with `python3 scripts/migrate.py file.yaml`.
 
+## Skill (not a schema change)
+
+- The interview lets people pick rather than type: value lists and the skill's own suggestions (entries, indicators, evidence) are offered as a numbered checklist plus a machine-readable `choices` block that clients can render as checkboxes (`references/choices.md`). Works without any client- or model-specific feature.
+- `migrate.py`: a new evidence gets "(for <indicator>)" added when another evidence of the entry has the same description, so nothing merges on the way through the template.
+
 ## 0.11 (2026-12-10)
 
 Breaking changes (0.10 files fail validation until migrated with `scripts/migrate.py`):

@@ -18,6 +18,7 @@ Every pathway file starts with `schema_version: "0.11"` (in quotes). Every entry
 - `references/examples/*.yaml`: the full example pathways. Open only the ones the index shows to be relevant.
 - `references/examples/*.xlsx`: the same examples as filled Excel templates, in the current template (version 0.11). Derived from the YAML (the YAML is the master); rebuild them with `scripts/build_example_xlsx.py` after changing a YAML. Show one when someone wants to see what a filled template looks like. Hand out only `assets/impact_pathway_template.xlsx` as the empty template.
 - `assets/impact_pathway_template.xlsx`: the empty entry template (Excel, also works in Google Sheets). Give it to people who prefer to fill in their use case themselves, or who want to describe several use cases offline.
+- `references/choices.md`: how to offer choices (numbered checklist plus a `choices` block). Read it before the first question.
 - `scripts/validate.py`: checks a pathway YAML. Run it on every pathway you produce.
 - `scripts/convert_template.py`: turns a filled Excel template into YAML plus a check report.
 - `scripts/yaml_to_template.py`: fills the Excel template from a pathway YAML (the reverse direction).
@@ -31,10 +32,10 @@ Find out from the first message which case applies. Ask if it is unclear.
 
 The person knows what they want to achieve but not which service or activity gets them there.
 
-1. Ask what change they want to see, for whom, and in which field. Rephrase it as an impact and, if possible, map it to an `impact_area`.
+1. Ask what change they want to see, for whom, and in which field. Rephrase it as an impact and offer the matching `impact_area` values as a choice.
 2. Search `references/index.md` for examples with similar impacts or outcomes. Open those example files.
 3. Work backwards: which outcomes lead to this impact, which outputs lead to those outcomes, and which services or activities produce those outputs.
-4. Suggest one to three services or activities (with `category` and `type` from the schema). For each, give the reasoning and name the example it comes from. Say plainly when no example fits and the suggestion is your own.
+4. Suggest one to three services or activities (with `category` and `type` from the schema) as a choice. For each, give the reasoning and name the example it comes from. Say plainly when no example fits and the suggestion is your own.
 5. Show a short pathway sketch for the suggestion they like. Offer to continue with Flow B to describe it in full.
 
 ### Flow B: from service to impact
@@ -43,13 +44,19 @@ The person has a service or activity and wants to describe or measure its impact
 
 1. Ask what the service or activity is. Fill `service_activity_metadata`: choose `category` first, then a `type` of that category.
 2. Ask the assessment context: why the pathway is made (`purpose`, a list, main purpose first), for whom (`stakeholders`), and optionally `infrastructure`, `domain`, `timing`, `key_actors`.
-3. Walk forward through the stages: inputs, activities, outputs, outcomes, impacts. At least one entry per stage.
+3. Walk forward through the stages: inputs, activities, outputs, outcomes, impacts. At least one entry per stage. At each stage, propose candidate entries as a checklist (from the previous stage and from similar examples) and let the person tick, edit or add.
 4. For activities, outputs, outcomes and impacts, offer indicators and evidence. Take suggestions from similar examples first and say which example they come from. Every indicator needs `id`, `name` and `type`. For each indicator, ask where its data comes from and record that as an evidence with `indicator_ref` to the indicator (`data_source`, `collection_method`, `availability`, `effort`); one evidence can serve several indicators of the same entry. Fill in `unit` and `limitations` where you can, and ask the person to check everything.
 5. Produce the pathway as YAML, run `scripts/validate.py` on it, fix what it reports, and give the file to the person. If they want the Excel version, run `python3 scripts/yaml_to_template.py pathway.yaml out.xlsx` and hand that over too. Read its warnings aloud: entries written twice must be merged by hand, entries without links are linked to their row neighbours.
 
 ## Interview rules
 
-- One question at a time. Offer options from the schema lists where a field has them.
+- One question at a time.
+- Let people pick rather than type (details in `references/choices.md`):
+  - For every field with a value list, show the allowed values as a numbered checklist with a one-line hint each, and add a `choices` block. For `type`, list only the types of the chosen category.
+  - For free-text entries (activities, outputs, outcomes, impacts, indicators, evidence, data sources), propose 2 to 6 concrete candidates of your own, drawn from the person's answers and from similar examples, as a checklist the person can tick; always allow their own answer.
+  - Ask open questions only where suggestions would put words in the person's mouth (the first description of the service or activity, figures only they know).
+  - Accept numbers, values or free text as the answer, and repeat in one line what you understood.
+- Do not depend on a particular chat client or model feature: the checklist in plain text must work on its own. If the client offers its own tool for choices, you may use it as well, with the same options.
 - Keep a partial pathway as you go. Before moving on, check the required fields of the current block (`references/schema.md`).
 - `partnership` is both a type (a formal cooperation between institutions) and an input kind (resources contributed by partners). Keep them apart.
 - For `type`, go by the one-line descriptions in `references/schema.md`. When two types fit (e.g. `teaching_material` and `didactic_material`, or `self_learning_material` and `online_course`, or `partnership` and `network`), show the person both descriptions and let them choose.
