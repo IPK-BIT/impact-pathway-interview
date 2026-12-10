@@ -319,6 +319,13 @@ def convert(path):
                     continue
                 e = next((e for e in evs if i["id"] in e.get("indicator_ref", [])
                           and all(e.get(a) in (None, v) for a, v in attrs.items())), None)
+                src_l = str(attrs.get("data_source", "")).strip().lower()
+                if e is None and src_l:
+                    # an evidence named like the data source, without other data attributes, is the same evidence
+                    e = next((e for e in evs if str(e.get("description", "")).strip().lower() == src_l
+                              and all(e.get(a) in (None, v) for a, v in attrs.items())), None)
+                    if e is not None:
+                        e.setdefault("indicator_ref", []).append(i["id"])
                 if e is None:
                     src = attrs.get("data_source") or f"Data for {i['name']}"
                     e = {"indicator_ref": [i["id"]], "description": src[:1].upper() + src[1:]}

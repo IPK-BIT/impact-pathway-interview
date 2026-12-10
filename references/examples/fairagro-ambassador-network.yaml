@@ -1,0 +1,262 @@
+schema_version: '0.11'
+service_activity_metadata:
+  title: FAIRagro Ambassador Network
+  category: community_engagement
+  type: network
+  description: The FAIRagro Ambassador Network connects engaged individuals across partner agricultural research institutions who act as multipliers and local points of contact for FAIRagro. Through two-way
+    communication, ambassadors promote FAIR research data management practices and services within their institutions while communicating community needs back to FAIRagro, fostering knowledge exchange,
+    institutional embedding and wider adoption.
+  target_audience: Agricultural research and RDM institutions, initiatives and projects
+  id: fairagro-ambassador-network
+  language: en
+assessment_context:
+  infrastructure: FAIRagro
+  domain: Agriculture
+  purpose:
+  - improve_operations
+  - legitimize_value
+  timing: ongoing
+  key_actors:
+  - FAIRagro Measure 2.2 team
+  stakeholders:
+  - funders
+  - management
+pathway:
+  inputs:
+  - id: in-1
+    description: FAIRagro project staff time for ambassador coordination and meetings (Measure 2.2 team)
+    kind: staff
+    contributes_to:
+    - act-1
+  - id: in-2
+    description: Time of the ambassadors at the partner institutions
+    kind: partnership
+    contributes_to:
+    - act-2
+    - act-3
+    - act-4
+  activities:
+  - id: act-1
+    description: Conduct FAIRagro Ambassador meetings
+    indicators:
+    - id: ind-1
+      name: Ambassador meetings conducted per year
+      type: quantitative
+      unit: count
+    evidence:
+    - description: Meeting protocols
+      type: document
+    - indicator_ref:
+      - ind-1
+      description: Meeting calendar
+      data_source: meeting calendar
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    contributes_to:
+    - out-1
+  - id: act-2
+    description: Ambassadors pass on FAIRagro information within their institutions
+    contributes_to:
+    - out-2
+  - id: act-3
+    description: Ambassadors act as local contact persons for FAIRagro and RDM questions at their institutions
+    indicators:
+    - id: ind-2
+      name: Requests handled by ambassadors
+      type: quantitative
+      unit: count
+      limitations: Informal contacts are hard to count
+    contributes_to:
+    - out-3
+    evidence:
+    - indicator_ref:
+      - ind-2
+      description: Ambassador reports
+      data_source: ambassador reports
+      collection_method: other
+      availability: to_collect
+      effort: medium
+  - id: act-4
+    description: Exchange within the network and collect the needs of the partner institutions
+    indicators:
+    - id: ind-3
+      name: Needs collected
+      type: quantitative
+      unit: count
+    - id: ind-11
+      name: Feedback items collected
+      type: quantitative
+      unit: count
+    evidence:
+    - indicator_ref:
+      - ind-3
+      - ind-11
+      description: Meeting protocols
+      type: document
+      data_source: meeting protocols
+      collection_method: existing_data
+      availability: to_collect
+      effort: low
+    contributes_to:
+    - out-4
+  outputs:
+  - id: out-1
+    description: FAIRagro ambassadors informed about FAIRagro services
+    output_kinds:
+    - people
+    indicators:
+    - id: ind-4
+      name: Ambassadors attending the meetings
+      type: quantitative
+      unit: persons
+    contributes_to:
+    - oc-1
+    evidence:
+    - indicator_ref:
+      - ind-4
+      description: Meeting protocols
+      data_source: meeting protocols
+      collection_method: existing_data
+      availability: exists
+      effort: low
+  - id: out-2
+    description: FAIRagro information available at the partner institutions (websites, newsletters, internal meetings)
+    output_kinds:
+    - artifacts
+    indicators:
+    - id: ind-5
+      name: Partner institutions with FAIRagro information on their website
+      type: quantitative
+      unit: count
+    evidence:
+    - indicator_ref:
+      - ind-5
+      description: FAIRagro information on institutional websites
+      data_source: institutional websites
+      collection_method: existing_data
+      availability: to_collect
+      effort: low
+      type: document
+    contributes_to:
+    - oc-1
+  - id: out-3
+    description: Questions from the institutions answered locally or forwarded to FAIRagro
+    output_kinds:
+    - people
+    - relationships
+    contributes_to:
+    - oc-2
+  - id: out-4
+    description: Documented needs of the partner institutions
+    output_kinds:
+    - artifacts
+    indicators:
+    - id: ind-6
+      name: Needs documented per year
+      type: quantitative
+      unit: count
+    evidence:
+    - indicator_ref:
+      - ind-6
+      description: FAIRagro yearly needs and feedback report
+      type: document
+      data_source: yearly needs and feedback report
+      collection_method: existing_data
+      availability: to_collect
+      effort: low
+    - indicator_ref:
+      - ind-6
+      description: Meeting protocols with collected needs
+      type: document
+    - description: Ambassador interviews
+      type: narrative
+    contributes_to:
+    - oc-3
+  outcomes:
+  - id: oc-1
+    description: Researchers and RDM staff at the partner institutions know FAIRagro services
+    change_in: knowledge
+    impact_area: public_awareness
+    indicators:
+    - id: ind-7
+      name: Awareness of FAIRagro services at the partner institutions
+      type: quantitative
+      unit: percent
+      limitations: Self-reported; hard to attribute to the ambassadors
+    contributes_to:
+    - im-1
+    evidence:
+    - indicator_ref:
+      - ind-7
+      description: Community survey
+      data_source: community survey
+      collection_method: survey
+      availability: to_collect
+      effort: medium
+  - id: oc-2
+    description: Partner institutions use and implement FAIRagro services
+    change_in: practice
+    impact_area: bioinformatics_resource_uptake
+    indicators:
+    - id: ind-8
+      name: Use of FAIRagro services by partner institutions (helpdesk requests, Search Hub use)
+      type: quantitative
+      unit: count
+      limitations: The institution of a user is not always known
+    evidence:
+    - description: Ambassador meeting protocols
+      type: document
+    - indicator_ref:
+      - ind-8
+      description: Service statistics
+      data_source: service statistics
+      collection_method: logs
+      availability: to_collect
+      effort: medium
+    contributes_to:
+    - im-1
+  - id: oc-3
+    description: FAIRagro takes the needs of the institutions into account in the further development of its services
+    change_in: practice
+    indicators:
+    - id: ind-9
+      name: Collected needs taken up in service development
+      type: quantitative
+      unit: count
+    contributes_to:
+    - im-1
+    evidence:
+    - indicator_ref:
+      - ind-9
+      description: Service roadmap, issue tracker
+      data_source: service roadmap, issue tracker
+      collection_method: existing_data
+      availability: to_collect
+      effort: medium
+  impacts:
+  - id: im-1
+    description: FAIRagro services become a standard in agrosystems science, beyond the ambassador/ partner institutions
+    impact_area: scientific_legacy
+    timeframe: long
+    indicators:
+    - id: ind-10
+      name: Users from institutions outside the ambassador network
+      type: quantitative
+      unit: users per year
+      limitations: The institution of a user is not always known
+    - id: ind-12
+      name: Service requests from institutions outside the ambassador network
+      type: quantitative
+      unit: requests per year
+      limitations: The institution of a user is not always known
+    evidence:
+    - indicator_ref:
+      - ind-10
+      - ind-12
+      description: User numbers, tracked users and service requests from non-FAIRagro partner institutions
+      type: statistics
+      data_source: service statistics
+      collection_method: logs
+      availability: to_collect
+      effort: medium

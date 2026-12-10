@@ -12,6 +12,8 @@ Breaking changes (0.10 files fail validation until migrated with `scripts/migrat
 - Template, sheet Indicator details: new columns `id` (indicator rows) and `indicator_ref` (evidence rows); the data columns are for evidence rows. The Check column flags missing ids and columns filled for the wrong item.
 - `migrate.py` 0.10 -> 0.11 gives indicators ids and moves their data attributes to the matching evidence (same description as the data source, or the only evidence of an entry with one indicator), otherwise to a new evidence. `convert_template.py` does the same for older template copies.
 - All examples migrated; their spreadsheets rebuilt in the 0.11 template.
+- New example: FAIRagro Ambassador Network (first example with evidence linked to two indicators at once).
+- `convert_template.py`: when lifting an older template, data attributes go to an existing evidence named like the data source instead of a new one.
 
 ## 0.10 (2026-12-09)
 
