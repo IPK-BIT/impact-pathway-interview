@@ -68,9 +68,9 @@ pathway:
     description: 'Data stewardship: trainings, workshops, first-level support (F2F, chat, helpdesk, support meetings); explain to and convince researchers at all levels'
     indicators:
     - id: ind-1
-      name: Count of training / support events
+      name: Training or support events (counted together)
       type: quantitative
-      unit: count
+      unit: events
     contributes_to:
     - out-2
     evidence:
@@ -106,7 +106,7 @@ pathway:
     description: Review and revise ARCs on DataHUB for publication; publish them via ARChive and assign DOIs
     indicators:
     - id: ind-3
-      name: Number of CEPLAS ARC publication requests in Invenio, by open/closed status at the reporting date
+      name: 'Number of CEPLAS ARC publication requests in Invenio at the reporting date (broken down by status: open, closed)'
       type: quantitative
       unit: requests
       limitations: Open requests show the current backlog; closed requests do not necessarily mean a DOI was assigned, which is measured separately

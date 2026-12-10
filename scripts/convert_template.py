@@ -355,7 +355,10 @@ def convert(path):
             for i in n.get("indicators", []):
                 n_ind += 1
                 for key in ("name", "unit"):
-                    m = re.search(r"\s(and|plus|&)\s|\s?/\s?|;", re.sub(r"\([^()]*\)", "", str(i.get(key) or "")), re.I)
+                    text = re.sub(r"\([^()]*\)", "", str(i.get(key) or ""))
+                    if key == "unit":
+                        text = re.sub(r"\s?/\s?", " per ", text)  # a rate, not a second value
+                    m = re.search(r"\s(and|plus|&)\s|\s?/\s?|;", text, re.I)
                     if m:
                         warnings.append(f"{s} indicator `{i['name'][:40]}` may measure more than one value "
                                         f"({key} contains `{m.group(0).strip()}`); one indicator = one value with one unit")

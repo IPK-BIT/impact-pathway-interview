@@ -33,7 +33,11 @@ def outside_brackets(text):
 def compound(i):
     """Return the part of an indicator that looks like more than one value, or None."""
     for key in ("name", "unit"):
-        m = JOINERS.search(outside_brackets(i.get(key)))
+        text = outside_brackets(i.get(key))
+        if key == "unit":
+            # in a unit, "/" is a rate ("EUR / user", "hours/week"), not a second value
+            text = re.sub(r"\s?/\s?", " per ", text)
+        m = JOINERS.search(text)
         if m:
             return f"{key} contains `{m.group(0).strip()}`"
     return None

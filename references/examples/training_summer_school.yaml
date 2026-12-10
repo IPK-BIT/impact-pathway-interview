@@ -52,13 +52,18 @@ pathway:
     description: Plan and run the multi-day summer school (lectures, hands-on sessions, group work)
     indicators:
     - id: ind-1
-      name: Number of trainers, training hours
+      name: Number of trainers
       type: quantitative
-      unit: trainers; hours
+      unit: trainers
+    - id: ind-13
+      name: Training hours
+      type: quantitative
+      unit: hours
       limitations: Hours of preparation are usually not recorded
     evidence:
     - indicator_ref:
       - ind-1
+      - ind-13
       description: Course record, programme, course announcement
       type: document
       data_source: programme, course records
@@ -129,7 +134,11 @@ pathway:
     - people
     indicators:
     - id: ind-5
-      name: Registered and actual participants
+      name: Registered participants
+      type: quantitative
+      unit: number of participants
+    - id: ind-14
+      name: Participants who attended
       type: quantitative
       unit: number of participants
       limitations: Attendance may be recorded on the first day only
@@ -143,6 +152,7 @@ pathway:
       type: statistics
     - indicator_ref:
       - ind-5
+      - ind-14
       - ind-6
       description: Registration system, attendance lists
       data_source: registration system, attendance lists
@@ -164,10 +174,15 @@ pathway:
       unit: number of materials
       limitations: Counts entries, not their use
     - id: ind-8
-      name: downloads/views
+      name: Downloads of the training materials
       type: quantitative
-      unit: number of downloads and views
-      limitations: Views and downloads say little about actual use
+      unit: downloads
+      limitations: Downloads say little about actual use
+    - id: ind-15
+      name: Views of the training materials
+      type: quantitative
+      unit: views
+      limitations: Views say little about actual use
     evidence:
     - description: TeSS entry, repository statistics
       type: statistics
@@ -180,6 +195,7 @@ pathway:
       effort: low
     - indicator_ref:
       - ind-8
+      - ind-15
       description: TeSS and repository statistics
       data_source: TeSS and repository statistics
       collection_method: logs

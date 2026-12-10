@@ -12,6 +12,8 @@ Migration 0.10 -> 0.11:
     that points to it with indicator_ref: the only evidence of the entry if the entry has exactly one
     indicator and one evidence without these attributes, otherwise a new evidence (shared by indicators
     of the same entry with the same attributes); limitations stays on the indicator
+A file already at the current version is repaired the same way: missing entry ids and indicator ids
+are added and data attributes left on an indicator are moved to evidence.
 Renamed types (e.g. selflearning_material -> self_learning_material) are fixed in any version.
 The original file is not changed; the result goes to out.yaml
 (default: <name>_v<version>.yaml next to the input). Every change is listed.
@@ -127,6 +129,11 @@ def main(path, out=None):
     if new:
         changes.append(f"type {meta['type']} -> {new} (renamed)")
         meta["type"] = new
+    if old == S["version"]:
+        # already current: still repair what the current rules require and a program can fill in
+        # (missing entry ids, missing indicator ids, data attributes left on an indicator)
+        to_0_10(d, changes)
+        to_0_11(d, changes)
     if old == S["version"] and not changes:
         print(f"Already at schema_version {S['version']}; nothing to do.")
         return

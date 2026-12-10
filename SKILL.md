@@ -66,7 +66,7 @@ The person has a service or activity and wants to describe or measure its impact
   - "X or Y" is fine when both are counted together as one number ("Joint publications or preprints"); say so in `unit` ("number of publications and preprints together").
   - A breakdown of one value (by year, by status, by institution) stays one indicator; name the breakdown in the name or in `limitations`.
   - Before you write an indicator down, check it against this rule; when one you suggested or the person gave holds two values, propose the split and ask.
-  - `validate.py` warns when a name or unit looks like two values (`and`, `&`, `;`, `/`). Look at each warning: split real double indicators, keep the rest (e.g. "agricultural and environmental sciences" in a name).
+  - `validate.py` warns when a name looks like two values (`and`, `&`, `;`, `/`) or a unit does (`and`, `&`, `;`; a `/` in a unit is a rate like "EUR / user"). Look at each warning: split real double indicators, keep the rest (e.g. "agricultural and environmental sciences" in a name).
 - Answer in the person's language. Field names and list values stay in English.
 - Never present an indicator, a figure or an example as real data of the person's service unless they gave it.
 
@@ -76,7 +76,7 @@ When someone would rather fill in a form than be interviewed, or asks how to con
 
 ## Checking a pathway YAML
 
-When someone uploads a pathway YAML, run `scripts/validate.py` on it. If it reports a missing or old `schema_version`, run `scripts/migrate.py` on a copy, show the person the list of changes, and validate the result.
+When someone uploads a pathway YAML, run `scripts/validate.py` on it. If it reports a missing or old `schema_version`, or missing ids, run `scripts/migrate.py` on a copy (it also repairs files already at the current version), show the person the list of changes, and validate the result.
 
 ## Checking a filled template
 

@@ -56,6 +56,7 @@ pathway:
     evidence:
     - indicator_ref:
       - ind-1
+      - ind-15
       description: Material in FAIRagro Cloud (link to be added)
       type: document
       link: https://drive.google.com/drive/folders/1ZrrD6lTDBl821iqU5imn_0Q4bjpOwClH?usp=drive_link
@@ -67,9 +68,13 @@ pathway:
     - out-1
     indicators:
     - id: ind-1
-      name: Number of modules and teaching scripts updated
+      name: Number of modules updated
       type: quantitative
-      unit: count
+      unit: modules
+    - id: ind-15
+      name: Number of teaching scripts updated
+      type: quantitative
+      unit: teaching scripts
   - id: act-2
     description: Break the material down into bricks and set up the folder structure
     indicator: Number of bricks (files)
@@ -137,6 +142,7 @@ pathway:
     evidence:
     - indicator_ref:
       - ind-5
+      - ind-16
       description: Zenodo record (link to be added)
       type: statistics
       link: https://zenodo.org/records/20055188
@@ -148,10 +154,15 @@ pathway:
     - oc-1
     indicators:
     - id: ind-5
-      name: Views and downloads on Zenodo and FRL
+      name: Views on Zenodo (FRL not tracked)
       type: quantitative
-      unit: count
-      limitations: Views and downloads in FRL are not tracked
+      unit: views
+      limitations: Views in FRL are not tracked
+    - id: ind-16
+      name: Downloads on Zenodo (FRL not tracked)
+      type: quantitative
+      unit: downloads
+      limitations: Downloads in FRL are not tracked
   - id: out-2
     description: Public GitHub repository of the training material
     output_kinds:
@@ -160,6 +171,7 @@ pathway:
     evidence:
     - indicator_ref:
       - ind-6
+      - ind-17
       description: GitHub repository records (link to be added)
       type: statistics
       data_source: GitHub
@@ -171,9 +183,14 @@ pathway:
     - oc-3
     indicators:
     - id: ind-6
-      name: Forks and pull requests in GitHub
+      name: Forks in GitHub
       type: quantitative
-      unit: count
+      unit: forks
+      limitations: Downloads of single files (bricks) are not tracked
+    - id: ind-17
+      name: Pull requests in GitHub
+      type: quantitative
+      unit: pull requests
       limitations: Downloads of single files (bricks) are not tracked
   - id: out-3
     description: Concept and material presented to the RDM training community (talks, FAIRagro Portal, KnowledgeBase)
@@ -282,7 +299,7 @@ pathway:
       type: quantitative
       unit: persons
     - id: ind-11
-      name: Citations of the Zenodo/FRL publication
+      name: Citations of the publication (Zenodo, FRL)
       type: quantitative
       unit: count
       limitations: Not every citation is recognised by us
@@ -329,7 +346,7 @@ pathway:
       effort: high
     indicators:
     - id: ind-13
-      name: Regular training offerings based on the material in curricula and institutes
+      name: Regular training offerings based on the material (in curricula or at institutes)
       type: qualitative
       limitations: Hard to attribute to the material
   - id: im-2

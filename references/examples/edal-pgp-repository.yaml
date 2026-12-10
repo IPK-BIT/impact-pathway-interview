@@ -73,13 +73,19 @@ pathway:
     change_in: practice
     indicators:
     - id: ind-3
-      name: Number of downloaded and cited datasets
+      name: Number of downloaded datasets
       type: quantitative
       unit: number of datasets
-      limitations: Downloads include bots and repeat access; data citations are often missing or informal
+      limitations: Downloads include bots and repeat access
+    - id: ind-5
+      name: Number of cited datasets
+      type: quantitative
+      unit: number of datasets
+      limitations: Data citations are often missing or informal
     evidence:
     - indicator_ref:
       - ind-3
+      - ind-5
       description: Citation tracking with Google Scholar and Dimensions
       type: statistics
       data_source: repository download statistics; citation data from Google Scholar and Dimensions
