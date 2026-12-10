@@ -5,6 +5,7 @@ Lift older files with `python3 scripts/migrate.py file.yaml`.
 
 ## Skill (not a schema change)
 
+- Field and type descriptions revised (clearer wording, examples for ids, ELIXIR impact-area link, licence with URL); fields, values and rules are unchanged. Same text in `schema.md`, `schema.json`, the README table and the template.
 - FAIRagro training material example: 13 stray `indicator` fields (old combined indicator names from the template column "indicator") removed. `validate.py` now warns about unknown fields at every level, and `convert_template.py` reads a Chain column "indicator" as `indicators`.
 - Every question explains the field in plain words (from its schema description) with a short example; the field name appears in brackets at most. Every value of every list has a one-line description (`value_descriptions` in `schema.json`, "Value lists" in `schema.md`), shown with each option.
 - The interview lets people pick rather than type: value lists and the skill's own suggestions (entries, indicators, evidence) are offered as a numbered checklist plus a machine-readable `choices` block that clients can render as checkboxes (`references/choices.md`). Works without any client- or model-specific feature.

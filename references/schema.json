@@ -15,28 +15,28 @@
    "schema_version": {
     "required": "required",
     "description": "Version of the schema rules the file follows. Set automatically by the template conversion and by migrate.py; files without it are treated as 0.9.",
-    "values": "fixed value, currently \"0.10\""
+    "values": "fixed value, currently \"0.11\""
    }
   },
   "service_activity_metadata": {
    "title": {
     "required": "required",
-    "description": "Name of the service or activity; also the title of the pathway.",
+    "description": "Name of the service or activity. This is also used as the title of the impact pathway.",
     "values": "free text"
    },
    "category": {
     "required": "required",
     "description": "Broad category of the service or activity. A field of its own, chosen first in the entry form; the form then offers only the type values of this category.",
-    "values": "training, training_material, data_service, software_service, support_and_consulting, community_engagement, coordination_and_policy, other"
+    "values": "list of: training, training_material, data_service, software_service, support_and_consulting, community_engagement, coordination_and_policy, other"
    },
    "type": {
     "required": "required",
-    "description": "Specific kind of service or activity. Must belong to the chosen category. Each value has a fixed rhythm, one_off, recurring or continuous, set in the value list and not entered (C1).",
+    "description": "Specific type of service or activity within the selected category. Each type has a predefined rhythm (one_off, recurring, or continuous), specified in the value list.",
     "values": "see value list, e.g. single_training_course, regular_training_course, repository, working_group"
    },
    "description": {
     "required": "required",
-    "description": "Short description of what the service or activity is and does.",
+    "description": "Short description of what the service or activity provides or does.",
     "values": "free text, 1 to 3 sentences"
    },
    "target_audience": {
@@ -56,8 +56,8 @@
    },
    "license": {
     "required": "optional",
-    "description": "Reuse licence of the entry (not of the service or activity).",
-    "values": "e.g. CC-BY-4.0"
+    "description": "Reuse licence of the entry (not of the service or activity itself).",
+    "values": "free text, with URL if available, e.g. CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/deed.de"
    }
   },
   "assessment_context": {
@@ -73,12 +73,12 @@
    },
    "purpose": {
     "required": "optional",
-    "description": "Why the impact pathway is made. Several purposes allowed; the first one is the main purpose.",
+    "description": "The reason(s) for developing the impact pathway. If several purposes are listed, the first is the main purpose.",
     "values": "list of: obtain_funding, legitimize_value, improve_operations, increase_visibility"
    },
    "timing": {
     "required": "optional",
-    "description": "Whether impact is predicted, monitored or assessed afterwards.",
+    "description": "Whether the impact is considered: anticipated before implementation (ex_ante), monitored as it develops (ongoing), or assessed after it has occurred (ex_post).",
     "values": "ex_ante, ongoing, ex_post"
    },
    "key_actors": {
@@ -88,36 +88,36 @@
    },
    "stakeholders": {
     "required": "optional",
-    "description": "Groups interested in the impact of the service or activity.",
+    "description": "Groups that have an interest in, or may be affected by, the impact of the service or activity.",
     "values": "list of: funders, management, scientific_community, national_authorities, regional_authorities, initiators, hosts, public"
    }
   },
   "inputs": {
    "description": {
     "required": "required",
-    "description": "A resource that goes into the service or activity; one entry per resource, at least one entry.",
+    "description": "Resources used to provide the service or carry out the activity. Create one entry per resource and include at least one resource.",
     "values": "free text"
    },
    "kind": {
     "required": "required",
-    "description": "Kind of resource. partnership here means resources contributed by partners (staff, data, money), not the service type partnership.",
-    "values": "funding, staff, infrastructure, expertise, partnership, other"
+    "description": "Kind of resource. Partnership here means resources contributed by partners (staff, data, money), not the service type partnership.",
+    "values": "list of: funding, staff, infrastructure, expertise, partnership, other"
    },
    "id": {
     "required": "required",
-    "description": "Identifier of the input; required like on every pathway entry.",
-    "values": "short text"
+    "description": "Identifier of the input.",
+    "values": "short text, no spaces (e.g. IN-1)"
    },
    "contributes_to": {
     "required": "optional",
-    "description": "Activities this input goes into.",
-    "values": "list of activity ids"
+    "description": "Activity or activities that use this input.",
+    "values": "list of activity IDs"
    }
   },
   "activities": {
    "description": {
     "required": "required",
-    "description": "What the team does to provide the service or carry out the activity; at least one entry.",
+    "description": "What is done to provide the service or carry out the activity; the bridge between inputs and outputs; at least one entry.",
     "values": "free text"
    },
    "indicators": {
@@ -132,24 +132,24 @@
    },
    "id": {
     "required": "required",
-    "description": "Identifier that inputs can refer to.",
-    "values": "short text"
+    "description": "Identifier of the activity that inputs can refer to.",
+    "values": "short text, no spaces (e.g. ACT-1)"
    },
    "contributes_to": {
     "required": "optional",
     "description": "Outputs this activity produces.",
-    "values": "list of output ids"
+    "values": "list of output IDs"
    }
   },
   "outputs": {
    "description": {
     "required": "required",
-    "description": "What the activity directly produces; at least one entry.",
+    "description": "What the activity/activities directly produce/s; at least one entry.",
     "values": "free text"
    },
    "output_kinds": {
     "required": "required",
-    "description": "List of one or more kinds of output: does the output change people, create digital artifacts or build relationships? Several kinds can apply to one output (C2).",
+    "description": "List of one or more kinds of output: does the output change people, create digital artifacts or build relationships? Several kinds can apply to one output.",
     "values": "list of at least one: people, artifacts, relationships"
    },
    "indicators": {
@@ -164,13 +164,13 @@
    },
    "id": {
     "required": "required",
-    "description": "Identifier that activities can refer to.",
-    "values": "short text"
+    "description": "Identifier of the output that activities can refer to.",
+    "values": "short text, no spaces (e.g. OUT-1)"
    },
    "contributes_to": {
     "required": "optional",
-    "description": "Outcomes this output contributes to.",
-    "values": "list of outcome ids"
+    "description": "Outcomes to which this output contributes.",
+    "values": "list of outcome IDs"
    }
   },
   "outcomes": {
@@ -182,12 +182,12 @@
    "change_in": {
     "required": "optional",
     "description": "Where the change shows.",
-    "values": "knowledge, behavior, practice, policy, collaboration"
+    "values": "list of: knowledge, behavior, practice, policy, collaboration"
    },
    "impact_area": {
     "required": "optional",
-    "description": "Which of the nine ELIXIR impact areas the outcome belongs to. Low priority.",
-    "values": "nine ELIXIR impact areas"
+    "description": "Which of the nine ELIXIR impact areas (https://doi.org/10.7490/f1000research.1119614.1) the outcome belongs to. Low priority.",
+    "values": "list of: research_efficiency, bioinformatics_resource_uptake, scientific_legacy, infrastructure_sustainability, relationship_capital, policy_influence, human_capital, public_awareness, equal_opportunity"
    },
    "indicators": {
     "required": "optional",
@@ -201,13 +201,13 @@
    },
    "id": {
     "required": "required",
-    "description": "Identifier used for links.",
-    "values": "short text"
+    "description": "Identifier of the outcome that impacts can refer to.",
+    "values": "short text, no spaces (e.g. OC-1)"
    },
    "contributes_to": {
     "required": "optional",
     "description": "Impacts this outcome contributes to.",
-    "values": "list of impact ids"
+    "values": "list of impact IDs"
    }
   },
   "impacts": {
@@ -218,8 +218,8 @@
    },
    "impact_area": {
     "required": "optional",
-    "description": "Which of the nine ELIXIR impact areas the impact belongs to. Low priority.",
-    "values": "nine ELIXIR impact areas"
+    "description": "Which of the nine ELIXIR impact areas (https://doi.org/10.7490/f1000research.1119614.1) the impact belongs to. Low priority.",
+    "values": "list of: research_efficiency, bioinformatics_resource_uptake, scientific_legacy, infrastructure_sustainability, relationship_capital, policy_influence, human_capital, public_awareness, equal_opportunity"
    },
    "timeframe": {
     "required": "optional",
@@ -238,15 +238,15 @@
    },
    "id": {
     "required": "required",
-    "description": "Identifier that outcomes can refer to.",
-    "values": "short text"
+    "description": "Identifier of the impact.",
+    "values": "short text, no spaces (e.g. IM-1)"
    }
   },
   "indicator (shared)": {
    "id": {
     "required": "required if used",
-    "description": "Identifier of the indicator, unique in the file (e.g. ind-1). Evidence points to it with indicator_ref. Required in every indicator that is listed.",
-    "values": "short text, no spaces"
+    "description": "A unique ID for this indicator in this path. Evidence uses this ID in `indicator_ref` to show which indicator it relates to.",
+    "values": "short text, no spaces (e.g. OUT-1_ind-1)"
    },
    "name": {
     "required": "required if used",
@@ -260,12 +260,12 @@
    },
    "unit": {
     "required": "optional",
-    "description": "Unit of measurement.",
+    "description": "Unit used to express a quantitative indicator.",
     "values": "free text"
    },
    "limitations": {
     "required": "optional",
-    "description": "Weaknesses of the indicator itself, e.g. what it does not capture or how hard it is to attribute to the service or activity.",
+    "description": "Limitations of the indicator itself, such as what it does not capture or how difficult it is to attribute a change to the service or activity.",
     "values": "free text"
    },
    "catalog_ref": {
@@ -277,8 +277,8 @@
   "evidence (shared)": {
    "indicator_ref": {
     "required": "optional",
-    "description": "The indicator or indicators this evidence supplies data for, by their id. Only indicators of the same entry. Evidence without indicator_ref stands on its own (e.g. on an entry without indicators).",
-    "values": "list of indicator ids"
+    "description": "The indicator or indicators this evidence supplies data for, based on their ID. Only indicators of the same entry. Evidence without indicator_ref is independent and not linked to a specific indicator (e.g. on an entry without indicators).",
+    "values": "list of indicator IDs"
    },
    "description": {
     "required": "required if used",
@@ -287,38 +287,38 @@
    },
    "type": {
     "required": "optional",
-    "description": "Kind of evidence.",
-    "values": "narrative, case_study, list_of_examples, testimonial, statistics, survey_result, document"
+    "description": "Kind of evidence. Category that best describes the evidence.",
+    "values": "list of: narrative, case_study, list_of_examples, testimonial, statistics, survey_result, document"
    },
    "link": {
     "required": "optional",
-    "description": "Where the evidence can be found.",
+    "description": "Link to where the evidence can be accessed.",
     "values": "link"
    },
    "data_source": {
     "required": "optional",
-    "description": "Where the data comes from.",
+    "description": "Source from which the evidence data comes.",
     "values": "free text"
    },
    "collection_method": {
     "required": "optional",
     "description": "How the data is collected.",
-    "values": "existing_data, text_mining, survey, interview, case_study, logs, other"
+    "values": "list of: existing_data, text_mining, survey, interview, case_study, logs, other"
    },
    "availability": {
     "required": "optional",
     "description": "Whether the data already exists or still has to be collected.",
-    "values": "exists, to_collect"
+    "values": "list of: exists, to_collect"
    },
    "limitations": {
     "required": "optional",
-    "description": "Weaknesses or possible biases of the data in this evidence, e.g. self-reporting or a low response rate.",
+    "description": "Limitations or possible biases in the evidence data, such as self-reporting or a low response rate.",
     "values": "free text"
    },
    "effort": {
     "required": "optional",
     "description": "Effort needed to collect the data.",
-    "values": "low, medium, high"
+    "values": "list of: low, medium, high"
    }
   }
  },
@@ -336,17 +336,17 @@
   "online_course": {
    "category": "training",
    "rhythm": "continuous",
-   "description": "A structured course delivered online, with modules and enrolment or support (an activity, not material)."
+   "description": "A structured course delivered online for self-paced learning, with modules and enrolment or support (an activity, not material)."
   },
   "training_materials": {
    "category": "training_material",
    "rhythm": "continuous",
-   "description": "General type for mixed training material, or material that fits none of the more specific material types."
+   "description": "A general category for mixed teaching materials or materials that do not fit into any of the more specific categories."
   },
   "teaching_material": {
    "category": "training_material",
    "rhythm": "continuous",
-   "description": "Material trainers use to run a course: slides with speaker notes, scripts, worksheets, exercises."
+   "description": "Material trainers use to run a course: e.g. slides with speaker notes, scripts, worksheets, exercises."
   },
   "self_learning_material": {
    "category": "training_material",

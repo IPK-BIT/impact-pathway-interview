@@ -69,64 +69,64 @@ The same table as on the project page. 58 fields. Fields in **bold** are require
 
 | Block | Field | Description | Allowed values |
 |---|---|---|---|
-| file (top level) | **`schema_version`** | Version of the schema rules the file follows. Set automatically by the template conversion and by migrate.py; files without it are treated as 0.9. | fixed value, currently "0.10" |
-| service_activity_metadata | **`title`** | Name of the service or activity; also the title of the pathway. | free text |
-| service_activity_metadata | **`category`** | Broad category of the service or activity. A field of its own, chosen first in the entry form; the form then offers only the type values of this category. | training, training_material, data_service, software_service, support_and_consulting, community_engagement, coordination_and_policy, other |
-| service_activity_metadata | **`type`** | Specific kind of service or activity. Must belong to the chosen category. Each value has a fixed rhythm, one_off, recurring or continuous, set in the value list and not entered (C1). | see value list, e.g. single_training_course, regular_training_course, repository, working_group |
-| service_activity_metadata | **`description`** | Short description of what the service or activity is and does. | free text, 1 to 3 sentences |
+| file (top level) | **`schema_version`** | Version of the schema rules the file follows. Set automatically by the template conversion and by migrate.py; files without it are treated as 0.9. | fixed value, currently "0.11" |
+| service_activity_metadata | **`title`** | Name of the service or activity. This is also used as the title of the impact pathway. | free text |
+| service_activity_metadata | **`category`** | Broad category of the service or activity. A field of its own, chosen first in the entry form; the form then offers only the type values of this category. | list of: training, training_material, data_service, software_service, support_and_consulting, community_engagement, coordination_and_policy, other |
+| service_activity_metadata | **`type`** | Specific type of service or activity within the selected category. Each type has a predefined rhythm (one_off, recurring, or continuous), specified in the value list. | see value list, e.g. single_training_course, regular_training_course, repository, working_group |
+| service_activity_metadata | **`description`** | Short description of what the service or activity provides or does. | free text, 1 to 3 sentences |
 | service_activity_metadata | **`target_audience`** | Who uses the service or takes part in the activity. | free text |
 | service_activity_metadata | **`id`** | Unique identifier of the entry. | short text without spaces |
 | service_activity_metadata | **`language`** | Language the entry is written in. | language code, e.g. en, de |
-| service_activity_metadata | `license` | Reuse licence of the entry (not of the service or activity). | e.g. CC-BY-4.0 |
+| service_activity_metadata | `license` | Reuse licence of the entry (not of the service or activity itself). | free text, with URL if available, e.g. CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/deed.de |
 | assessment_context | `infrastructure` | Infrastructure or initiative the service or activity belongs to. | free text, e.g. de.NBI, ELIXIR, NFDI consortium |
 | assessment_context | `domain` | Research field in which the service or activity is used. | free text |
-| assessment_context | `purpose` | Why the impact pathway is made. Several purposes allowed; the first one is the main purpose. | list of: obtain_funding, legitimize_value, improve_operations, increase_visibility |
-| assessment_context | `timing` | Whether impact is predicted, monitored or assessed afterwards. | ex_ante, ongoing, ex_post |
+| assessment_context | `purpose` | The reason(s) for developing the impact pathway. If several purposes are listed, the first is the main purpose. | list of: obtain_funding, legitimize_value, improve_operations, increase_visibility |
+| assessment_context | `timing` | Whether the impact is considered: anticipated before implementation (ex_ante), monitored as it develops (ongoing), or assessed after it has occurred (ex_post). | ex_ante, ongoing, ex_post |
 | assessment_context | `key_actors` | Who provides the service or carries out the activity, e.g. teams or roles. | list of free text |
-| assessment_context | `stakeholders` | Groups interested in the impact of the service or activity. | list of: funders, management, scientific_community, national_authorities, regional_authorities, initiators, hosts, public |
-| inputs | **`description`** | A resource that goes into the service or activity; one entry per resource, at least one entry. | free text |
-| inputs | **`kind`** | Kind of resource. partnership here means resources contributed by partners (staff, data, money), not the service type partnership. | funding, staff, infrastructure, expertise, partnership, other |
-| inputs | **`id`** | Identifier of the input; required like on every pathway entry. | short text |
-| inputs | `contributes_to` | Activities this input goes into. | list of activity ids |
-| activities | **`description`** | What the team does to provide the service or carry out the activity; at least one entry. | free text |
+| assessment_context | `stakeholders` | Groups that have an interest in, or may be affected by, the impact of the service or activity. | list of: funders, management, scientific_community, national_authorities, regional_authorities, initiators, hosts, public |
+| inputs | **`description`** | Resources used to provide the service or carry out the activity. Create one entry per resource and include at least one resource. | free text |
+| inputs | **`kind`** | Kind of resource. Partnership here means resources contributed by partners (staff, data, money), not the service type partnership. | list of: funding, staff, infrastructure, expertise, partnership, other |
+| inputs | **`id`** | Identifier of the input. | short text, no spaces (e.g. IN-1) |
+| inputs | `contributes_to` | Activity or activities that use this input. | list of activity IDs |
+| activities | **`description`** | What is done to provide the service or carry out the activity; the bridge between inputs and outputs; at least one entry. | free text |
 | activities | `indicators` | Indicators of the scale and nature of the activity. | list of indicator objects |
 | activities | `evidence` | Evidence that shows the activity took place and at what scale. | list of evidence objects |
-| activities | **`id`** | Identifier that inputs can refer to. | short text |
-| activities | `contributes_to` | Outputs this activity produces. | list of output ids |
-| outputs | **`description`** | What the activity directly produces; at least one entry. | free text |
-| outputs | **`output_kinds`** | List of one or more kinds of output: does the output change people, create digital artifacts or build relationships? Several kinds can apply to one output (C2). | list of at least one: people, artifacts, relationships |
+| activities | **`id`** | Identifier of the activity that inputs can refer to. | short text, no spaces (e.g. ACT-1) |
+| activities | `contributes_to` | Outputs this activity produces. | list of output IDs |
+| outputs | **`description`** | What the activity/activities directly produce/s; at least one entry. | free text |
+| outputs | **`output_kinds`** | List of one or more kinds of output: does the output change people, create digital artifacts or build relationships? Several kinds can apply to one output. | list of at least one: people, artifacts, relationships |
 | outputs | `indicators` | Indicators that measure the output. | list of indicator objects |
 | outputs | `evidence` | Evidence that shows the output. | list of evidence objects |
-| outputs | **`id`** | Identifier that activities can refer to. | short text |
-| outputs | `contributes_to` | Outcomes this output contributes to. | list of outcome ids |
+| outputs | **`id`** | Identifier of the output that activities can refer to. | short text, no spaces (e.g. OUT-1) |
+| outputs | `contributes_to` | Outcomes to which this output contributes. | list of outcome IDs |
 | outcomes | **`description`** | What changes for users or partners because of the outputs; at least one entry. | free text |
-| outcomes | `change_in` | Where the change shows. | knowledge, behavior, practice, policy, collaboration |
-| outcomes | `impact_area` | Which of the nine ELIXIR impact areas the outcome belongs to. Low priority. | nine ELIXIR impact areas |
+| outcomes | `change_in` | Where the change shows. | list of: knowledge, behavior, practice, policy, collaboration |
+| outcomes | `impact_area` | Which of the nine ELIXIR impact areas (https://doi.org/10.7490/f1000research.1119614.1) the outcome belongs to. Low priority. | list of: research_efficiency, bioinformatics_resource_uptake, scientific_legacy, infrastructure_sustainability, relationship_capital, policy_influence, human_capital, public_awareness, equal_opportunity |
 | outcomes | `indicators` | Indicators that measure the outcome. | list of indicator objects |
 | outcomes | `evidence` | Evidence that shows the outcome. | list of evidence objects |
-| outcomes | **`id`** | Identifier used for links. | short text |
-| outcomes | `contributes_to` | Impacts this outcome contributes to. | list of impact ids |
+| outcomes | **`id`** | Identifier of the outcome that impacts can refer to. | short text, no spaces (e.g. OC-1) |
+| outcomes | `contributes_to` | Impacts this outcome contributes to. | list of impact IDs |
 | impacts | **`description`** | Long-term effect on community, research field or society; at least one entry. | free text |
-| impacts | `impact_area` | Which of the nine ELIXIR impact areas the impact belongs to. Low priority. | nine ELIXIR impact areas |
+| impacts | `impact_area` | Which of the nine ELIXIR impact areas (https://doi.org/10.7490/f1000research.1119614.1) the impact belongs to. Low priority. | list of: research_efficiency, bioinformatics_resource_uptake, scientific_legacy, infrastructure_sustainability, relationship_capital, policy_influence, human_capital, public_awareness, equal_opportunity |
 | impacts | `timeframe` | When the effect is expected: short = under 1 year, mid = 1 to 3 years, long = over 3 years. | short, mid, long |
 | impacts | `indicators` | Indicators that measure the impact. | list of indicator objects |
 | impacts | `evidence` | Evidence that shows the impact. | list of evidence objects |
-| impacts | **`id`** | Identifier that outcomes can refer to. | short text |
-| indicator (shared) | **`id`** | Identifier of the indicator, unique in the file (e.g. ind-1). Evidence points to it with indicator_ref. Required in every indicator that is listed. | short text, no spaces |
+| impacts | **`id`** | Identifier of the impact. | short text, no spaces (e.g. IM-1) |
+| indicator (shared) | **`id`** | A unique ID for this indicator in this path. Evidence uses this ID in `indicator_ref` to show which indicator it relates to. | short text, no spaces (e.g. OUT-1_ind-1) |
 | indicator (shared) | **`name`** | Name of the indicator: exactly one value with one unit. Required in every indicator that is listed. | free text |
 | indicator (shared) | **`type`** | Whether the indicator is a number or a qualitative statement. Required in every indicator that is listed. | quantitative, qualitative |
-| indicator (shared) | `unit` | Unit of measurement. | free text |
-| indicator (shared) | `limitations` | Weaknesses of the indicator itself, e.g. what it does not capture or how hard it is to attribute to the service or activity. | free text |
+| indicator (shared) | `unit` | Unit used to express a quantitative indicator. | free text |
+| indicator (shared) | `limitations` | Limitations of the indicator itself, such as what it does not capture or how difficult it is to attribute a change to the service or activity. | free text |
 | indicator (shared) | `catalog_ref` | Reference to an existing indicator catalogue. | free text or link |
-| evidence (shared) | `indicator_ref` | The indicator or indicators this evidence supplies data for, by their id. Only indicators of the same entry. Evidence without indicator_ref stands on its own (e.g. on an entry without indicators). | list of indicator ids |
+| evidence (shared) | `indicator_ref` | The indicator or indicators this evidence supplies data for, based on their ID. Only indicators of the same entry. Evidence without indicator_ref is independent and not linked to a specific indicator (e.g. on an entry without indicators). | list of indicator IDs |
 | evidence (shared) | **`description`** | What the evidence is and what it shows. | free text |
-| evidence (shared) | `type` | Kind of evidence. | narrative, case_study, list_of_examples, testimonial, statistics, survey_result, document |
-| evidence (shared) | `link` | Where the evidence can be found. | link |
-| evidence (shared) | `data_source` | Where the data comes from. | free text |
-| evidence (shared) | `collection_method` | How the data is collected. | existing_data, text_mining, survey, interview, case_study, logs, other |
-| evidence (shared) | `availability` | Whether the data already exists or still has to be collected. | exists, to_collect |
-| evidence (shared) | `limitations` | Weaknesses or possible biases of the data in this evidence, e.g. self-reporting or a low response rate. | free text |
-| evidence (shared) | `effort` | Effort needed to collect the data. | low, medium, high |
+| evidence (shared) | `type` | Kind of evidence. Category that best describes the evidence. | list of: narrative, case_study, list_of_examples, testimonial, statistics, survey_result, document |
+| evidence (shared) | `link` | Link to where the evidence can be accessed. | link |
+| evidence (shared) | `data_source` | Source from which the evidence data comes. | free text |
+| evidence (shared) | `collection_method` | How the data is collected. | list of: existing_data, text_mining, survey, interview, case_study, logs, other |
+| evidence (shared) | `availability` | Whether the data already exists or still has to be collected. | list of: exists, to_collect |
+| evidence (shared) | `limitations` | Limitations or possible biases in the evidence data, such as self-reporting or a low response rate. | free text |
+| evidence (shared) | `effort` | Effort needed to collect the data. | list of: low, medium, high |
 
 ## Choices for chat clients
 
