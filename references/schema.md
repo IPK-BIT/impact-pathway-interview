@@ -145,17 +145,116 @@ Pick the type whose description fits best. When two seem to fit, ask the person 
 
 ## Value lists
 
-- **category**: training, training_material, data_service, software_service, support_and_consulting, community_engagement, coordination_and_policy, other
-- **input_kind**: funding, staff, infrastructure, expertise, partnership, other
-- **change_in**: knowledge, behavior, practice, policy, collaboration
-- **impact_area**: research_efficiency, bioinformatics_resource_uptake, scientific_legacy, infrastructure_sustainability, relationship_capital, policy_influence, human_capital, public_awareness, equal_opportunity
-- **timeframe**: short, mid, long
-- **purpose**: obtain_funding, legitimize_value, improve_operations, increase_visibility
-- **timing**: ex_ante, ongoing, ex_post
-- **stakeholders**: funders, management, scientific_community, national_authorities, regional_authorities, initiators, hosts, public
-- **indicator_type**: quantitative, qualitative
-- **collection_method**: existing_data, text_mining, survey, interview, case_study, logs, other
-- **availability**: exists, to_collect
-- **effort**: low, medium, high
-- **evidence_type**: narrative, case_study, list_of_examples, testimonial, statistics, survey_result, document
-- **output_kinds**: people, artifacts, relationships
+Each value with a one-line description, to explain the options when you offer a choice.
+
+### category
+
+- `training`: Courses and other teaching events
+- `training_material`: Material for teaching or self-study
+- `data_service`: Services that store, curate or provide data
+- `software_service`: Software, web services, platforms and compute
+- `support_and_consulting`: Helpdesks and advice on research data management
+- `community_engagement`: Groups, events, networks and partnerships of a community
+- `coordination_and_policy`: Coordination, projects and work on policies
+- `other`: Fits none of the categories above
+
+### input_kind
+
+- `funding`: Money, e.g. a grant or budget
+- `staff`: Working time of people
+- `infrastructure`: Servers, rooms, software, equipment
+- `expertise`: Know-how that people bring in
+- `partnership`: Resources contributed by partners (staff, data, money)
+- `other`: Any other resource
+
+### change_in
+
+- `knowledge`: People know or understand something new
+- `behavior`: People act differently in a single situation
+- `practice`: People work differently on a regular basis
+- `policy`: Rules, guidelines or standards change
+- `collaboration`: People or institutions work together (more)
+
+### impact_area
+
+- `research_efficiency`: Research becomes faster or cheaper
+- `bioinformatics_resource_uptake`: Bioinformatics resources are used more
+- `scientific_legacy`: Data and results stay available and reusable
+- `infrastructure_sustainability`: Infrastructures last and are better integrated
+- `relationship_capital`: Stronger networks and trust between people and institutions
+- `policy_influence`: Policies and funder requirements are shaped
+- `human_capital`: People gain skills and careers
+- `public_awareness`: The public knows more about the topic
+- `equal_opportunity`: Fairer access and participation
+
+### timeframe
+
+- `short`: Expected within 1 year
+- `mid`: Expected in 1 to 3 years
+- `long`: Expected after more than 3 years
+
+### purpose
+
+- `obtain_funding`: Support a funding application
+- `legitimize_value`: Show funders or management the value
+- `improve_operations`: Improve how the service or activity is run
+- `increase_visibility`: Make the service or activity better known
+
+### timing
+
+- `ex_ante`: Before the service or activity starts (planning)
+- `ongoing`: While it is running
+- `ex_post`: After it has ended or a phase is complete
+
+### stakeholders
+
+- `funders`: Those who pay for it
+- `management`: Leadership of the institution or infrastructure
+- `scientific_community`: Researchers in the field
+- `national_authorities`: Ministries and national agencies
+- `regional_authorities`: State or regional government
+- `initiators`: Those who started the service or activity
+- `hosts`: The institution that runs or houses it
+- `public`: The general public
+
+### indicator_type
+
+- `quantitative`: A number (count, share, amount)
+- `qualitative`: A description, statement or example
+
+### collection_method
+
+- `existing_data`: Data that is already there (records, lists, databases)
+- `text_mining`: Searching texts, e.g. publications for citations
+- `survey`: Questionnaire
+- `interview`: Talking to people
+- `case_study`: In-depth look at single cases
+- `logs`: Automatic logs or usage statistics
+- `other`: Any other method
+
+### availability
+
+- `exists`: The data is already collected
+- `to_collect`: The data still has to be collected
+
+### effort
+
+- `low`: A few hours
+- `medium`: A few days
+- `high`: Weeks or ongoing work
+
+### evidence_type
+
+- `narrative`: A written account
+- `case_study`: An in-depth description of single cases
+- `list_of_examples`: A list of concrete examples
+- `testimonial`: Statements or quotes of people
+- `statistics`: Numbers from records or logs
+- `survey_result`: Results of a survey
+- `document`: A document such as a report, policy or minutes
+
+### output_kinds
+
+- `people`: People trained, informed or supported
+- `artifacts`: Things produced: data, software, documents, materials
+- `relationships`: Contacts, collaborations, networks formed

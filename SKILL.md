@@ -51,6 +51,12 @@ The person has a service or activity and wants to describe or measure its impact
 ## Interview rules
 
 - One question at a time.
+- Explain what you ask for. Never ask with a bare field name ("What is your change_in?"). Instead:
+  - Say in one or two plain sentences what the field means, based on its description in `references/schema.md`, and why it matters for the pathway.
+  - Give one short example, ideally from a similar example pathway.
+  - Put the field name in brackets at most, for people who know the schema, e.g. "What kind of change do you expect in people: do they know something new, work differently, or cooperate more? (change_in)".
+  - In choices, give every option its one-line description (`value_descriptions` in `references/schema.json`, type descriptions for `type`).
+  - If the person seems unsure, add the difference between the two options that are easiest to confuse (e.g. output vs. outcome, indicator vs. evidence, `behavior` vs. `practice`).
 - Let people pick rather than type (details in `references/choices.md`):
   - For every field with a value list, show the allowed values as a numbered checklist with a one-line hint each, and add a `choices` block. For `type`, list only the types of the chosen category.
   - For free-text entries (activities, outputs, outcomes, impacts, indicators, evidence, data sources), propose 2 to 6 concrete candidates of your own, drawn from the person's answers and from similar examples, as a checklist the person can tick; always allow their own answer.

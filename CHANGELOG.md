@@ -5,6 +5,7 @@ Lift older files with `python3 scripts/migrate.py file.yaml`.
 
 ## Skill (not a schema change)
 
+- Every question explains the field in plain words (from its schema description) with a short example; the field name appears in brackets at most. Every value of every list has a one-line description (`value_descriptions` in `schema.json`, "Value lists" in `schema.md`), shown with each option.
 - The interview lets people pick rather than type: value lists and the skill's own suggestions (entries, indicators, evidence) are offered as a numbered checklist plus a machine-readable `choices` block that clients can render as checkboxes (`references/choices.md`). Works without any client- or model-specific feature.
 - `migrate.py`: a new evidence gets "(for <indicator>)" added when another evidence of the entry has the same description, so nothing merges on the way through the template.
 

@@ -10,7 +10,7 @@ into buttons or checkboxes.
 - **Always** for fields with a fixed value list: `category`, `type` (only the types of the chosen
   category), `purpose`, `timing`, `stakeholders`, `inputs.kind`, `output_kinds`, `change_in`,
   `impact_area`, `timeframe`, indicator `type`, evidence `type`, `collection_method`, `availability`,
-  `effort`. Take the values from `references/schema.json` (`lists`, and `types` with a description per type); for the other lists write a short hint yourself.
+  `effort`. Take the values from `references/schema.json` (`lists`) and their one-line descriptions from `value_descriptions` (for `type`: `types[...].description`).
 - **As suggestions** for free-text fields where you can propose good candidates: activities, outputs,
   outcomes, impacts, indicators, evidence and data sources. Draft 2 to 6 concrete options from the
   person's earlier answers and from similar examples in `references/examples/`, and name the example
@@ -21,9 +21,10 @@ into buttons or checkboxes.
 
 ## How to write a choice
 
-Write one question, then the options as a numbered checklist, then the block. Example:
+Start with one or two plain sentences on what the field means (from `references/schema.md`), then the question, then the options as a numbered checklist with their descriptions, then the block. Example:
 
 ```
+Why is this pathway being made? This decides what the pathway should show, for example the value for a funder or ideas to improve the service.
 Which purposes does this pathway serve? Choose one or more; the first one you choose counts as the main purpose.
 
 - [ ] 1. improve_operations – improve how the service or activity is run
