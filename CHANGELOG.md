@@ -5,6 +5,7 @@ Lift older files with `python3 scripts/migrate.py file.yaml`.
 
 ## Skill (not a schema change)
 
+- `ceplas-policy` example: indicators and evidence for oc-1, oc-3, oc-4, im-1 and im-3 (contributed by Dominik Brilhaus, PR #1); xlsx rebuilt from the YAML, index entry updated.
 - New example `software-galaxy-eu` (Galaxy Europe, software_service / workflow_platform), the first software service example; YAML and xlsx, entry in `references/index.md`.
 - The generator of the schema references is now part of the repository: `scripts/schema_source.py` is the single source of fields, descriptions, labels, types and value descriptions; `scripts/build_refs.py` regenerates `schema.json`, `schema.md`, the README field table and the Excel template from it.
 - `schema.json`: every field has a display `label` (e.g. "Change in", "ID", "Data for indicators") so that user interfaces such as the Impact Pathway Editor can take their field names from the schema. Fields, values and rules are unchanged.

@@ -235,12 +235,12 @@ pathway:
     indicators:
     - id: ind-13
       name: Share of surveyed researchers in CEPLAS-funded projects who report knowing the research data policy
-      type: qualitative
+      type: quantitative
       unit: percent
       limitations: Based on self-report in an annual survey; a positive response does not establish recall of policy details
     - id: ind-22
       name: Share of surveyed researchers in CEPLAS-funded projects who see ARCs as a suitable FAIR RDM solution
-      type: qualitative
+      type: quantitative
       unit: percent
       limitations: Based on self-report in an annual survey; perception does not establish actual use
     evidence:
@@ -317,7 +317,7 @@ pathway:
     impact_area: research_efficiency
     indicators:
     - id: ind-18
-      name: Number of external researchers or organisations, by affiliation, that reuse CEPLAS-published ARCs in another publication or ARC during the calendar year
+      name: Number of external organisations, by affiliation, that reuse CEPLAS-published ARCs in another publication or ARC during the calendar year
       type: quantitative
       unit: organisations
       limitations: Affiliation-based attribution may miss reuse when affiliations are incomplete or not published
@@ -372,7 +372,7 @@ pathway:
     - id: ind-21
       name: Number of external reuse events identified through downstream publications or ARC references during the calendar year
       type: quantitative
-      unit: reuse_events
+      unit: reuse events
       limitations: Tooling may not discover every reuse; citation and reference metadata may lag behind actual use
     evidence:
     - indicator_ref:
@@ -432,7 +432,7 @@ pathway:
       name: Number of CEPLAS ARCs reused by an external ARC
       type: quantitative
       unit: count
-      limitations: Not all reuse may be discoverable; “external” means outside the CEPLAS institution list
+      limitations: Not all reuse may be discoverable; external means outside the CEPLAS institution list
     evidence:
     - indicator_ref:
       - ind-14
