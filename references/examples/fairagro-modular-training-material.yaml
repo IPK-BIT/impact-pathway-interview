@@ -29,11 +29,13 @@ pathway:
     kind: other
     contributes_to:
     - act-1
+    - act-2
   - id: in-2
     description: Data steward, student assistant and training coordinator time
     kind: staff
     contributes_to:
     - act-2
+    - act-1
   - id: in-3
     description: Marketing time
     kind: staff
@@ -54,9 +56,9 @@ pathway:
     description: Select and update training material and teaching scripts
     indicators:
     - id: ind-1
-      name: Number of modules updated
+      name: Number of slides updated
       type: quantitative
-      unit: modules
+      unit: slides
     - id: ind-15
       name: Number of teaching scripts updated
       type: quantitative
@@ -65,7 +67,7 @@ pathway:
     - indicator_ref:
       - ind-1
       - ind-15
-      description: Material in FAIRagro Cloud (link to be added)
+      description: Material in FAIRagro Cloud
       type: document
       link: https://drive.google.com/drive/folders/1ZrrD6lTDBl821iqU5imn_0Q4bjpOwClH?usp=drive_link
       data_source: FAIRagro Cloud
@@ -74,6 +76,7 @@ pathway:
       effort: low
     contributes_to:
     - out-1
+    - out-2
   - id: act-2
     description: Break the material down into bricks and set up the folder structure
     indicators:
@@ -92,6 +95,7 @@ pathway:
       effort: low
     contributes_to:
     - out-2
+    - out-1
   - id: act-3
     description: 'Outreach: presentation of concept and material (oral and written)'
     indicators:
@@ -149,7 +153,7 @@ pathway:
     - indicator_ref:
       - ind-5
       - ind-16
-      description: Zenodo record (link to be added)
+      description: Zenodo record
       type: statistics
       link: https://zenodo.org/records/20055188
       data_source: Zenodo usage statistics
@@ -158,6 +162,7 @@ pathway:
       effort: low
     contributes_to:
     - oc-1
+    - oc-2
   - id: out-2
     description: Public GitHub repository of the training material
     output_kinds:
@@ -186,11 +191,27 @@ pathway:
     contributes_to:
     - oc-2
     - oc-3
+    - oc-1
   - id: out-3
     description: Concept and material presented to the RDM training community (talks, FAIRagro Portal, KnowledgeBase)
     output_kinds:
     - people
     - relationships
+    evidence:
+    - description: Description on FAIRagro Portal
+      type: document
+      link: https://fairagro.net/community/training-education/#FAIRagro-Trainingsmaterial
+      data_source: FAIRagro Portal
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    - description: Training Handbook in KnowledgeBase
+      type: document
+      link: https://knowledgebase.fairagro.net/training_handbook/
+      data_source: FAIRagro KnowledgeBase
+      collection_method: existing_data
+      availability: exists
+      effort: low
     contributes_to:
     - oc-4
   - id: out-4
@@ -204,8 +225,8 @@ pathway:
       unit: count
       limitations: Not every view of the Zenodo page means that the entire video tutorial has been watched.
     evidence:
-    - description: Tutorial publication (DOI to be added)
-      type: statistics
+    - description: Tutorial publication
+      type: document
       link: https://doi.org/10.5281/zenodo.22686654
     - description: Tutorial video on YouTube
       type: statistics
@@ -219,6 +240,8 @@ pathway:
       effort: low
     contributes_to:
     - oc-5
+    - oc-1
+    - oc-2
   outcomes:
   - id: oc-1
     description: Multipliers create targeted RDM training for researchers

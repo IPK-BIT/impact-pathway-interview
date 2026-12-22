@@ -5,6 +5,7 @@ Lift older files with `python3 scripts/migrate.py file.yaml`.
 
 ## Skill (not a schema change)
 
+- `fairagro-modular-training-material` example: revised by Sophie Boße (more links between stages, ind-1 counts slides, evidence for out-3); legacy `indicator` fields removed; xlsx rebuilt, index entry updated.
 - `ceplas-policy` example: indicators and evidence for oc-1, oc-3, oc-4, im-1 and im-3 (contributed by Dominik Brilhaus, PR #1); xlsx rebuilt from the YAML, index entry updated.
 - New example `software-galaxy-eu` (Galaxy Europe, software_service / workflow_platform), the first software service example; YAML and xlsx, entry in `references/index.md`.
 - The generator of the schema references is now part of the repository: `scripts/schema_source.py` is the single source of fields, descriptions, labels, types and value descriptions; `scripts/build_refs.py` regenerates `schema.json`, `schema.md`, the README field table and the Excel template from it.
