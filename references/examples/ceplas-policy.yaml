@@ -232,6 +232,27 @@ pathway:
   - id: oc-1
     description: Researchers in CEPLAS projects know the policy and see ARCs as a FAIR RDM solution
     change_in: knowledge
+    indicators:
+    - id: ind-13
+      name: Share of surveyed researchers in CEPLAS-funded projects who report knowing the research data policy
+      type: qualitative
+      unit: percent
+      limitations: Based on self-report in an annual survey; a positive response does not establish recall of policy details
+    - id: ind-22
+      name: Share of surveyed researchers in CEPLAS-funded projects who see ARCs as a suitable FAIR RDM solution
+      type: qualitative
+      unit: percent
+      limitations: Based on self-report in an annual survey; perception does not establish actual use
+    evidence:
+    - indicator_ref:
+      - ind-13
+      - ind-22
+      description: Annual dated survey summary report
+      type: survey_result
+      data_source: Survey of researchers in CEPLAS-funded projects
+      collection_method: survey
+      availability: to_collect
+      effort: medium
     contributes_to:
     - im-1
   - id: oc-2
@@ -266,6 +287,27 @@ pathway:
     description: ARCs are shared and reused across projects and institutes
     change_in: collaboration
     impact_area: relationship_capital
+    indicators:
+    - id: ind-16
+      name: Number of CEPLAS ARCs that reference or are referenced by an ARC from another CEPLAS project or institute
+      type: quantitative
+      unit: count
+      limitations: Not all reuse may be discoverable because references to ARC IDs or URLs may be absent from metadata or outside searchable locations
+    - id: ind-17
+      name: Share of CEPLAS ARCs that reference or are referenced by an ARC from another CEPLAS project or institute
+      type: quantitative
+      unit: percent
+      limitations: Uses all CEPLAS ARCs as the denominator; not all reuse may be discoverable
+    evidence:
+    - indicator_ref:
+      - ind-16
+      - ind-17
+      description: Dated DataHUB export listing ARC IDs or URLs and metadata searches that identify references between CEPLAS ARCs
+      type: statistics
+      data_source: DataHUB GitLab API and ARC metadata
+      collection_method: logs
+      availability: to_collect
+      effort: medium
     contributes_to:
     - im-2
     - im-3
@@ -273,6 +315,21 @@ pathway:
     description: Researchers outside CEPLAS find and reuse published ARCs in their research
     change_in: practice
     impact_area: research_efficiency
+    indicators:
+    - id: ind-18
+      name: Number of external researchers or organisations, by affiliation, that reuse CEPLAS-published ARCs in another publication or ARC during the calendar year
+      type: quantitative
+      unit: organisations
+      limitations: Affiliation-based attribution may miss reuse when affiliations are incomplete or not published
+    evidence:
+    - indicator_ref:
+      - ind-18
+      description: Dated Crossref/DataCite export and external publication or ARC metadata search for references to CEPLAS ARC IDs or URLs
+      type: statistics
+      data_source: Crossref; DataCite; external publications; external ARC repositories
+      collection_method: text_mining
+      availability: to_collect
+      effort: medium
     contributes_to:
     - im-1
   - id: oc-5
@@ -301,6 +358,47 @@ pathway:
     description: CEPLAS research data remain findable, accessible and reusable in the long term
     impact_area: scientific_legacy
     timeframe: long
+    indicators:
+    - id: ind-19
+      name: Share of CEPLAS ARC DOIs that resolve successfully at the annual assessment
+      type: quantitative
+      unit: percent
+      limitations: Successful DOI resolution shows persistence, not continued data quality or usability
+    - id: ind-20
+      name: Number of downloads of CEPLAS ARCs from ARChive during the calendar year
+      type: quantitative
+      unit: downloads
+      limitations: Download counts may include repeated or automated downloads and do not by themselves demonstrate reuse
+    - id: ind-21
+      name: Number of external reuse events identified through downstream publications or ARC references during the calendar year
+      type: quantitative
+      unit: reuse_events
+      limitations: Tooling may not discover every reuse; citation and reference metadata may lag behind actual use
+    evidence:
+    - indicator_ref:
+      - ind-19
+      description: Dated ARChive/Invenio API export showing CEPLAS ARC DOI resolution status
+      type: statistics
+      data_source: ARChive/Invenio API
+      collection_method: logs
+      availability: to_collect
+      effort: low
+    - indicator_ref:
+      - ind-20
+      description: Dated annual ARChive download statistics export
+      type: statistics
+      data_source: ARChive download statistics
+      collection_method: logs
+      availability: to_collect
+      effort: low
+    - indicator_ref:
+      - ind-21
+      description: Dated Crossref/DataCite relations export and ARC reference search
+      type: statistics
+      data_source: Crossref; DataCite
+      collection_method: text_mining
+      availability: to_collect
+      effort: medium
   - id: im-2
     description: Research collaboration within the cluster, across institute borders
     impact_area: relationship_capital
@@ -324,6 +422,27 @@ pathway:
     description: Research collaboration beyond the cluster
     impact_area: relationship_capital
     timeframe: mid
+    indicators:
+    - id: ind-14
+      name: Number of CEPLAS ARCs reused by another CEPLAS ARC
+      type: quantitative
+      unit: count
+      limitations: Not all reuse may be discoverable because ARC identifiers or URLs may not be recorded in searchable metadata
+    - id: ind-15
+      name: Number of CEPLAS ARCs reused by an external ARC
+      type: quantitative
+      unit: count
+      limitations: Not all reuse may be discoverable; “external” means outside the CEPLAS institution list
+    evidence:
+    - indicator_ref:
+      - ind-14
+      - ind-15
+      description: Dated ARChive and external ARC metadata export identifying internal and external reuse by ARC IDs or URLs
+      type: statistics
+      data_source: ARChive; external ARC repositories
+      collection_method: text_mining
+      availability: to_collect
+      effort: medium
   - id: im-4
     description: CEPLAS meets funder requirements for research data and serves as a model for other clusters
     impact_area: policy_influence
